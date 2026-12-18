@@ -1,0 +1,74 @@
+"""Job de sincronização: lê produtos, preços, estoque e última compra do AGE e atualiza o Supabase.
+
+Rodar: python -m app.scripts.sincronizar
+Quem chama: a tarefa diária do Windows (sincronizar_diario.ps1) e o botão do site
+(atender_pedidos.py). Os dois nunca rodam juntos: o segundo desiste (trava no banco).
+"""
+from datetime import datetime
+
+from app.core import empresas
+from app.core.banco_sistema import conectar_sistema, fechar
+from app.modules.produtos import age, repository
+from app.modules.sincronizacao import repository as pedidos
+from app.modules.usuarios import repository as usuarios
+
+# Trava de segurança: se o AGE devolver pouca coisa (banco errado, erro de
+# conexão), não apaga o catálogo.
+MINIMO_ESPERADO = 1000
+_TRAVA = 727001  # número qualquer; somado ao índice da empresa (uma trava por empresa)
+
+
+def executar(empresa: str = empresas.PADRAO) -> tuple[int, int]:
+    """Sincroniza uma empresa. Devolve (total gravado, removidos). Levanta SystemExit com
+    mensagem pronta para mostrar quando não dá para continuar."""
+    if not empresas.configurada(empresa):
+        raise SystemExit(f"{empresas.NOMES[empresa]} ainda não está configurada no computador que atualiza (faltam no .env: {', '.join(empresas.faltando(empresa))}).")
+    inicio = datetime.now().replace(microsecond=0)
+    repository.criar_tabelas()
+    usuarios.criar_tabelas()
+    pedidos.criar_tabelas()
+
+    # Trava que vale enquanto esta transação estiver aberta (funciona com o pooler do Supabase).
+    with conectar_sistema() as trava:
+        if not trava.execute("SELECT pg_try_advisory_xact_lock(%s) AS ok", [_TRAVA + empresas.indice(empresa)]).fetchone()["ok"]:
+            raise SystemExit("Já tem uma atualização rodando agora.")
+
+        produtos = age.buscar_produtos(empresa)
+        if len(produtos) < MINIMO_ESPERADO:
+            raise SystemExit(
+                f"Só vieram {len(produtos)} produtos do AGE (esperado >= {MINIMO_ESPERADO}). "
+                "Nada foi alterado."
+            )
+        removidos = repository.gravar_produtos(empresa, produtos)
+        fim = datetime.now().replace(microsecond=0)
+        repository.registrar_sincronizacao(empresa, inicio, fim, len(produtos), removidos)
+    return len(produtos), removidos
+
+
+def main():
+    """Rotina diária: sincroniza todas as empresas configuradas nesta máquina.
+    Uma empresa com erro não impede as outras; o código de saída avisa que algo falhou."""
+    falhou = False
+    for empresa in empresas.TODAS:
+        if not empresas.configurada(empresa):
+            print(f"{empresas.NOMES[empresa]}: pulada (faltam no .env: {', '.join(empresas.faltando(empresa))}).")
+            continue
+        inicio = datetime.now().replace(microsecond=0)
+        try:
+            total, removidos = executar(empresa)
+        except SystemExit as erro:
+            falhou = True
+            print(f"{empresas.NOMES[empresa]}: {erro}")
+        except Exception as erro:  # um Age fora do ar não pode derrubar a outra empresa
+            falhou = True
+            print(f"{empresas.NOMES[empresa]}: falhou ({type(erro).__name__}: {erro})")
+        else:
+            print(f"{empresas.NOMES[empresa]}: {total} produtos gravados, {removidos} removidos "
+                  f"({datetime.now().replace(microsecond=0) - inicio}).")
+    fechar()
+    if falhou:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,9 @@
+frontend
+.venv
+.env
+.git
+.claude
+age_estrutura.txt
+conferir_*.txt
+teste_consulta_age.txt
+CLAUDE.md

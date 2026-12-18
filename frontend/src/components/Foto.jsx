@@ -14,10 +14,11 @@ function Placeholder() {
   );
 }
 
-// Tenta .JPG, .jpg e .png; se nenhuma existir, mostra o aviso "Foto em breve".
-export default function Foto({ url, alt }) {
+// Foto do R2: tenta .JPG, .jpg e .png. Foto enviada pelo comprador (personalizada): só a própria URL.
+// Se nenhuma existir, mostra o aviso "Foto em breve".
+export default function Foto({ url, alt, personalizada = false }) {
   const [tentativa, setTentativa] = useState(0);
-  const candidatas = candidatasFoto(url);
+  const candidatas = personalizada && url ? [url] : candidatasFoto(url);
   useEffect(() => setTentativa(0), [url]);
 
   if (tentativa >= candidatas.length) return <Placeholder />;

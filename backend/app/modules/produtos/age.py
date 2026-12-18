@@ -5,10 +5,13 @@ Regras (conferidas no banco):
 - código do produto (e da foto) = produto.c_codigo ; código interno = produto.c_codigoreduzido
 - preço por loja: lista 1 (LISTA IMPERATRIZ) e lista 2 (LISTA MARABA) -> preco.n_precovenda
 - estoque por local: 1 = Imperatriz, 2 = Marabá (os dois com f_estoquevenda='S')
+- última compra: nota de entrada mais recente (itemnfentrada + nfentrada), preço unitário
+  (confere com produto.n_ultimoprecocompra em 99% e produto.d_ultcompra vem vazio em ~40%)
 - categoria = grupo raiz (178 raízes); subgrupo = filho da raiz (564). A árvore tem 2 níveis.
 """
 import re
 
+from app.core import empresas
 from app.core.database import conectar
 
 LISTA_IMPERATRIZ = 1
@@ -21,7 +24,7 @@ COLUNAS = [
     "codigo_barras", "marca_id", "marca", "categoria_id", "categoria",
     "grupo_id", "grupo", "unidade", "qtd_embalagem", "preco_imperatriz",
     "preco_maraba", "estoque_imperatriz", "reservado_imperatriz",
-    "estoque_maraba", "reservado_maraba",
+    "estoque_maraba", "reservado_maraba", "ultima_compra_data", "ultima_compra_valor",
 ]
 
 SQL_PRODUTOS = """
@@ -45,8 +48,22 @@ SELECT p.i_cdproduto                AS id,
        COALESCE(e1.qtd, 0)          AS estoque_imperatriz,
        COALESCE(e1.reservado, 0)    AS reservado_imperatriz,
        COALESCE(e2.qtd, 0)          AS estoque_maraba,
-       COALESCE(e2.reservado, 0)    AS reservado_maraba
+       COALESCE(e2.reservado, 0)    AS reservado_maraba,
+       COALESCE(uc.data, p.d_ultcompra)                              AS ultima_compra_data,
+       COALESCE(uc.valor, NULLIF(p.n_ultimoprecocompra, 0))          AS ultima_compra_valor
 FROM produto p
+LEFT JOIN (
+    -- última entrada (compra) de cada produto: nota mais recente, em qualquer empresa.
+    -- Fora: bonificação/amostra (CFOP 1910/1911/2910/2911) e nota que não está fechada/baixada.
+    SELECT DISTINCT ON (i.i_cdproduto)
+           i.i_cdproduto, n.d_entrada::date AS data, i.n_prcunitario AS valor
+    FROM itemnfentrada i
+    JOIN nfentrada n ON n.i_cdnfentrada = i.i_cdnfentrada
+    WHERE n.f_fechado IN ('S', 'B')
+      AND n.i_cfop NOT IN (1910, 1911, 2910, 2911)
+      AND i.n_prcunitario > 0
+    ORDER BY i.i_cdproduto, n.d_entrada DESC, n.i_cdnfentrada DESC
+) uc ON uc.i_cdproduto = p.i_cdproduto
 LEFT JOIN marca_produto m  ON m.i_cdmarca   = p.i_cdmarca
 LEFT JOIN grupoproduto  g  ON g.i_cdgrupo   = p.i_cdgrupo
 LEFT JOIN grupoproduto  gp ON gp.c_cdcomplgrupo = g.c_cdcomplgrupopai
@@ -108,14 +125,21 @@ def _tratar(linha):
         linha["marca_id"] = None
     linha["preco_imperatriz"] = _preco(linha["preco_imperatriz"])
     linha["preco_maraba"] = _preco(linha["preco_maraba"])
+    valor = linha["ultima_compra_valor"]
+    linha["ultima_compra_valor"] = round(valor, 4) if valor else None  # 4 casas: tem item de R$ 0,6385
     return {coluna: linha[coluna] for coluna in COLUNAS}
 
 
-def buscar_produtos():
+def buscar_produtos(empresa: str = empresas.PADRAO):
+    if not empresas.configurada(empresa):
+        raise SystemExit(f"{empresas.NOMES[empresa]} ainda não está configurada nesta máquina (faltam as variáveis do banco no .env).")
     params = {
         "lista_imp": LISTA_IMPERATRIZ, "lista_mar": LISTA_MARABA,
         "imp": LOCAL_IMPERATRIZ, "mar": LOCAL_MARABA,
     }
-    with conectar() as con:
+    with conectar(empresa) as con:
         linhas = con.execute(SQL_PRODUTOS, params).fetchall()
-    return [_tratar(linha) for linha in linhas]
+    produtos = [_tratar(linha) for linha in linhas]
+    for p in produtos:
+        p["empresa"] = empresa
+    return produtos

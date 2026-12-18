@@ -5,7 +5,7 @@ export default function SearchBar({ value, onChange }) {
     <div className="position-relative d-flex align-items-center">
       <svg
         className="position-absolute"
-        style={{ left: 12, width: 17, height: 17, color: "rgba(255,255,255,0.55)", pointerEvents: "none" }}
+        style={{ left: 12, width: 17, height: 17, color: "#0B3F8E", pointerEvents: "none" }}
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

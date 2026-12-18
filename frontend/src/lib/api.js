@@ -2,6 +2,10 @@ import { supabase } from "./supabase";
 
 const API = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 
+// Empresa que a pessoa está vendo (Auto e Auto, AutoLeve...). Vai em toda chamada.
+let empresaAtual = null;
+export const definirEmpresa = (e) => { empresaAtual = e; };
+
 export class ErroApi extends Error {
   constructor(status, mensagem) {
     super(mensagem);
@@ -9,24 +13,32 @@ export class ErroApi extends Error {
   }
 }
 
-// GET na API já com o token do login. Token vencido/inválido => sai da sessão.
-async function pegar(caminho, parametros = {}, sinal) {
+// Chamada à API já com o token do login. Token vencido/inválido => sai da sessão.
+// corpo: objeto (vai como JSON) ou FormData (envio de foto).
+async function chamar(metodo, caminho, { params = {}, corpo, sinal } = {}) {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
 
   const url = new URL(`${API}${caminho}`, window.location.origin);
-  for (const [chave, valor] of Object.entries(parametros)) {
+  for (const [chave, valor] of Object.entries(params)) {
     if (valor !== undefined && valor !== null && valor !== "" && valor !== false) {
       url.searchParams.set(chave, valor);
     }
   }
 
+  const cabecalhos = token ? { Authorization: `Bearer ${token}` } : {};
+  if (empresaAtual) cabecalhos["X-Empresa"] = empresaAtual;
+  let body;
+  if (corpo instanceof FormData) {
+    body = corpo; // o navegador define o Content-Type com o limite do multipart
+  } else if (corpo !== undefined) {
+    cabecalhos["Content-Type"] = "application/json";
+    body = JSON.stringify(corpo);
+  }
+
   let resposta;
   try {
-    resposta = await fetch(url, {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-      signal: sinal,
-    });
+    resposta = await fetch(url, { method: metodo, headers: cabecalhos, body, signal: sinal });
   } catch (e) {
     if (e.name === "AbortError") throw e; // busca antiga cancelada de propósito
     throw new ErroApi(0, "Sem conexão com o servidor. Confira a internet e tente de novo.");
@@ -44,13 +56,14 @@ async function pegar(caminho, parametros = {}, sinal) {
       /* resposta sem JSON */
     }
     const msg =
-      resposta.status >= 500
+      resposta.status >= 500 && !detalhe
         ? "O servidor teve um problema. Tente de novo em instantes."
         : typeof detalhe === "string" && detalhe
           ? detalhe
-          : "Não consegui carregar os produtos.";
+          : "Não consegui concluir. Tente de novo.";
     throw new ErroApi(resposta.status, msg);
   }
+  if (resposta.status === 204) return null;
   try {
     return await resposta.json();
   } catch {
@@ -59,8 +72,24 @@ async function pegar(caminho, parametros = {}, sinal) {
 }
 
 export const api = {
-  produtos: (filtros, sinal) => pegar("/produtos", filtros, sinal),
-  categorias: () => pegar("/categorias"),
-  veiculos: (categoriaId) => pegar("/veiculos", { categoria_id: categoriaId }),
-  atualizacao: () => pegar("/atualizacao"),
+  eu: () => chamar("GET", "/eu"),
+  produtos: (filtros, sinal) => chamar("GET", "/produtos", { params: filtros, sinal }),
+  categorias: () => chamar("GET", "/categorias"),
+  veiculos: (categoriaId) => chamar("GET", "/veiculos", { params: { categoria_id: categoriaId } }),
+  atualizacao: () => chamar("GET", "/atualizacao"),
+  sincronizacao: () => chamar("GET", "/sincronizacao"),
+  pedirSincronizacao: () => chamar("POST", "/sincronizacao"),
+
+  // comprador / admin
+  editarProduto: (id, dados) => chamar("PATCH", `/produtos/${id}`, { corpo: dados }),
+  enviarFoto: (id, arquivo) => {
+    const form = new FormData();
+    form.append("arquivo", arquivo, "foto.jpg");
+    return chamar("POST", `/produtos/${id}/foto`, { corpo: form });
+  },
+  removerFoto: (id) => chamar("DELETE", `/produtos/${id}/foto`),
+  usuarios: () => chamar("GET", "/usuarios"),
+  criarUsuario: (dados) => chamar("POST", "/usuarios", { corpo: dados }),
+  atualizarUsuario: (id, dados) => chamar("PATCH", `/usuarios/${id}`, { corpo: dados }),
+  trocarSenha: (id, senha) => chamar("PUT", `/usuarios/${id}/senha`, { corpo: { senha } }),
 };

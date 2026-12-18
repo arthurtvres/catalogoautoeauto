@@ -2,16 +2,12 @@
 import psycopg
 from psycopg.rows import dict_row
 
-from app.core.config import settings
+from app.core import empresas
 
 
-def conectar():
+def conectar(empresa: str = empresas.PADRAO):
     return psycopg.connect(
-        host=settings.db_host,
-        port=settings.db_port,
-        dbname=settings.db_name,
-        user=settings.db_user,
-        password=settings.db_password,
+        **empresas.params_age(empresa),
         row_factory=dict_row,
         options="-c default_transaction_read_only=on -c search_path=dados,wv,public",
     )

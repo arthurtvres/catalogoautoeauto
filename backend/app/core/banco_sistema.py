@@ -15,7 +15,7 @@ def _pegar_pool():
         _pool = ConnectionPool(
             settings.supabase_db_url,
             min_size=1,
-            max_size=5,
+            max_size=3,  # na Vercel cada instância tem o seu pool: poucas conexões cada
             # prepare_threshold=None: o pooler do Supabase não aceita prepared statements
             kwargs={"row_factory": dict_row, "prepare_threshold": None},
         )

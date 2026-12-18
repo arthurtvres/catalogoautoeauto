@@ -2,3 +2,11 @@
 .env
 __pycache__/
 *.pyc
+
+# Resultados dos scripts de exploração do Age (estrutura interna do ERP)
+age_estrutura.txt
+conferir_*.txt
+teste_consulta_age.txt
+
+# Log da sincronizacao diaria
+logs/

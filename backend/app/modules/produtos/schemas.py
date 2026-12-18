@@ -9,6 +9,12 @@ class Loja(BaseModel):
     disponivel: float
 
 
+class UltimaCompra(BaseModel):
+    """Só vai para comprador e admin. O vendedor nunca recebe isto."""
+    data: str | None  # AAAA-MM-DD
+    valor: float | None  # preço unitário na nota de entrada
+
+
 class Produto(BaseModel):
     id: int
     cod_interno: str
@@ -26,8 +32,10 @@ class Produto(BaseModel):
     unidade: str | None
     qtd_embalagem: float | None
     foto_url: str | None
+    foto_personalizada: bool = False  # True = foto enviada pelo comprador (não é a do R2)
     imperatriz: Loja
-    maraba: Loja
+    maraba: Loja | None = None  # None quando a empresa não tem Marabá (AutoLeve)
+    ultima_compra: UltimaCompra | None = None  # None para vendedor ou produto nunca comprado
 
 
 class ListaProdutos(BaseModel):
@@ -58,3 +66,11 @@ class Veiculo(BaseModel):
 class Atualizacao(BaseModel):
     atualizado_em: str | None
     total: int | None
+
+
+class EdicaoProduto(BaseModel):
+    """Só o que vier é alterado. Texto vazio apaga (menos o nome, que é obrigatório)."""
+    nome: str | None = None
+    aplicacao: str | None = None
+    marca: str | None = None
+    ref_montadora: str | None = None

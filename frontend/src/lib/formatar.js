@@ -3,6 +3,14 @@ const numero = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 3 });
 const dataHora = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" });
 
 export const dinheiro = (v) => (v == null ? "—" : moeda.format(v));
+// Valor de compra: 2 casas (R$ 39,93). Só abaixo de R$ 10 mostra até 4 (parafuso a R$ 0,6385),
+// porque ali arredondar esconde o custo de verdade.
+const moedaPreciso = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2, maximumFractionDigits: 4 });
+export const dinheiroPreciso = (v) => (v == null ? "—" : v >= 10 ? moeda.format(v) : moedaPreciso.format(v));
+
+// "2026-05-21" -> "21/05/2026" (sem passar por Date, para o fuso não mudar o dia)
+export const dataBR = (iso) => (iso ? iso.split("-").reverse().join("/") : "—");
+
 export const quantidade = (v) => numero.format(v ?? 0);
 
 // A API devolve a hora de Brasília sem fuso; mostramos do jeito que veio.
@@ -23,3 +31,14 @@ export const titulo = (texto) =>
     .split(" ")
     .map((w, i) => (i > 0 && MINUSCULAS.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
     .join(" ");
+
+export const EMPRESA = { autoeauto: "Auto e Auto", autoleve: "AutoLeve" };
+export const PAPEL = { admin: "Admin", comprador: "Comprador", vendedor: "Vendedor" };
+export const ehGestor = (eu) => eu?.papel === "admin" || eu?.papel === "comprador";
+
+// Senha aleatória fácil de ditar (sem letras parecidas: 0/O, 1/l/I).
+export function gerarSenha(tamanho = 10) {
+  const letras = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = crypto.getRandomValues(new Uint32Array(tamanho));
+  return Array.from(bytes, (b) => letras[b % letras.length]).join("");
+}
