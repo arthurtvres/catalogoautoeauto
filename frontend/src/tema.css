@@ -1,0 +1,78 @@
+/* Tema da marca sobre o Bootstrap (herdado do catálogo antigo) */
+:root {
+  --bs-primary: #2454A8;
+  --bs-primary-rgb: 36, 84, 168;
+  --bs-danger: #F0303C;
+  --bs-danger-rgb: 240, 48, 60;
+  --bs-dark: #1A1A1A;
+  --bs-secondary-color: #888888;
+  --bs-border-color: #EBEBEB;
+  --bs-tertiary-bg: #F5F5F5;
+  --bs-body-bg: #F7F7F9;
+  --bs-body-color: #1A1A1A;
+  --bs-border-radius: 10px;
+  --bs-border-radius-lg: 16px;
+  --bs-body-font-family: 'Work Sans', 'Segoe UI', system-ui, sans-serif;
+  --bs-body-font-size: 16px;
+  --sombra-card: 0 1px 3px rgba(0,0,0,0.10), 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.header-sticky { position: sticky; top: 0; z-index: 1020; }
+.navbar-marca { background-color: #1C1142; border-bottom-color: #DA241D !important; }
+
+.logo-mark {
+  height: 56px; width: auto; flex-shrink: 0;
+  filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
+}
+.bandeira-mark { height: 36px; width: auto; flex-shrink: 0; }
+.brand-nome { display: block; font-size: 22px; font-weight: 700; line-height: 1.2; }
+@media (max-width: 640px) {
+  .logo-mark { height: 40px; }
+  .bandeira-mark { height: 24px; }
+  .brand-nome { font-size: 18px; }
+}
+
+.header-search { flex: 1; min-width: 240px; max-width: 560px; }
+.header-search .form-control {
+  background: rgba(255,255,255,0.10);
+  border: 1.5px solid rgba(255,255,255,0.15);
+  color: #fff;
+}
+.header-search .form-control::placeholder { color: rgba(255,255,255,0.45); }
+.header-search .form-control:focus {
+  background: rgba(255,255,255,0.14);
+  border-color: var(--bs-primary);
+  box-shadow: none;
+  color: #fff;
+}
+
+.produto-card { box-shadow: var(--sombra-card); transition: transform .15s, box-shadow .15s; cursor: pointer; }
+.produto-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+.produto-img-wrap { background: #fff; overflow: hidden; border-radius: var(--bs-border-radius) var(--bs-border-radius) 0 0; }
+.produto-img-inner { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.produto-img { object-fit: contain; padding: 14px; max-width: 100%; max-height: 100%; }
+
+.loja-bloco { background: #f8f9fa; border: 1px solid var(--bs-border-color); border-radius: 8px; padding: 8px 10px; }
+.loja-nome { font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #666; }
+.loja-preco { font-size: 20px; font-weight: 800; line-height: 1.1; }
+.estoque-ok { color: #1a7f37; font-weight: 600; }
+.estoque-zero { color: #b42318; font-weight: 600; }
+.login-caixa { max-width: 400px; box-shadow: var(--sombra-card); }
+
+/* Botão "Limpar filtros" */
+.btn-limpar {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border-radius: 999px;
+  border: 1.5px solid #F9C2C6; background: #FDEDEE; color: #9C1F27;
+  font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s, transform .1s;
+}
+.btn-limpar:hover { background: var(--bs-danger); border-color: var(--bs-danger); color: #fff; }
+.btn-limpar:active { transform: scale(.97); }
+.btn-limpar:focus-visible { outline: 3px solid rgba(var(--bs-danger-rgb), .35); outline-offset: 2px; }
+.btn-limpar-qtd {
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #9C1F27; color: #fff; font-size: 12px; font-weight: 800; line-height: 1;
+}
+.btn-limpar:hover .btn-limpar-qtd { background: #fff; color: var(--bs-danger); }

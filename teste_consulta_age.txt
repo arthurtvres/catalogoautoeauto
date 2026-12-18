@@ -1,0 +1,62 @@
+Produtos ativos: 9568
+Sem preço ou preço 0: 355
+Sem marca: 1294 | Sem grupo: 0
+Com estoque em alguma loja: 8441
+
+== 5 MAIORES PREÇOS (conferir se tem erro de cadastro) ==
+1260046 | CAIXA DIREÇÃO HIDRAULICA TRITON 2.4 17/... | R$ 6938.36022
+1260043 | CAIXA DIREÇÃO HID BLAZER/S-10 2.8 97/11 | R$ 5621.49588
+1260022 | CAIXA DIREÇÃO HID SPRINTER 311/313/415/515 2012/.. | R$ 4372.09773
+1260021 | CAIXA DIREÇÃO HID C/ SENSOR AMAROK 2.0 2010/... | R$ 4080.46780
+9009001 | CABECOTE C/TAMPA GOL/FOX 1.0 8V POWER 06/14 EA111 | R$ 4030.34270
+
+== 5 PRODUTOS DE EXEMPLO ==
+{'id': '8', 'cod_interno': '8', 'cod_produto': '2600001', 'nome': 'AROMATIZANTE GEL CARRO NOVO 60GR', 'aplicacao': '. 005232', 'ref_montadora': None, 'codigo_barras': '7899760600086', 'marca_id': '58', 'marca': 'AUTO NORTE', 'grupo_id': '5', 'grupo': 'BASTOS JUNTAS', 'unidade': 'UN', 'qtd_embalagem': '1.0000', 'preco': None, 'estoque_imperatriz': '17.000', 'reservado_imperatriz': '0.000', 'estoque_maraba': '0.000', 'reservado_maraba': '0.000'}
+{'id': '11', 'cod_interno': '11', 'cod_produto': '2600004', 'nome': 'AROMATIZANTE GEL MORANGO 60GR', 'aplicacao': '.', 'ref_montadora': None, 'codigo_barras': '7899760600116', 'marca_id': '58', 'marca': 'AUTO NORTE', 'grupo_id': '5', 'grupo': 'BASTOS JUNTAS', 'unidade': 'UN', 'qtd_embalagem': '1.0000', 'preco': '6.93028', 'estoque_imperatriz': '0.000', 'reservado_imperatriz': '0.000', 'estoque_maraba': '0.000', 'reservado_maraba': '0.000'}
+{'id': '14', 'cod_interno': '14', 'cod_produto': '2600010', 'nome': 'OLEO DESENGRIPANTE 300ML', 'aplicacao': '.', 'ref_montadora': None, 'codigo_barras': '7899760600147', 'marca_id': '58', 'marca': 'AUTO NORTE', 'grupo_id': '5', 'grupo': 'BASTOS JUNTAS', 'unidade': 'UN', 'qtd_embalagem': '1.0000', 'preco': '13.24963', 'estoque_imperatriz': '45.000', 'reservado_imperatriz': '0.000', 'estoque_maraba': '527.000', 'reservado_maraba': '0.000'}
+{'id': '16', 'cod_interno': '16', 'cod_produto': '1100001', 'nome': 'PORCA SUP AMORT DT.GOL/VOYAGE/PASSAT M10X1,5 BAIXA', 'aplicacao': 'PORCA SUP AMORT DT.GOL/VOYAGE/PASSAT M10X1,5 BAIXA', 'ref_montadora': '122111262', 'codigo_barras': '7899760600161', 'marca_id': '58', 'marca': 'AUTO NORTE', 'grupo_id': '307', 'grupo': 'AMORTECEDOR', 'unidade': 'UN', 'qtd_embalagem': '6.0000', 'preco': '6.83675', 'estoque_imperatriz': '456.000', 'reservado_imperatriz': '6.000', 'estoque_maraba': '188.000', 'reservado_maraba': '0.000'}
+{'id': '17', 'cod_interno': '17', 'cod_produto': '1102002', 'nome': 'TUCHO P/ VELA CONICO V W TDS M 14', 'aplicacao': 'TUCHO P/ VELA CONICO V W TDS M 14 2002', 'ref_montadora': None, 'codigo_barras': '7899760600178', 'marca_id': '58', 'marca': 'AUTO NORTE', 'grupo_id': '309', 'grupo': 'VELA', 'unidade': 'UN', 'qtd_embalagem': '4.0000', 'preco': '13.40766', 'estoque_imperatriz': '95.000', 'reservado_imperatriz': '0.000', 'estoque_maraba': '10.000', 'reservado_maraba': '0.000'}
+
+== GRUPOS: tipos e raízes ==
+{'f_sinteticoanalitico': 'S', 'qtd': 564}
+{'f_sinteticoanalitico': 'A', 'qtd': 178}
+{'i_cdgrupo': 6, 'c_cdgrupo': '6', 'c_descricao': '1600', 'c_cdcomplgrupo': '6', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 3, 'c_cdgrupo': '3', 'c_descricao': '6005', 'c_cdcomplgrupo': '3', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 4, 'c_cdgrupo': '4', 'c_descricao': '6007', 'c_cdcomplgrupo': '4', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 51, 'c_cdgrupo': '51', 'c_descricao': 'ABRAÇADEIRA', 'c_cdcomplgrupo': '51', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 140, 'c_cdgrupo': '140', 'c_descricao': 'ACESSORIOS', 'c_cdcomplgrupo': '140', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 33, 'c_cdgrupo': '33', 'c_descricao': 'ACIONADOR', 'c_cdcomplgrupo': '33', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 136, 'c_cdgrupo': '136', 'c_descricao': 'ALAVANCA', 'c_cdcomplgrupo': '136', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 144, 'c_cdgrupo': '144', 'c_descricao': 'ALICATE', 'c_cdcomplgrupo': '144', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 98, 'c_cdgrupo': '98', 'c_descricao': 'AMORTECEDOR', 'c_cdcomplgrupo': '98', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 91, 'c_cdgrupo': '91', 'c_descricao': 'ANEL', 'c_cdcomplgrupo': '91', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 120, 'c_cdgrupo': '120', 'c_descricao': 'ANTENA', 'c_cdcomplgrupo': '120', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 82, 'c_cdgrupo': '82', 'c_descricao': 'ANTI-CHAMA', 'c_cdcomplgrupo': '82', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 128, 'c_cdgrupo': '128', 'c_descricao': 'APOIO', 'c_cdcomplgrupo': '128', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 153, 'c_cdgrupo': '153', 'c_descricao': 'ARREFECIMENTO', 'c_cdcomplgrupo': '153', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 100, 'c_cdgrupo': '100', 'c_descricao': 'ARRUELA', 'c_cdcomplgrupo': '100', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 114, 'c_cdgrupo': '114', 'c_descricao': 'ARTICULADOR', 'c_cdcomplgrupo': '114', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 67, 'c_cdgrupo': '67', 'c_descricao': 'ARTICULADOR AXIAL', 'c_cdcomplgrupo': '67', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 15, 'c_cdgrupo': '15', 'c_descricao': 'ATUADOR', 'c_cdcomplgrupo': '15', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 99, 'c_cdgrupo': '99', 'c_descricao': 'BANDEJA', 'c_cdcomplgrupo': '99', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 111, 'c_cdgrupo': '111', 'c_descricao': 'BARRA', 'c_cdcomplgrupo': '111', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 5, 'c_cdgrupo': '5', 'c_descricao': 'BASTOS JUNTAS', 'c_cdcomplgrupo': '5', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 2, 'c_cdgrupo': '2', 'c_descricao': 'BATENTE', 'c_cdcomplgrupo': '2', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 35, 'c_cdgrupo': '35', 'c_descricao': 'BIELETA', 'c_cdcomplgrupo': '35', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 117, 'c_cdgrupo': '117', 'c_descricao': 'BÓIA', 'c_cdcomplgrupo': '117', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 14, 'c_cdgrupo': '14', 'c_descricao': 'BOMBA', 'c_cdcomplgrupo': '14', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 37, 'c_cdgrupo': '37', 'c_descricao': 'BORRACHA', 'c_cdcomplgrupo': '37', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 121, 'c_cdgrupo': '121', 'c_descricao': 'BOTAO', 'c_cdcomplgrupo': '121', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 18, 'c_cdgrupo': '18', 'c_descricao': 'BRAÇO', 'c_cdcomplgrupo': '18', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 152, 'c_cdgrupo': '152', 'c_descricao': 'BRINDES', 'c_cdcomplgrupo': '152', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 145, 'c_cdgrupo': '145', 'c_descricao': 'BROCA', 'c_cdcomplgrupo': '145', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 1, 'c_cdgrupo': '1', 'c_descricao': 'BUCHA', 'c_cdcomplgrupo': '1', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 129, 'c_cdgrupo': '129', 'c_descricao': 'BUJAO', 'c_cdcomplgrupo': '129', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 13, 'c_cdgrupo': '13', 'c_descricao': 'BUZINA', 'c_cdcomplgrupo': '13', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 63, 'c_cdgrupo': '63', 'c_descricao': 'CABO', 'c_cdcomplgrupo': '63', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 160, 'c_cdgrupo': '160', 'c_descricao': 'CAIXA', 'c_cdcomplgrupo': '160', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 49, 'c_cdgrupo': '49', 'c_descricao': 'CAIXA ROTULA', 'c_cdcomplgrupo': '49', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 41, 'c_cdgrupo': '41', 'c_descricao': 'CALÇO', 'c_cdcomplgrupo': '41', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 64, 'c_cdgrupo': '64', 'c_descricao': 'CALOTA', 'c_cdcomplgrupo': '64', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 156, 'c_cdgrupo': '156', 'c_descricao': 'CAMBIO', 'c_cdcomplgrupo': '156', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}
+{'i_cdgrupo': 83, 'c_cdgrupo': '83', 'c_descricao': 'CAMERA', 'c_cdcomplgrupo': '83', 'c_cdcomplgrupopai': None, 'f_sinteticoanalitico': 'A'}

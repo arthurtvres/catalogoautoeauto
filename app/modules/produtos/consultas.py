@@ -1,0 +1,124 @@
+"""Leitura do catálogo no Supabase (a gravação fica em repository.py)."""
+from app.core.banco_sistema import conectar_sistema
+
+DISP_IMP = "GREATEST(estoque_imperatriz - reservado_imperatriz, 0)"
+DISP_MAR = "GREATEST(estoque_maraba - reservado_maraba, 0)"
+
+COLUNAS = f"""
+    id, cod_interno, cod_produto, nome, aplicacao, ref_montadora, codigo_barras,
+    marca_id, marca, categoria_id, categoria, grupo_id, grupo, unidade, qtd_embalagem,
+    preco_imperatriz, estoque_imperatriz, reservado_imperatriz, {DISP_IMP} AS disponivel_imperatriz,
+    preco_maraba, estoque_maraba, reservado_maraba, {DISP_MAR} AS disponivel_maraba
+"""
+
+# Tudo que o vendedor pode digitar na busca
+TEXTO_BUSCA = "concat_ws(' ', nome, cod_produto, cod_interno, marca, aplicacao, ref_montadora, codigo_barras)"
+
+
+def _escapar_like(termo: str) -> str:
+    return termo.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
+# Busca "parecida" (tolera erro de digitação). 0 a 1; quanto menor, mais solto.
+LIMIAR_PARECIDO = 0.45
+# Palavra curta tem pouco trecho de 3 letras: só vale a busca exata.
+TAMANHO_MIN_PARECIDO = 4
+
+
+def _filtros(categoria_id, grupo_id, marca_id, em_estoque):
+    where, params = [], []
+    if categoria_id is not None:
+        where.append("categoria_id = %s")
+        params.append(categoria_id)
+    if grupo_id is not None:
+        where.append("grupo_id = %s")
+        params.append(grupo_id)
+    if marca_id is not None:
+        where.append("marca_id = %s")
+        params.append(marca_id)
+    if em_estoque:
+        where.append(f"({DISP_IMP} > 0 OR {DISP_MAR} > 0)")
+    return where, params
+
+
+def _rodar(origem, where, params_where, score, params_score, pagina, por_pagina):
+    filtro = ("WHERE " + " AND ".join(where)) if where else ""
+    with conectar_sistema() as con:
+        total = con.execute(f"SELECT count(*) AS n FROM {origem} {filtro}", params_where).fetchone()["n"]
+        linhas = con.execute(
+            f"SELECT {COLUNAS} FROM {origem} {filtro} ORDER BY {score} DESC, (nome !~ '[[:alnum:]]'), nome, id LIMIT %s OFFSET %s",
+            params_where + params_score + [por_pagina, (pagina - 1) * por_pagina],
+        ).fetchall()
+    return total, linhas
+
+
+def _contar(where, params):
+    filtro = ("WHERE " + " AND ".join(where)) if where else ""
+    with conectar_sistema() as con:
+        return con.execute(f"SELECT count(*) AS n FROM produto {filtro}", params).fetchone()["n"]
+
+
+def listar(busca, categoria_id, grupo_id, marca_id, em_estoque, pagina, por_pagina):
+    """Devolve (total, linhas, aproximada). aproximada=True quando a busca exata
+    não achou nada e o resultado veio da busca por parecido."""
+    termos = (busca or "").lower().split()
+    where_f, params_f = _filtros(categoria_id, grupo_id, marca_id, em_estoque)
+
+    # 1) Busca exata: todas as palavras aparecem em algum lugar do produto.
+    where = [f"{TEXTO_BUSCA} ILIKE %s" for _ in termos] + where_f
+    params = [f"%{_escapar_like(t)}%" for t in termos] + params_f
+    total, linhas = _rodar("produto", where, params, "0::int", [], pagina, por_pagina)
+    if total > 0 or not termos:
+        return total, linhas, False
+
+    # Se a palavra existe e só os filtros zeraram o resultado, não é erro de digitação:
+    # devolve vazio em vez de mostrar "parecidos".
+    if where_f and _contar(where[: len(termos)], params[: len(termos)]) > 0:
+        return 0, [], False
+
+    # 2) Nada achado: tenta palavras parecidas (ex.: "amortecedro" -> "AMORTECEDOR").
+    origem = f"(SELECT *, lower({TEXTO_BUSCA}) AS txt FROM produto) p"
+    where, params_w, partes, params_s = [], [], [], []
+    for t in termos:
+        exato = f"%{_escapar_like(t)}%"
+        if len(t) < TAMANHO_MIN_PARECIDO:
+            where.append("txt LIKE %s")
+            params_w.append(exato)
+        else:
+            where.append("(txt LIKE %s OR extensions.word_similarity(%s, txt) >= %s)")
+            params_w += [exato, t, LIMIAR_PARECIDO]
+            partes.append("extensions.word_similarity(%s, txt)")
+            params_s.append(t)
+    score = "(" + " + ".join(partes) + ")" if partes else "0::int"
+    total, linhas = _rodar(origem, where + where_f, params_w + params_f, score, params_s, pagina, por_pagina)
+    return total, linhas, True
+
+
+def buscar_por_id(produto_id: int):
+    with conectar_sistema() as con:
+        return con.execute(f"SELECT {COLUNAS} FROM produto WHERE id = %s", [produto_id]).fetchone()
+
+
+def categorias():
+    with conectar_sistema() as con:
+        return con.execute(
+            """SELECT categoria_id AS id, categoria AS nome, count(*) AS qtd_produtos
+               FROM produto WHERE categoria_id IS NOT NULL
+               GROUP BY categoria_id, categoria ORDER BY categoria"""
+        ).fetchall()
+
+
+def marcas():
+    with conectar_sistema() as con:
+        return con.execute(
+            """SELECT marca_id AS id, marca AS nome, count(*) AS qtd_produtos
+               FROM produto WHERE marca_id IS NOT NULL
+               GROUP BY marca_id, marca ORDER BY marca"""
+        ).fetchall()
+
+
+def ultima_sincronizacao():
+    with conectar_sistema() as con:
+        return con.execute(
+            "SELECT terminada_em, total FROM sincronizacao ORDER BY id DESC LIMIT 1"
+        ).fetchone()

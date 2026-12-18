@@ -1,0 +1,4171 @@
+Tabelas no schema dados: 419
+
+== TODAS AS TABELAS (só nomes) ==
+acerto_comissao, acessorio, adicao, agenda, agregacao, alertasistema, alinea, aliquotaicmsest, altera_preco, anexo_produto, anexo_solicitacao, ar_internal_metadata, area, area_cidade, area_vendedor, arqspedecf, arquivo_cnab, atualizacao, aviso, aviso_usuario, avisoprograma, balanco, balanco_age, balanco_produto, balancos, banco, bandcartao, bkp_estatvenda, bolobsparceiro, bombeiro, bonif_comprador, c170, campofixo, campofixo_usuario, carga, cartacobranca, casoteste, catalogo, catalogo_produto, cce, centrocusto, certificacao, certificado_programa, certificado_roteiro, cest, cidade, cidade_ibge, ciot, classatendimento, classcfop, classe, classe_cliente, classfiscal, classparametro, cliente, cliente_max, cliente_vendedor_max, cnae, comissao, composicaokit, condicao, condicaopagto, conhecfrete, consumo, contabilista, contacontabil_cfop, contafinanceira, contager_titulo, controle_palm, controle_visita, controledevolucao, conversao_vendedor, conversao_vendedormb, cotacao, creditopiscofins, cst_correspondente, cst_interna, cte, custo, custo_acess, custo_medio, custo_nf, custo_produto, custo_produto_empresa, dadoscamarafria, dadoscobranca, dare, dav, depen_validacao, desc_com, desc_comv, descricao_cst, despacho, despesaveiculo, diautel, docrec, email_assunto, email_log, email_parceiro, empresa, endcobranca, enderecoextra, enquadramento_ipi, enviocartacob, enviototal, equipamento, equipe_mes, estado, estatvenda, estatvenda090520231456, estoque, estoque201908121100, estoque201908131623, estoque_separador, etiqueta, etiqueta_cliente, evento_spc, fatura, fecha_gerencial, fechacontafin, fechamentocaixa, folhacheque, formapagto, formapagto_contafin, formapagto_nfc, fornec_produto, fornec_produto14032023, fornec_produto_24092025, fornecedor, fornecedor_conversao, frequencia, func_lanc, func_lanc_20190801, func_lanc_cheque, func_lanc_padrao, func_lancexc, funcao, funcionario, funcionario_contafin, garantia, gaveta, genero_ncm, gnre, gnre_nf, grupoperfil_cnae, grupoproduto, hist_mdfe, hist_parametro, hist_perfiltributario, hist_permissao, historico_cnab, historico_ncm, historico_peso, historico_spc, histtarefa, impnotas, importacaodados, imposto, imposto_item, impressoraecf, indice, indicedia, inf_cliente, infcheque, infcomercial, infcomercialced, item_balanco_age, item_bonif_comprador, item_consumo, item_ent_prod, item_locacao, item_montagemkit, item_notafiscal, item_orcamento, item_planoteste, item_prod_similar, item_saida_prod, item_sincronizacao, item_transferencia, itemcomissao, itemcotacao, itemcusto_acess, itemlayout, itemnfentrada, itempedidocompra, itempedvenda, itempedvendacomissao, itemregimeinterno, itemregimeinterno_nf, itemreqestoque, itemvolumesaida, itens_processados, lancimposto, layoutimpressao, liberacao, liberacao_cliente, linhaproduto, lista_ncm_existente, lista_preco, listaespera, locacao, local_estoque, log_endereco_produto, logo, lotelocacao, lotemanifesto, lotenfe, lotepagamento_repasse, loterecebimento, marca_fornecedor, marca_produto, max_produto, maxclientemb, mdfe, mensagem, menu2, menu3, menu_permissao3, modelo_email, modelo_parceiro_email, montadoraveiculo, montagemkit, motivo_cnab, motivo_desoneracao, motivo_exc_spc, mov_estoque, mov_parceiro, movfinanceira, movtitulo, naturezarec_piscofins, ncm, nfe, nfe_mensagem, nfedestinadas, nfentrada, notafiscal, notasseq, objeto, obs_lancfiscal, obsvalidacao, ocor_cnab, ocorrencia_spc, ofx, ofx_movfin, ofx_movimento, old_estatvenda, opciot, operadora, opfiscal, orcamento, orcamentoseq, origem_cst, origem_venda, pagamento, pagamentociot, paises, papel, param_programa, param_relatoriosweb, parametro, parametro_layout, paramlayout, parceiro, parceiro_gerencial, parcelamento, parcelamento_func_lanc, pedcompra_aux, pedidocompra, pedidofrete, pedidovenda, pedvenda_veiculo, pedvenda_vendedor, perfiltributario, perfiltributario_cnae, perfiltributario_empresa, perfiltributario_ncm, perfiltributario_uf, perfiltributario_uforigem, pergunta, perm_programa, pesocaminhao, planoconta, planoconta_contabil, planoteste, prazovenda, preco, preco20190813, preco20231010, precobkp, precobkp24072019, precocerto, premio_inadimp, prevenda, previsao_blocok, proced_programa, procedimento, processamento, prod_similar, producaodiaria, produto, produto3107, produto_bkp201907261117, produto_ent_saida, produtobkp, produtobrinde, produtocodigofornecedor_max, produtos_max, produtos_projetos, programaini, projetomodulo, ramoatividade, rankingacesso, rankingacesso3, recebimentomk, reducaobasecalc, regime_tributariocliente, regimeinterno, regimeinterno_nf, registro60, registros, regk200, relatoriosweb, reqestoque, requisicao, retciot, retornonfe, rota_pda, roteiro, saldo_mov_estoque, saldoestoque, schema_migrations, segmentacao, seq_arqremessa_spc, sequencial, serie, servico, servico_acessorio, sincronizacao, sittrib_ipi, sittrib_piscofins, sittributaria, sittributariauf, socioempresa, solic_paramrelweb, solic_relweb, status_separacao, tabela_sinc, tabela_sincronizacao, tabela_teste, tarefa, tipo_func_lanc, tipo_processamento, tipo_visita, tipodespesa, tipoembalacao, tipoequipamento, tipoproduto, tipotitulo, titrecorrente, titulo, titulo20202902, titulo_infcheque, titulo_max, titulo_maxmb, titulocartao, totacertado, totcomissao, transf_estoque, transf_serie, transfefin, transferencia, transp_cidade, transportadora, trib_fiscal, turnoproducaodiaria, tx_bandcartao, ult_mov_produto, unidade, vagenda, valida_pedido, validacao, varea, vcidade, veiculo, veiculoano, veiculomodelo, venda_anual, vendapgto, vendaspgto, vendedor, vendedorsaldoflex, vestoquetotal, viagemciot, vimposto_item, vitem_notafiscal, vitempedvenda, vitempedvendab, vn_investimentos, vn_tot_pago, vn_valor, vnotafiscal, volumesaida, vparceiro, vpedido, vpedidovenda, vprodreserv, vprodutovenda, vqtde, vrelmovcontaregimecaixa, vrelmovcontaregimecompetencia, vrelmovcontaregimevencimento, vsaldo_produto, vseparado, vtitulosconciliados, vusuario, vvendas, vvendaspgto, vvendaspgto1007, vvendaspgto_maraba
+
+== TABELAS DE INTERESSE (colunas) ==
+
+[altera_preco]
+  i_cdaltera_preco  integer
+  d_data  timestamp without time zone
+  i_cdfuncionario  integer
+  i_cdproduto  integer
+  i_cdlista_preco  integer
+  f_acao  character
+  n_precocusto_old  numeric
+  n_markuplista_old  numeric
+  n_indicedesconto_old  numeric
+  n_precovenda_old  numeric
+  n_perclucratividade_old  numeric
+  n_descmax_old  numeric
+  n_precocusto_new  numeric
+  n_markuplista_new  numeric
+  n_indicedesconto_new  numeric
+  n_precovenda_new  numeric
+  n_perclucratividade_new  numeric
+  n_descmax_new  numeric
+
+[anexo_produto]
+  i_cdanexo_produto  integer
+  i_cdproduto  integer
+  c_url_anexo  character varying
+  c_anexo  character varying
+  created_at  timestamp without time zone
+  updated_at  timestamp without time zone
+
+[area]
+  i_cdarea  integer
+  c_nomearea  character varying
+  f_situacao  character
+  i_qtdiasposvenda  integer
+  n_pedidominpfrete  numeric
+  f_tempalm  character
+  n_descmaximo  numeric
+  n_descmaximoprom  numeric
+  i_cdlista_preco  integer
+  i_cdlista_precoprom  integer
+  i_cdfuncresponsavel  integer
+  i_cdsupervisor  integer
+  n_descminimo  numeric
+  i_cdempresa  smallint
+  i_cdgerente  integer
+  d_atualizacao  timestamp without time zone
+  i_contmens  integer
+  c_senha  character varying
+  f_palm  character
+  i_cdlista_precopalmprom  integer
+  i_cdlista_precopalm  integer
+  n_descmaximocpf  numeric
+  n_descmaximopromcpf  numeric
+  i_cdlista_precocpf  integer
+  f_cobra_ipi  character
+  f_cobra_substituicaotrib  character
+  i_cdlocal_estoque  integer
+  f_geraimpostant  character
+  f_desc_st_nf  character
+  f_desc_ipi_nf  character
+  i_qtdeparcelasubst  integer
+  i_cdlista_precowebprom  integer
+  i_cdlista_precoweb  integer
+
+[balanco]
+  i_cdbalanco  integer
+  i_cdproduto  integer
+  n_quantidade  numeric
+  d_inicio  timestamp without time zone
+  d_fim  timestamp without time zone
+  i_cdfuncionario  integer
+  i_cdlocal_estoque  integer
+  i_cdmov_estoque  integer
+  f_status  character
+  d_confirmacao  timestamp without time zone
+  n_estoque_inicio  numeric
+  n_estoque_final  numeric
+  n_reserva_inicio  numeric
+  n_reserva_final  numeric
+  n_estoque_confirmado  numeric
+  i_cdbalancos  integer
+  n_preco_custo  numeric
+
+[balanco_age]
+  i_cdbalanco_age  integer
+  c_descricao  character varying
+  d_inicio  timestamp without time zone
+  d_fim  timestamp without time zone
+  i_total_produtos  integer
+  i_total_produtos_feito_balanco  integer
+  i_cdempresa  integer
+  i_cdlocal_estoque  integer
+
+[balanco_produto]
+  i_cdproduto  integer
+  i_cdlocal_estoque  integer
+  n_customedio  numeric
+  n_precocusto  numeric
+  n_pcusto  numeric
+  f_tpproduto  character
+
+[balancos]
+  i_cdbalancos  integer
+  c_identificador  character varying
+  d_balanco  timestamp without time zone
+  f_status  character
+  i_cdparceiro_responsavel  integer
+  i_cdlocal_estoque  integer
+  i_cdparc_fornecedor  integer
+  n_vlrtotal  numeric
+  f_enviadocoaf  character varying
+
+[bkp_estatvenda]
+  i_cdestatvenda  integer
+  i_cdproduto  integer
+  i_ano  integer
+  i_mes  integer
+  n_precocusto  numeric
+  n_qtdevenda  numeric
+  n_totalvenda  numeric
+  n_totalcusto  numeric
+  n_totalliquido  numeric
+  i_cdempresa  integer
+  n_mediavendadia  numeric
+  f_abcvenda  character
+  f_abclucra  character
+  i_qtde_dias_mes  integer
+  i_qtdecliente  integer
+  n_mediacliente  numeric
+  n_qtdepedida  numeric
+  f_abcpopularidade  character varying
+
+[catalogo_produto]
+  i_cdcatalogoproduto  integer
+  i_cdcatalogo  integer
+  i_cdproduto  integer
+  f_publicado  character
+  i_pagina  integer
+  i_posicao_pagina  integer
+
+[cliente_max]
+  cliid  integer
+  clitipo  smallint
+  clitipocad  smallint
+  cliprofissao  integer
+  clinome  character varying
+  clicpfcgc  character varying
+  clirginsc  character varying
+  clifantasia  character varying
+  clifatend  character varying
+  clifatbairro  character varying
+  clifatcidade  character varying
+  clifatuf  character varying
+  clifatcep  character varying
+  clicobend  character varying
+  clicobbairro  character varying
+  clicobcidade  character varying
+  clicobuf  character varying
+  clicobcep  character varying
+  clidatcad  character varying
+  clidatnasc  character varying
+  clidatpricomp  character varying
+  clidatultcomp  character varying
+  clilimitcred  numeric
+  cliconceito  integer
+  cliobsvend  text
+  clifone  character varying
+  clifax  character varying
+  clicelular  character varying
+  clisite  character varying
+  cliemail  character varying
+  clicontnome1  character varying
+  clicontdepto1  character varying
+  clicontfone1  character varying
+  clicontnome2  character varying
+  clicontdepto2  character varying
+  clicontfone2  character varying
+  clivendpref  integer
+  clicartnum  character varying
+  clicartsenha  character varying
+  clicartvalid  character varying
+  clicartmat  character varying
+  climaladir  integer
+  clicartcob  integer
+  clidesativa  smallint
+  clifoto  character varying
+  clirefcomnome1  character varying
+  clirefcomcontat1  character varying
+  clirefcomfone1  character varying
+  clirefcomnome2  character varying
+  clirefcomcontat2  character varying
+  clirefcomfone2  character varying
+  clirefcomnome3  character varying
+  clirefcomcontat3  character varying
+  clirefcomfone3  character varying
+  clirefpesnome1  character varying
+  clirefpescontat1  character varying
+  clirefpesfone1  character varying
+  clirefpesnome2  character varying
+  clirefpescontat2  character varying
+  clirefpesfone2  character varying
+  clirefpesnome3  character varying
+  clirefpescontat3  character varying
+  clirefpesfone3  character varying
+  clialteravenda  smallint
+  clitabpreco  integer
+  clibpdin  smallint
+  clibpcartaod  smallint
+  clibpcheq  smallint
+  clibpdeposito  smallint
+  clibpcartaoc  smallint
+  clibpcheqpre  smallint
+  clibpcarteira  smallint
+  clibpboleto  smallint
+  cliatacado  smallint
+  clideferidoie  character varying
+  clitxjuro  numeric
+  cliusatxjuro  smallint
+  cliplaca  character varying
+  clicarteiradiavenc  integer
+  cliimgfoto  character varying
+  cliususenha  character varying
+  cliusuperfil  integer
+  cliusucompro  numeric
+  cliusucomserv  numeric
+  cliusumeta  numeric
+  cliusuloginid  integer
+  clipostousaprecodif  smallint
+  clipostoprecodata  character varying
+  cliempchaveacesso  character varying
+  cliusuccusto  integer
+  clirotaid  integer
+  cliusucontamov  integer
+  clifatendref  character varying
+  clifatcidcodibge  integer
+  clicobcidcodibge  integer
+  clicalculaicmssubst  integer
+  clicadsexo  character varying
+  clicadestcivil  character varying
+  clicadnaturalidadecidade  character varying
+  clicadnaturalidadeuf  character varying
+  clicadnomepai  character varying
+  clicadnomemae  character varying
+  clicadnumdependentes  integer
+  clifatendtipo  character varying
+  clifatendtempomeses  integer
+  clicadfaturamentomensal  numeric
+  clidadosprofnomeempresa  character varying
+  clidadosprofcnpj  character varying
+  clidadosprofend  character varying
+  clidadosprofbairro  character varying
+  clidadosprofcidade  character varying
+  clidadosprofuf  character varying
+  clidadosprofcep  character varying
+  clidadosproffone  character varying
+  clidadosprofdataadmissao  character varying
+  clidadosprofocupacao  character varying
+  clidadosprofcargo  character varying
+  clidadosprofrendamensal  numeric
+  clidadosprofoutrasrendas  numeric
+  clidadosbancnumbanco  integer
+  clidadosbancnomebanco  character varying
+  clidadosbancagencia  character varying
+  clidadosbancnumconta  character varying
+  clidadosbanctipoconta  character varying
+  clidadosbancdataconta  character varying
+  clidadosbancfoneag  character varying
+  clipostoidentncartao  character varying
+  proinssretidofonte  integer
+  proissretidofonte  integer
+  proirretidofonte  integer
+  cliinssretidofonte  integer
+  cliissretidofonte  integer
+  cliirretidofonte  integer
+  clioticalongeodesf  numeric
+  clioticalongeodcil  numeric
+  clioticalongeodeixo  numeric
+  clioticalongeoddnp  numeric
+  clioticalongeodalt  numeric
+  clioticalongeoeesf  numeric
+  clioticalongeoecil  numeric
+  clioticalongeoeeixo  numeric
+  clioticalongeoednp  numeric
+  clioticalongeoealt  numeric
+  clioticapertoodesf  numeric
+  clioticapertoodcil  numeric
+  clioticapertoodeixo  numeric
+  clioticapertooddnp  numeric
+  clioticapertoodalt  numeric
+  clioticapertoodad  numeric
+  clioticapertooeesf  numeric
+  clioticapertooecil  numeric
+  clioticapertooeeixo  numeric
+  clioticapertooednp  numeric
+  clioticapertooealt  numeric
+  clioticapertooead  numeric
+  clioticamedicoid  integer
+  cliobsgeral  text
+  cliusubloqosconcluir  character
+  cliusubloqosabrir  character
+  cliusubloqoscancelar  character
+  cliusubloqconsultavendaoutrosvend  character
+  clisocionome1  character varying
+  clisociocpf1  character varying
+  clisociorg1  character varying
+  clisociodatanasc1  character varying
+  clisocionome2  character varying
+  clisociocpf2  character varying
+  clisociorg2  character varying
+  clisociodatanasc2  character varying
+  cliusubloqcontapagarquitar  character
+  cliusubloqcontapagarreceber  character
+  cliusubloqcontapagarcancelar  character
+  cliusubloqcontareceberquitar  character
+  cliusubloqcontareceberreceber  character
+  cliusubloqcontarecebercancelar  character
+  clifatendnumero  character varying
+  clicobendnumero  character varying
+  clicontribuinte  character
+  clisociofone1  character varying
+  clisociofone2  character varying
+  cliramoatividade  character varying
+  clicarteiradiavencadicional  integer
+  cliregimeapuracao  integer
+  clidadosbancobs  text
+  cliusubloqosreceberantecipado  character
+  cliusufarmaciapopularusuario  character varying
+  cliusufarmaciapopularsenha  character varying
+  cliconsulta  text
+  cliusubloqcontapagarreativar  character
+  cliusubloqcontareceberreativar  character
+  cliportadorcobrebemid  integer
+  zzz_clipostotipoprecodif  integer
+  cliusucodexp  integer
+  clicarteiradiavencsemana  smallint
+  clitipoconvenio  character
+  cliconveniorefid  integer
+  clicadnomeconjuge  character varying
+  cliempchaveacesso2  character varying
+  clipostoprecocomb1  numeric
+  clipostoprecocomb2  numeric
+  clipostoprecocomb3  numeric
+  clipostoprecocomb4  numeric
+  clipostoprecocomb5  numeric
+  clipostoprecocomb6  numeric
+  clipostoprecocomb7  numeric
+  clipostoprecocomb8  numeric
+  clipostoprecocomb9  numeric
+  clipostoprecocomb10  numeric
+  cliim  character varying
+  clioticadatavencconsulta  character varying
+  cliusubloqcontapagaralterar  character
+  cliusubloqcontareceberalterar  character
+  cliusuusamaxvendasandroid  character
+  cliempchavedtvalidade  character varying
+  cliusumenucompleto  character
+  cliimpostoid  integer
+  clipostogrupobico  integer
+  cliusuariousasistema  character
+  cliusubloqcadproalterar  character
+  cliempchaveusugravou  integer
+  clidiasavisovisita  integer
+  cligpslatitude  bigint
+  cligpslongitude  bigint
+  cliusubloqcadproalterarpreco  character
+  clioticaobs  text
+  cliusubloqt351alterartec  character
+  clidescontoautoaplicar  character
+  clidescontoautoaliq  numeric
+  cliusubloqcontapagarmarcarcontaperdida  character
+  cliusubloqcontarecebermarcarcontaperdida  character
+  dataultalteracao  character varying
+  cliindicadoraliqcom  numeric
+  cliusubloqcadclialterarstatus  character
+  cliusubloqcadpronovo  character
+  cliusubloqcadclinovo  character
+  cliempchaveqtdmaquinas  integer
+  cliempchaveacesso2complemento  character varying
+  cliusucad  integer
+  cliusumenucompletomaxfood  character
+  clicadandroidpendenterevisao  character
+  cliusubloqcadproalterardescricao  character
+  clicartaofidelidadenumero  character varying
+  clicartaofidelidadesenha  character varying
+  cliobsnfe  text
+  cliusubloqoslancarproduto  character
+  cliusubloqoslancarservico  character
+  clidatacasamento  character varying
+  clilogprecodif  text
+  cligrupoimpostoid  integer
+  cliusapgtdiastoleranciajuros  character
+  clipgtdiastoleranciajuros  integer
+  cliusapgtaliqmultaatraso  character
+  clipgtaliqmultaatraso  numeric
+  clifarmaciafazusomedusocont  character
+  cliportadoracbrid  integer
+  cliusubloqcadpromateriaprima  character
+  cliusuidpdv  character varying
+  cliusubloqcadclialterarcrediario  character
+  clioticalongeodco  numeric
+  clioticalongeoeco  numeric
+  clioticapertoodco  numeric
+  clioticapertooeco  numeric
+  cliusualiqaltlimitecadcli  numeric
+  clilimitcredoriginal  numeric
+  clicarteiraprazovencdias  integer
+  cliusumaxvendasandroidbloqcadprodutos  character
+  cliusubloqcadprovisualizarpcusto  character
+  clidatademissao  character varying
+  cliconsumidorfinal  character
+  cliusubloqcaixacancelarvenda  character
+  clisocio1end  character varying
+  clisocio1endnumero  character varying
+  clisocio1endbairro  character varying
+  clisocio1endcep  character varying
+  clisocio1endcidade  character varying
+  clisocio1enduf  character varying
+  clisocio2end  character varying
+  clisocio2endnumero  character varying
+  clisocio2endbairro  character varying
+  clisocio2endcep  character varying
+  clisocio2endcidade  character varying
+  clisocio2enduf  character varying
+  clivedqtddiasvencidobloqueio  integer
+  cliusupostosomenteabastproprio  character
+  clipostosolicitasenhaprecodif  character
+  clipostosenhaprecodif  character varying
+  cliusubloqcontapagaralterarvalor  character
+  cliusubloqcontareceberalterarvalor  character
+  cliusumaxvendasandroidfiltrargrupoprod  character
+  cliacompanhamento  text
+  cliorigemid  integer
+  cliindicadoraliqcomserv  numeric
+  cliusubloqconsultaorcoutrosvend  character
+  cliusubloqcontareceberalterarjuros  character
+  cliusubloqcontapagaralterarjuros  character
+  cliusubloqosimprimir  character
+  cliusareceituarioagronomico  character
+  clidependenterefid  integer
+  clidependente  character
+  zzz_clidiassemanavisita  character varying
+  clidatavisita  character varying
+  cliusubloqdelitemmaxcom  character
+  climaxdatavendedorid  integer
+  climaxdatavlradesao  numeric
+  climaxdatavlrmensalidade  numeric
+  climaxdatatapid  integer
+  climaxdataobs  text
+  cliusubloqcontamovnovo  character
+  cliusubloqcontamovalterardatalanc  character
+  cliusubloqcontamovdevestorno  character
+  cliusubloqcontamovalterarvalor  character
+  cliusubloqcontamovcancelar  character
+  clidominiosistemacodcontacliente  character varying
+  clidominiosistemacodcontafornecedor  character varying
+  clidatavisitahoraini  character varying
+  clidatavisitahorafim  character varying
+  clivetcrmv  character varying
+  cliusumaxvendasandroidfiltrarfabricante  character
+  cliusubloqosmostrarconcluida  character
+  cliusubloqosmostrarimprimir  character
+  cliusubloqvetcaractanimal  character
+  cliusubloqconsultarptoutrosvend  character
+  cliusubloqcontapagaralterarfinanfaturado  character
+  cliusubloqcontareceberalterarfinanfaturado  character
+  cliusubloqvendatipoorc  character
+  cliusubloqcadclibotaoserasa  character
+  cliusumetapordia  numeric
+  clivisitatipoid  integer
+  clivedwebususenha  character varying
+  clivedwebusuinternet  character
+  clivedwebusuvendaliberada  character
+  clivedwebusuprimeiroacesso  character
+  climaxdatarateiocredito_ag_01  character varying
+  climaxdatarateiocredito_cc_01  character varying
+  climaxdatarateiocredito_cc_dig_01  character varying
+  climaxdatarateiocredito_aliq_01  numeric
+  climaxdatarateiocredito_obs_01  character varying
+  climaxdatarateiocredito_ag_02  character varying
+  climaxdatarateiocredito_cc_02  character varying
+  climaxdatarateiocredito_cc_dig_02  character varying
+  climaxdatarateiocredito_aliq_02  numeric
+  climaxdatarateiocredito_obs_02  character varying
+  climaxdatarateiocredito_ag_03  character varying
+  climaxdatarateiocredito_cc_03  character varying
+  climaxdatarateiocredito_cc_dig_03  character varying
+  climaxdatarateiocredito_aliq_03  numeric
+  climaxdatarateiocredito_obs_03  character varying
+  cliusubloqcadproofertapromocao  character
+  cliusapgtdesconto  character
+  clipgtdescontoaliq  numeric
+  clipgtdescontovlr  numeric
+  cliusumaxvendasandroidbloqcontasreceber  character
+  cliusualiqdescmax  numeric
+  cliusualiqdescmaxger  numeric
+  cliusuidpdvsenhagerentecript  character varying
+  cliusupermitecadastrarcliente  character
+
+[contabilista]
+  i_cdcontabilista  integer
+  i_cdcidade  integer
+  i_cdempresa  integer
+  c_nome  character varying
+  c_endereco  character varying
+  c_bairro  character varying
+  c_cpf  character varying
+  c_cnpj  character varying
+  c_crc  character varying
+  c_telefone  character varying
+  c_fax  character varying
+  c_email  character varying
+  c_cep  character varying
+  c_numend  character varying
+  c_compend  character varying
+  d_cadastro  timestamp without time zone
+
+[cotacao]
+  i_cdcotacao  integer
+  d_cotacao  timestamp without time zone
+  f_geroupedido  character
+  c_descricao  character varying
+  i_cdempresa  integer
+  i_cdfuncionario  integer
+  c_observacao  character varying
+  f_status  character
+  i_cdfunc_liberacao  integer
+  d_liberacao  timestamp without time zone
+  i_cdlinha  integer
+  i_cdgrupo  integer
+  i_cdfornecedor  integer
+  i_cdproduto  integer
+  i_cdcomprador  integer
+  f_abclucra  character
+  f_abcvenda  character
+  f_abcpopularidade  character
+  f_fornecbase  character
+  f_prodestmin  character
+  i_mes  integer
+  i_ano  integer
+  i_messazonal  integer
+  i_anosazonal  integer
+  f_qtdpedida  character
+  f_previsao  character
+  f_aseparar  character
+  f_separado  character
+  f_alteradiasestoqueideal  character
+  i_diasestoqueideal  integer
+  f_tpfrete  character
+  n_custofrete  numeric
+  i_cdtransp  integer
+  i_cdformapagto  integer
+  n_vlrentrada  numeric
+  c_condicaopgto  character varying
+  f_mostrardadostodasempresas  character
+  f_filtrarporcompradornoproduto  character
+  i_cdmarca  integer
+  f_utilizaempresacompra  character
+
+[custo_acess]
+  i_cdcusto_acess  integer
+  n_valor  numeric
+  i_cdlista  integer
+  i_cdparc_fornecedor  integer
+  n_valordespesas  numeric
+  n_vlrtotal  numeric
+  i_cdlocal_estoque  integer
+  f_status  character
+  i_cdparceiro_responsavel  integer
+  d_entrada  timestamp without time zone
+  c_identificador  character varying
+
+[custo_medio]
+  i_cdcusto_medio  integer
+  i_cdnf  integer
+  i_cdnfentrada  integer
+  i_cdproduto  integer
+  n_vlrcusto  numeric
+  n_vlrcustoantigo  numeric
+  n_qtdentrada  numeric
+  n_qtdantiga  numeric
+  n_customedio  numeric
+  d_entrada  timestamp without time zone
+  n_customedioanterior  numeric
+  n_saldomediototal  numeric
+  c_cdprodforn_ultcompra_atual  character varying
+  c_cdprodforn_ultcompra_anterior  character varying
+  n_ultimoprecocompra_atual  numeric
+  n_ultimoprecocompra_anterior  numeric
+  i_cdultimofornecedor_atual  integer
+  i_cdultimofornecedor_anterior  integer
+  n_aliqipi_ultcompra_atual  numeric
+  n_aliqipi_ultcompra_anterior  numeric
+  n_aliqicms_ultcompra_atual  numeric
+  n_aliqicms_ultcompra_anterior  numeric
+  n_aliqicms_subst_atual  numeric
+  n_aliqicms_subst_anterior  numeric
+  n_perc_frete_atual  numeric
+  n_perc_frete_anterior  numeric
+  n_precocusto_atual  numeric
+  n_precocusto_anterior  numeric
+  n_aliqicms_antec_atual  numeric
+  n_aliqicms_antec_anterior  numeric
+  n_perc_desp_ad_ultcompra_atual  numeric
+  n_perc_desp_ad_ultcompra_anterior  numeric
+  n_aliqdifal_ultcompra_atual  numeric
+  n_aliqdifal_ultcompra_anterior  numeric
+  n_pcusto_atual  numeric
+  n_pcusto_anterior  numeric
+  f_comprabloq_anterior  character
+  f_situacao_anterior  character
+  f_vendabloq_anterior  character
+  f_enviapalm_anterior  character
+  f_listapreco_anterior  character
+  f_recalculado  character
+  i_cdempresa  integer
+  n_perc_desconto_anterior  numeric
+  n_perc_desconto_atual  numeric
+
+[custo_produto]
+  i_cdproduto  integer
+  n_custo  numeric
+
+[custo_produto_empresa]
+  i_cdcusto_produto_empresa  integer
+  i_cdempresa  integer
+  i_cdproduto  integer
+  n_ultimoprecocompra  numeric
+  i_cdultimofornecedor  integer
+  n_aliqipi_ultcompra  numeric
+  n_aliqicms_ultcompra  numeric
+  n_perc_frete  numeric
+  n_aliqicms_subst  numeric
+  n_precocusto  numeric
+  n_aliqicms_antec  numeric
+  n_perc_desp_ad_ultcompra  numeric
+  n_aliqdifal_ultcompra  numeric
+  n_pcusto  numeric
+  n_perc_desconto  numeric
+
+[empresa]
+  i_cdempresa  smallint
+  i_cdcidade  integer
+  i_cdparceiro  integer
+  c_nome  character varying
+  c_endereco  character varying
+  c_cnpj  character varying
+  c_nomefantasia  character varying
+  c_bairro  character varying
+  c_telefone  character varying
+  c_inscrestadual  character varying
+  f_situacao  character
+  n_aliqicms_outrouf  numeric
+  n_aliqicms_outroufj  numeric
+  c_cep  character varying
+  c_cxpostal  character varying
+  c_email  character varying
+  c_numend  character varying
+  c_compend  character varying
+  i_nrmaxnfpermitido  integer
+  i_nralertarnfliberada  integer
+  i_nrfreqalertanflib  integer
+  c_responsavel  character varying
+  i_cdparceiroinfomais  integer
+  c_arqcontabil  character varying
+  c_serienf  character varying
+  c_banco  character varying
+  c_agencia  character varying
+  c_contacorrente  character varying
+  c_titularconta  character varying
+  c_certificado_nfe  character varying
+  f_reducaobasecalcicms  character
+  c_contador  character varying
+  c_smtp  character varying
+  c_login  character varying
+  c_senha  character varying
+  i_porta  integer
+  f_usassl  character
+  c_certificado_nfe2  character varying
+  c_cpf_cnpj_responsavel  character varying
+  c_cpf_cnpj_contador  character varying
+  c_crc_contador  character varying
+  f_perfil  character
+  i_regimeapuracao_piscofins  integer
+  i_tipocontribuicao_piscofins  integer
+  c_tare  character
+  i_estoquedefault  integer
+  d_venc_certificado  timestamp without time zone
+  f_emailcert_enviado  character varying
+  c_serienf_scan  character varying
+  i_nrmaxnfpermitido_scan  integer
+  i_nrmaxnf  integer
+  c_seriect  character varying
+  i_ultimact  integer
+  c_nome_desc  character varying
+  c_pathpdf_notafiscal  character varying
+  n_icmsmensal_supersimples  numeric
+  f_supersimples  character varying
+  f_cobraipi  character varying
+  c_csc  character varying
+  c_idcsc  character varying
+  c_serienfce  character varying
+  i_nrmaxnfce  integer
+  c_serienmdfe  character varying
+  c_seriemdfe  character varying
+  i_nrmaxmdfe  integer
+  c_chave_cliente  character varying
+  i_mailmethod  integer
+  i_mailmode  integer
+  i_mailtls  integer
+  c_mens_procon  character varying
+  c_token  character varying
+  i_ssltype  integer
+  i_ssllib  integer
+  i_cryptlib  integer
+  i_httplib  integer
+  i_xmlsignlib  integer
+  i_idcsrt  integer
+  c_csrt  character varying
+  c_cdsuframa  character varying
+  i_cdlistaprecoentrtransf  integer
+  n_percsobrecustotransf  numeric
+  f_tppgto  character
+  f_regime_apuracao  character
+  d_ingresso_lucro_real  timestamp without time zone
+  f_desc_st_nf  character
+  f_desc_ipi_nf  character
+  i_cdestoqueseparacao  integer
+  f_transfbcprecovenda  character
+  i_cdempresacompra  integer
+  i_cdarea_marketplace  integer
+  f_usaprecovenda_transf  character
+  f_contingencia_svc  character
+  d_inicio_contingencia  timestamp without time zone
+  i_cdclienterelacionado  integer
+  f_nfe_sincrono  character
+  f_isencao_icms_suframa  character
+  f_isencao_ipi_suframa  character
+  n_perc_bc_st_tranf  numeric
+  f_abate_icms_custo_transf  character
+  f_abate_ipi_custo_transf  character
+  f_abate_pis_custo_transf  character
+  f_abate_cofins_custo_transf  character
+  n_perccustofixo  numeric
+  n_percmargemlucro  numeric
+  n_percir  numeric
+  n_perccomissao  numeric
+  n_percoutros  numeric
+  c_senha_certificado  character varying
+
+[estatvenda]
+  i_cdestatvenda  integer
+  i_cdproduto  integer
+  i_ano  integer
+  i_mes  integer
+  n_precocusto  numeric
+  n_qtdevenda  numeric
+  n_totalvenda  numeric
+  n_totalcusto  numeric
+  n_totalliquido  numeric
+  i_cdempresa  integer
+  n_mediavendadia  numeric
+  f_abcvenda  character
+  f_abclucra  character
+  i_qtde_dias_mes  integer
+  i_qtdecliente  integer
+  n_mediacliente  numeric
+  n_qtdepedida  numeric
+  f_abcpopularidade  character varying
+
+[estatvenda090520231456]
+  i_cdestatvenda  integer
+  i_cdproduto  integer
+  i_ano  integer
+  i_mes  integer
+  n_precocusto  numeric
+  n_qtdevenda  numeric
+  n_totalvenda  numeric
+  n_totalcusto  numeric
+  n_totalliquido  numeric
+  i_cdempresa  integer
+  n_mediavendadia  numeric
+  f_abcvenda  character
+  f_abclucra  character
+  i_qtde_dias_mes  integer
+  i_qtdecliente  integer
+  n_mediacliente  numeric
+  n_qtdepedida  numeric
+  f_abcpopularidade  character varying
+
+[estoque]
+  i_cdestoque  integer
+  n_qtdestoque  numeric
+  i_cdproduto  integer
+  i_cdlocal_estoque  integer
+  n_reservadosaida  numeric
+  n_previsaoentrada  numeric
+  n_qtderep  numeric
+  c_corredor  character varying
+  c_corredor1  character varying
+  n_estoqueideal  numeric
+  n_estoqueminimo  numeric
+  i_diasestoqueideal  numeric
+  i_diasestoqueminimo  numeric
+  i_escaninho  integer
+  i_escaninho1  integer
+  n_fileira  numeric
+  n_fileira1  numeric
+  d_ultbalanco  timestamp without time zone
+  i_cdbalanco  integer
+  n_qtdminimo  numeric
+  n_qtdmaximo  numeric
+  f_controla_estoque  character
+  f_transfere  character
+  temp_endereco  character varying
+  d_primeiraprevisao  date
+
+[estoque201908121100]
+  i_cdestoque  integer
+  n_qtdestoque  numeric
+  i_cdproduto  integer
+  i_cdlocal_estoque  integer
+  n_reservadosaida  numeric
+  n_previsaoentrada  numeric
+  n_qtderep  numeric
+  c_corredor  character varying
+  c_corredor1  character varying
+  n_estoqueideal  numeric
+  n_estoqueminimo  numeric
+  i_diasestoqueideal  numeric
+  i_diasestoqueminimo  numeric
+  i_escaninho  integer
+  i_escaninho1  integer
+  n_fileira  numeric
+  n_fileira1  numeric
+  d_ultbalanco  timestamp without time zone
+  i_cdbalanco  integer
+  n_qtdminimo  numeric
+  n_qtdmaximo  numeric
+  f_controla_estoque  character
+  f_transfere  character
+  temp_endereco  character varying
+
+[estoque201908131623]
+  i_cdestoque  integer
+  n_qtdestoque  numeric
+  i_cdproduto  integer
+  i_cdlocal_estoque  integer
+  n_reservadosaida  numeric
+  n_previsaoentrada  numeric
+  n_qtderep  numeric
+  c_corredor  character varying
+  c_corredor1  character varying
+  n_estoqueideal  numeric
+  n_estoqueminimo  numeric
+  i_diasestoqueideal  numeric
+  i_diasestoqueminimo  numeric
+  i_escaninho  integer
+  i_escaninho1  integer
+  n_fileira  numeric
+  n_fileira1  numeric
+  d_ultbalanco  timestamp without time zone
+  i_cdbalanco  integer
+  n_qtdminimo  numeric
+  n_qtdmaximo  numeric
+  f_controla_estoque  character
+  f_transfere  character
+  temp_endereco  character varying
+
+[estoque_separador]
+  i_cdestoque_separador  integer
+  i_cdparceiro  integer
+  i_cdlocal_estoque  integer
+  f_movimentacao  character varying
+
+[fecha_gerencial]
+  i_cdfecha_gerencial  integer
+  i_ano  integer
+  i_cdempresa  integer
+  i_mes  integer
+  d_fechamento  timestamp without time zone
+  n_conta_areceber  numeric
+  n_conta_apagar  numeric
+  n_custo_estoque  numeric
+  n_tot_faturado  numeric
+  n_tot_custo_fatur  numeric
+  n_tot_comissao  numeric
+  n_outras_desp  numeric
+  n_lucro_bruto  numeric
+  n_desp_fornecedor  numeric
+  n_desp_gerais  numeric
+  n_investimentos  numeric
+  n_tot_ent_estoque  numeric
+  n_saldo_ant  numeric
+  n_tot_pago  numeric
+  n_tot_recebido  numeric
+  n_tot_pago_caixa  numeric
+  n_tot_recb_caixa  numeric
+  n_saldo  numeric
+  n_tot_inadiplente  numeric
+  n_indice_inadiplencia  numeric
+  n_apagar_mes  numeric
+  n_areceber_mes  numeric
+  n_totdescontos  numeric
+  n_tot_vrtitulo  numeric
+  n_devolucao  numeric
+
+[fechacontafin]
+  i_cdfechacontafin  integer
+  i_cdcontafin  integer
+  d_data  timestamp without time zone
+  n_saldo  numeric
+  n_saldoanterior  numeric
+  f_fechado  character
+  n_credito  numeric
+  n_debito  numeric
+
+[fechamentocaixa]
+  i_cdfechamentocaixa  integer
+  i_cdcontafin  integer
+  d_data  timestamp without time zone
+  n_total_diferenca  numeric
+  n_total_dinheiro  numeric
+  n_total_cheque  numeric
+  n_total_cartao  numeric
+  n_valor_lancdin  numeric
+  n_valor_lanccheque  numeric
+  n_valor_lanccart  numeric
+  n_saldo_inicial  numeric
+  n_total_lancado  numeric
+  n_total_requisicao  numeric
+  n_total_outrospg  numeric
+  n_valor_lancreq  numeric
+  n_valor_lancoutros  numeric
+  n_total_pix  numeric
+  n_valor_lancpix  numeric
+  i_cdfuncionario  smallint
+
+[formapagto]
+  i_cdformapagto  integer
+  c_descricao  character varying
+  f_tef  character
+  f_permitetroco  character
+  f_quitacao  character
+  f_avista  character
+  i_cdtipotitulo  integer
+  i_cdlista_preco  integer
+  f_cartao  character
+  i_cdformapagto_nfc  integer
+  f_pix  character
+
+[fornec_produto]
+  i_cdproduto  integer
+  i_cdfornec_produto  integer
+  c_cdprodfornec  character varying
+  n_percdesconto  numeric
+  n_ipi  numeric
+  n_prcunitario  numeric
+  n_prcentrega  numeric
+  n_icms  numeric
+  c_codigo  character varying
+  n_prccusto  numeric
+  i_cdparceiro  integer
+  i_qtembfornec  numeric
+  c_codbarrasfornec  character varying
+  f_atualizado  character
+  c_marca  character varying
+  n_percicmssubst  numeric
+  i_cdempresa  integer
+  c_codreferencia_forn  character varying
+  n_perc_frete  numeric
+  n_aliqicms_subst  numeric
+  n_precocusto  numeric
+  n_aliqicms_antec  numeric
+  n_perc_desp_ad_ultcompra  numeric
+  n_aliqdifal_ultcompra  numeric
+  i_cdveiculoano  integer
+  c_observacao  character varying
+  d_atualizacao  timestamp without time zone
+
+[fornec_produto14032023]
+  i_cdproduto  integer
+  i_cdfornec_produto  integer
+  c_cdprodfornec  character varying
+  n_percdesconto  numeric
+  n_ipi  numeric
+  n_prcunitario  numeric
+  n_prcentrega  numeric
+  n_icms  numeric
+  c_codigo  character varying
+  n_prccusto  numeric
+  i_cdparceiro  integer
+  i_qtembfornec  numeric
+  c_codbarrasfornec  character varying
+  f_atualizado  character
+  c_marca  character varying
+  n_percicmssubst  numeric
+  i_cdempresa  integer
+  c_codreferencia_forn  character varying
+  n_perc_frete  numeric
+  n_aliqicms_subst  numeric
+  n_precocusto  numeric
+  n_aliqicms_antec  numeric
+  n_perc_desp_ad_ultcompra  numeric
+  n_aliqdifal_ultcompra  numeric
+  i_cdveiculoano  integer
+  c_observacao  character varying
+  d_atualizacao  timestamp without time zone
+
+[fornec_produto_24092025]
+  i_cdproduto  integer
+  i_cdfornec_produto  integer
+  c_cdprodfornec  character varying
+  n_percdesconto  numeric
+  n_ipi  numeric
+  n_prcunitario  numeric
+  n_prcentrega  numeric
+  n_icms  numeric
+  c_codigo  character varying
+  n_prccusto  numeric
+  i_cdparceiro  integer
+  i_qtembfornec  numeric
+  c_codbarrasfornec  character varying
+  f_atualizado  character
+  c_marca  character varying
+  n_percicmssubst  numeric
+  i_cdempresa  integer
+  c_codreferencia_forn  character varying
+  n_perc_frete  numeric
+  n_aliqicms_subst  numeric
+  n_precocusto  numeric
+  n_aliqicms_antec  numeric
+  n_perc_desp_ad_ultcompra  numeric
+  n_aliqdifal_ultcompra  numeric
+  i_cdveiculoano  integer
+  c_observacao  character varying
+  d_atualizacao  timestamp without time zone
+
+[funcionario]
+  i_cdfuncionario  smallint
+  c_nome  character varying
+  i_cdparceiro  integer
+  i_cdcidade  integer
+  c_endereco  character varying
+  c_bairro  character varying
+  c_cpf  character varying
+  c_telefone  character varying
+  d_cadastro  timestamp without time zone
+  c_rgorgao  character varying
+  i_cdplanoconta  integer
+  f_situacao  character
+  c_cep  character varying
+  i_cdempresa  smallint
+  c_usuarioestoque  character varying
+  c_cnh  character varying
+  f_controlafrequencia  character
+  d_nascimento  timestamp without time zone
+  d_admissao  timestamp without time zone
+  d_demissao  timestamp without time zone
+  n_limite_desconto  numeric
+  c_nomepai  character varying
+  c_nomemae  character varying
+  c_funcao  character varying
+  c_email  character varying
+  c_numend  character varying
+  c_compend  character varying
+  f_cancelavenda  character
+  d_atualizacao  timestamp without time zone
+  d_inclusao  timestamp without time zone
+  c_banco  character varying
+  c_agencia  character varying
+  c_contacorrente  character varying
+  c_titularconta  character varying
+  c_observacao  character varying
+  c_telefone2  character varying
+  c_telefone3  character varying
+  c_telefone4  character varying
+  f_respvenda  character
+  f_respfin  character
+  f_respestoq  character
+  f_respcomp  character
+  f_resppalm  character
+  f_respatuali  character
+  f_atualizacao  character
+  f_contrato  character varying
+  n_limitecompramensal  numeric
+  f_motorista  character
+  c_pix  character varying
+
+[gaveta]
+  i_cdgaveta  integer
+  c_corredor  character varying
+  i_escaninho  integer
+  n_fileira  numeric
+  i_cdlocal_estoque  integer
+  i_cdseparador  integer
+  i_cdproduto  integer
+  i_cdproduto_reposicao  integer
+  d_criacao  timestamp without time zone
+  d_reposicao  timestamp without time zone
+
+[grupoperfil_cnae]
+  i_cdgrupoperfil_cnae  integer
+  c_descricao  character varying
+
+[grupoproduto]
+  c_cdcomplgrupo  character varying
+  i_cdgrupo  integer
+  c_cdgrupo  character varying
+  c_descricao  character varying
+  c_cdcomplgrupopai  character varying
+  f_sinteticoanalitico  character
+
+[item_balanco_age]
+  i_cditem_balanco_age  integer
+  i_cdbalanco_age  integer
+  i_codimpressao  integer
+  i_cdproduto  integer
+  n_qtde_estoque  numeric
+  n_qtde_contada  numeric
+  i_ordem  integer
+  f_confirmado  character
+  c_corredor  character varying
+  i_escaninho  integer
+  n_fileira  numeric
+  f_divergencia  character
+  f_divergencia_confirmada  character
+  n_qtde_contada_log  numeric
+
+[item_consumo]
+  i_cditem_consumo  integer
+  i_cdconsumo  integer
+  i_ctitem  integer
+  i_cdproduto  integer
+  i_cdcentrocusto  integer
+  n_quantidade  numeric
+  n_precocusto  numeric
+
+[item_ent_prod]
+  i_cditem_ent_prod  integer
+  i_cdproduto  integer
+  i_cdproduto_ent_saida  integer
+  n_qtdprod_descartada  numeric
+  n_qtdprod_entrada  numeric
+  n_percentualdesconto  numeric
+  n_precounitario  numeric
+  i_nrpedido  integer
+  i_cdarea  integer
+  n_total_item  numeric
+  n_percentualdescontopedido  numeric
+
+[item_montagemkit]
+  i_cditem_montagemkit  integer
+  i_ordem  integer
+  i_cdmontagemkit  integer
+  c_descricao  character varying
+  c_corredor  character varying
+  i_escaninho  integer
+  n_fileira  numeric
+  i_cdproduto  integer
+  i_cdprodutokit  integer
+  n_quantidade  numeric
+  i_qtembalagem  integer
+  i_cdlocal_estoque  integer
+  n_qtdeseparada  numeric
+  f_separadoproduto  character
+  n_qtdcomponente  numeric
+  n_totalseparadoporkit  numeric
+  n_totalsepararkit  numeric
+
+[item_notafiscal]
+  i_cditem_notafiscal  integer
+  i_cdsittrib  integer
+  i_cdproduto  integer
+  i_cdnf  integer
+  i_ctitem  smallint
+  c_codigo  character varying
+  c_descricao  character varying
+  n_quantidade  numeric
+  n_prunitario  numeric
+  n_aliqicms  numeric
+  n_percdesconto  numeric
+  i_cdlotemanifesto  integer
+  n_precovenda  numeric
+  i_cdunidade  integer
+  n_vlricms  numeric
+  n_basecalcicms  numeric
+  n_basecalcicmssubst  numeric
+  n_vlricmssubst  numeric
+  n_vlrfreteitem  numeric
+  n_vlrseguroitem  numeric
+  i_cfop  integer
+  n_bcicmsant  numeric
+  n_icmsant  numeric
+  f_atualizado  character varying
+  i_cdclassfiscal  integer
+  n_aliqipi  numeric
+  n_vlripi  numeric
+  n_aliqaprovipi  numeric
+  n_vlraprovipi  numeric
+  n_vlrfrete  numeric
+  n_vlrseguro  numeric
+  n_vlroutros  numeric
+  c_di  character varying
+  d_di  timestamp without time zone
+  d_desembaraco  timestamp without time zone
+  i_adicao  integer
+  c_fabricante  character varying
+  n_bcimportacao  numeric
+  n_despesas_imp  numeric
+  n_vlrimposto_imp  numeric
+  n_vlriof_imp  numeric
+  n_perc_ii  numeric
+  n_vlrdesc_adicao  numeric
+  n_basecalcipi  numeric
+  c_localdesembaraco  character varying
+  c_exportador  character varying
+  i_cduf_desembaraco  integer
+  n_preco_imp  numeric
+  n_aliqpis  numeric
+  n_aliqcofins  numeric
+  n_vlrcofins  numeric
+  n_vlrpis  numeric
+  n_basecalc_pis  numeric
+  n_basecalc_cofins  numeric
+  n_aliqabat  numeric
+  n_perciva  numeric
+  n_aliqicmsst  numeric
+  n_redbasecalcst  numeric
+  i_cdperfiltributario  integer
+  n_percrateio_item  numeric
+  i_cdsittrib_ipi  integer
+  i_cdsittrib_pis  integer
+  i_cdsittrib_cofins  integer
+  n_qtddeembalagem  numeric
+  n_qtdnaembalagem  numeric
+  n_prcdaembalagem  numeric
+  n_vlricmsdeso  numeric
+  n_vlrdesc  numeric
+  n_aliqestadualreduzida  numeric
+  c_codbenficiariofiscal  character varying
+  n_rateiodesp_imp  numeric
+  f_livre  character
+  n_aliqicmssuframa  numeric
+  c_cdenq_ipi  character varying
+  n_precovendabc  numeric
+  i_cdmotivo_desoneracao  integer
+
+[item_orcamento]
+  i_cditem_orcamento  integer
+  i_cdproduto  integer
+  i_cdorcamento  integer
+  n_quantidade  numeric
+  n_percdesconto  numeric
+  n_prcunitario  numeric
+  i_ctitem  integer
+  c_codigotemp  character varying
+  n_precovenda  numeric
+  i_cdnf  integer
+  n_prccusto  numeric
+  i_cdpreco  integer
+  c_obs  character varying
+  n_vlrmao_obra  numeric
+  c_descricao  character varying
+  f_tiposervico  character
+  i_cdfuncionario  integer
+  i_cdservico  integer
+  f_excluido  character
+  n_aliqicms  numeric
+  i_cdsittrib  integer
+  i_cfop  integer
+  i_nrrequisicao  integer
+  c_codbarras  character varying
+  n_qtdconferida  numeric
+  n_basecalcicms  numeric
+  n_vlricmssubst  numeric
+  n_vlricms  numeric
+  n_basecalcicmssubst  numeric
+  n_aliqipi  numeric
+  n_valoripi  numeric
+  n_vlrfrete  numeric
+  n_vlrseguro  numeric
+  n_vlroutros  numeric
+  n_aliqabat  numeric
+  n_redbasecalcst  numeric
+  n_perciva  numeric
+  n_aliqicmsst  numeric
+  n_aliqestadualreduzida  numeric
+  n_aliqicmssuframa  numeric
+  n_qtdeseparada  numeric
+  i_ordem  integer
+  f_separado  character
+  i_cdlocal_estoque  integer
+  n_prcvenda_custas  numeric
+  i_cdperfiltributario  integer
+
+[item_saida_prod]
+  i_cditem_saida_prod  integer
+  i_cdproduto  integer
+  i_cdproduto_ent_saida  integer
+  n_percentualdesconto  numeric
+  n_precounitario  numeric
+  n_qtdprod_saida  numeric
+
+[itemcomissao]
+  i_cditemcomissao  integer
+  i_cdproduto  integer
+  i_cdlinha  integer
+  i_cdgrupo  integer
+  i_cdcomissao  integer
+  n_perccomisavista  numeric
+  n_percdesc6  numeric
+  n_perccomis6  numeric
+  n_percdesc5  numeric
+  n_perccomis5  numeric
+  n_percdesc1  numeric
+  n_percdesc2  numeric
+  n_percdesc3  numeric
+  n_percdesc4  numeric
+  n_perccomis1  numeric
+  n_perccomis2  numeric
+  n_perccomis3  numeric
+  n_perccomis4  numeric
+  f_tipo  character
+  i_cdlista_preco  integer
+  n_perccomis7  numeric
+  n_perccomis8  numeric
+  n_perccomis9  numeric
+  n_perccomis10  numeric
+  n_percdesc7  numeric
+  n_percdesc8  numeric
+  n_percdesc9  numeric
+  n_percdesc10  numeric
+  f_revenda  character
+
+[itemcotacao]
+  i_cditemcotacao  integer
+  i_cdproduto  integer
+  i_cdcotacao  integer
+  n_quantidade  numeric
+  n_prcunitario  numeric
+  n_percdesconto  numeric
+  n_ipi  numeric
+  n_icms  numeric
+  n_prcentrega  numeric
+  i_cdparc_fornec  integer
+  c_marca  character varying
+  d_necessidade  timestamp without time zone
+  f_geroupedido  character
+  n_previsaoentrada  numeric
+  n_ultimoprecocompra  numeric
+
+[itemcusto_acess]
+  i_cdcusto_acess  integer
+  i_cditemcusto_acess  integer
+  n_precocusto  numeric
+  n_markuplista  numeric
+  n_indicedesconto  numeric
+  n_precovenda  numeric
+  i_cdproduto  integer
+  n_quantidade  numeric
+  n_vlrtotitem  numeric
+  n_prcunitario  numeric
+  n_vlrdespesas  numeric
+
+[itemnfentrada]
+  i_cditemnfentrada  integer
+  i_cdnfentrada  integer
+  i_ctitem  integer
+  i_cdproduto  integer
+  c_cdprodfornec  character varying
+  n_aliqicms  numeric
+  n_quantidade  numeric
+  n_prcunitario  numeric
+  n_vlrtot  numeric
+  n_aliqipi  numeric
+  n_vlripi  numeric
+  i_cfop  integer
+  i_cdsittrib  integer
+  n_aliqaprovipi  numeric
+  n_vlraprovipi  numeric
+  i_cdclassfiscal  integer
+  n_basecalcicms  numeric
+  n_basecalcicmssubst  numeric
+  n_vlricmssubst  numeric
+  n_vlricms  numeric
+  i_cfop_origem  integer
+  f_atualizado_preco  character
+  n_aliqpis  numeric
+  n_aliqcofins  numeric
+  n_vlrcofins  numeric
+  n_vlrpis  numeric
+  n_basecalc_pis  numeric
+  n_basecalc_cofins  numeric
+  i_cdsittrib_ipi  integer
+  n_basecalc_ipi  numeric
+  i_cdsittrib_pis  integer
+  i_cdsittrib_cofins  integer
+  n_prcunitarioembalagem  numeric
+  n_qtd_de_embalagem  numeric
+  n_qtd_dentro_embalagem  numeric
+  i_ordemnota  integer
+  n_vlrfrete  numeric
+  n_vlrseguro  numeric
+  n_vlroutros  numeric
+  n_vlrdesc  numeric
+  n_vlricmsdeso  numeric
+  n_totitemxml  numeric
+  n_perc_redbc  numeric
+
+[itempedidocompra]
+  i_cdpedidocompra  integer
+  i_cdproduto  integer
+  i_cditempedidocompra  integer
+  n_quantidade  numeric
+  n_percdescitem  numeric
+  n_prcunitario  numeric
+  n_qtdentregue  numeric
+  n_qtdacerto  numeric
+  n_ipi  numeric
+  n_icms  numeric
+  n_prcentrega  numeric
+  c_cdprodfornec  character varying
+  n_vlrtot  numeric
+  n_qtdconferida  numeric
+  n_icmsst  numeric
+  f_embalado  character
+  i_cdtransf_estoque  integer
+  c_codreferencia_forn  character varying
+  n_qtd_de_embalagem  numeric
+  n_qtd_dentro_embalagem  numeric
+  n_qtdinformadaconf  numeric
+
+[itempedvenda]
+  i_nrpedido  integer
+  i_cditempedvenda  integer
+  i_cdproduto  integer
+  i_ctitem  smallint
+  n_quantidade  numeric
+  n_percdesconto  numeric
+  n_prcunitario  numeric
+  n_perccomissao  numeric
+  n_valcomissao  numeric
+  i_nrrequisicao  integer
+  n_aliqicms  numeric
+  i_cdnf  integer
+  n_qtdeseparada  numeric
+  f_retiracomissao  character
+  f_bonifica  character
+  i_cdsittrib  integer
+  i_cdfuncionario  integer
+  n_qtdeconferida  numeric
+  n_vlrcusto  numeric
+  f_separado  character
+  n_prcvenda  numeric
+  c_codigo  character varying
+  i_qtembalagem  integer
+  i_cdarea  integer
+  n_prctotalitem  numeric
+  n_basecalcicms  numeric
+  n_vlricmssubst  numeric
+  n_vlricms  numeric
+  n_basecalcicmssubst  numeric
+  i_cdlista_preco  integer
+  i_ordem  integer
+  f_atualizado  character
+  i_cfop  integer
+  n_bcicmsant  numeric
+  n_icmsant  numeric
+  n_vlrbonificacao  numeric
+  c_observacaoitem  character varying
+  n_aliqipi  numeric
+  n_valoripi  numeric
+  n_qtsdispensada  numeric
+  n_vlrfrete  numeric
+  n_vlrseguro  numeric
+  n_vlroutros  numeric
+  n_conferidoinicial  numeric
+  n_aliqabat  numeric
+  n_redbasecalcst  numeric
+  n_perciva  numeric
+  n_aliqicmsst  numeric
+  n_aliqestadualreduzida  numeric
+  n_aliqicmssuframa  numeric
+  i_cdclassfiscal  integer
+  f_mediapreco  character varying
+  f_temkit  character varying
+  n_aliqpis  numeric
+  n_aliqcofins  numeric
+  n_vlrcofins  numeric
+  n_vlrpis  numeric
+  n_basecalc_pis  numeric
+  n_basecalc_cofins  numeric
+  n_basecalc_ipi  numeric
+  i_cdsittrib_ipi  integer
+  i_cdsittrib_pis  integer
+  i_cdsittrib_cofins  integer
+  n_vlricmsdeso  numeric
+  n_qtderequisicao  numeric
+  n_vlrdesc  numeric
+  i_cdperfiltributario  integer
+  n_precovendaimpostos  numeric
+  c_codbenficiariofiscal  character varying
+  n_vlroriginal  numeric
+  n_prcvendaoriginal  numeric
+  n_vlrcustooriginal  numeric
+  c_cdenq_ipi  character varying
+  f_precoalterado  character
+  i_cdmotivo_desoneracao  integer
+  n_reservado  numeric
+  i_cdseparador  integer
+  f_separacao_remota  character
+
+[itemreqestoque]
+  i_cditemreqestoque  integer
+  i_cdreqestoque  integer
+  i_cdproduto  integer
+  n_quantidade  numeric
+
+[linhaproduto]
+  i_cdlinha  integer
+  c_descricao  character varying
+  c_codprodlinha  character varying
+  f_limitacomiscidade  character
+  i_cdfuncvendedor  integer
+  f_bloqueia_venda  character
+
+[lista_ncm_existente]
+  i_cdlista_ncm_existente  integer
+  c_ncm  character varying
+
+[lista_preco]
+  i_cdlista_preco  integer
+  i_cdfuncionario  integer
+  d_lancamento  timestamp without time zone
+  d_inicio  timestamp without time zone
+  d_vencimento  timestamp without time zone
+  c_descricao  character varying
+  i_cdlista_associada  integer
+  n_perc_lista_associada  numeric
+  f_incluir_ipi  character varying
+  i_ordem  character varying
+  i_cdufimposto  integer
+  d_atualizacaoimposto  timestamp without time zone
+  f_alteraprcvnd  character
+  f_usacustoabatst  character
+
+[listaespera]
+  i_cdlistaespera  integer
+  i_cdparceiro  integer
+  i_cdtipoequipamento  integer
+  i_cdfuncionario  integer
+  d_cadastro  timestamp without time zone
+  d_reserva  timestamp without time zone
+  d_limite  timestamp without time zone
+  f_status  character
+  c_observacao  character varying
+
+[local_estoque]
+  i_cdlocal_estoque  integer
+  i_cdempresa  smallint
+  c_nome  character varying
+  f_estoquenegativo  character
+  c_descricao  character varying
+  f_endereco_tipo  character
+  f_produto_tipo  character
+  f_contabiliza_cotacao  character varying
+  f_estoquevenda  character varying
+
+[log_endereco_produto]
+  i_cdlog_endereco_produto  integer
+  i_cdusuario  integer
+  i_cdretorno  integer
+  i_cdproduto  integer
+  i_cdlocal_estoque  integer
+  d_alteracao  timestamp without time zone
+  c_corredor  character varying
+  i_escaninho  integer
+  n_fileira  numeric
+
+[marca_fornecedor]
+  i_cdmarca_fornec  integer
+  i_cdmarca  integer
+  i_cdparc_fornec  integer
+  f_padrao  character
+
+[marca_produto]
+  i_cdmarca  integer
+  c_descricao  character varying
+
+[max_produto]
+  i_cdproduto  character varying
+  proid  character varying
+  zzz_procodigo  character varying
+  progrupo  character varying
+  prosubgrupo  character varying
+  prodescricao  character varying
+  prodescpdv  character varying
+  proun  character varying
+  proembalagem  character varying
+  prolote  character varying
+  proestoquemin  character varying
+  zzz_proestoqueatual  character varying
+  zzz_proestoquecons  character varying
+  propeso  character varying
+  provolume  character varying
+  zzz_proprateleira  character varying
+  zzz_prolocalizador  character varying
+  promedvenda  character varying
+  proaplicacao  character varying
+  zzz_procusto  character varying
+  procustoent  character varying
+  proipient  character varying
+  zzz_proatacado  character varying
+  proatacadoper1  character varying
+  zzz_provenda  character varying
+  provendaper1  character varying
+  proalteranome  character varying
+  prolistainvent  character varying
+  prodesativaprod  character varying
+  prodescontomax  character varying
+  profoto  character varying
+  proicmsexccons  character varying
+  proicmsexccont  character varying
+  procodcst1  character varying
+  procodcst2  character varying
+  proreducaoicms  character varying
+  proimpretpis  character varying
+  proimpretcofins  character varying
+  proimpreticms  character varying
+  protipo  character varying
+  profab  character varying
+  procomissao  character varying
+  zzz_proprecredicms  character varying
+  zzz_propreicmssub  character varying
+  zzz_proprecustoop  character varying
+  zzz_propreencargfinan  character varying
+  zzz_proprefrete  character varying
+  zzz_propreoutros  character varying
+  zzz_propreipi  character varying
+  zzz_propretribfed  character varying
+  zzz_propreicms  character varying
+  zzz_propreatacadomlucro  character varying
+  zzz_proprevendamlucro  character varying
+  proconfdesconto  character varying
+  proconfcomisao  character varying
+  proalteravalor  character varying
+  progarantia  character varying
+  propauta  character varying
+  probasecalc  character varying
+  prousappauta  character varying
+  prousacomissao  character varying
+  proissqn  character varying
+  propontuacao  character varying
+  prodata  character varying
+  prosite  character varying
+  prooferta  character varying
+  probalanca  character varying
+  pronaocontestoque  character varying
+  promsg  character varying
+  prousam2  character varying
+  proimgfoto  character varying
+  promultiplo  character varying
+  promonitorado  character varying
+  protipopiscofins  character varying
+  zzz_procustodolar  character varying
+  zzz_procodigoncm  character varying
+  procontrolado  character varying
+  proprecomaxcons  character varying
+  proprecovendaant  character varying
+  proprecovendadataalt  character varying
+  proultimaentradafornid  character varying
+  proultimaentradadata  character varying
+  proimprimenacomanda  character varying
+  zzz_propreoutroscusto  character varying
+  propaftipoproducao  character varying
+  propaftipoarredondamento  character varying
+  propafcodgtin  character varying
+  prolancaobscomanda  character varying
+  proimpressorapadrao  character varying
+  zzz_propercpis  character varying
+  zzz_properccofins  character varying
+  zzz_propercimpostorenda  character varying
+  protipovenda  character varying
+  prousagrade  character varying
+  proconferido  character varying
+  promultiploun  character varying
+  proncmid  character varying
+  prousacalculoteoricopeso  character varying
+  propesoteoricoespessuraid  character varying
+  progeraarquivobalanca  character varying
+  proreferencia  character varying
+  proipiperc  character varying
+  proivaperc  character varying
+  procodcsosn  character varying
+  proqtdembalagem  character varying
+  prountrib  character varying
+  proinfadprod  character varying
+  prodescontomaxatacado  character varying
+  proconfdescontoatacado  character varying
+  protiposped  character varying
+  proqtdcomentrada  character varying
+  zzz_proprecredpis  character varying
+  zzz_proprecredcofins  character varying
+  zzz_proprecontribsocial  character varying
+  zzz_proprecomissao  character varying
+  prodescontomaxlancauto  character varying
+  prouncomercialid  character varying
+  prountribid  character varying
+  prounmultiploid  character varying
+  zzz_procodcombanp  character varying
+  proagroformulacaoid  character varying
+  proagroclassificacaoid  character varying
+  proagroprincipioativoid  character varying
+  proagrometodoaplicacao  character varying
+  proagroobs  character varying
+  proagroclassificacaoambientalid  character varying
+  zzz_proagrodosagem  character varying
+  zzz_proagronumaplicacao  character varying
+  zzz_proagroperiodocarenciadias  character varying
+  proregistroms  character varying
+  procodcst2produtorrural  character varying
+  proclasseid  character varying
+  prodcbid  character varying
+  promedicamentoportaria  character varying
+  proapresentacao  character varying
+  promedicamentotiporeceituario  character varying
+  promedicamentotiporeceita  character varying
+  proatacarejoqtd  character varying
+  proatacarejovlrdesconto  character varying
+  md5hash  character varying
+  proveiculonovo  character varying
+  promedicamentounmedida  character varying
+  promedicamentousoprolongado  character varying
+  procubagem  character varying
+  provasilhameproid  character varying
+  promedicamentoinsumo  character varying
+  procurvaabc  character varying
+  provlrcomissao  character varying
+  proproducaoqtdinsumofixa  character varying
+  prousacomissaoatacado  character varying
+  procomissaoatacado  character varying
+  proiiperc  character varying
+  zzz_procomissaopordescontoid  character varying
+  provlrcomissaoentrega  character varying
+  procfopexcdentrouf  character varying
+  procfopexcforauf  character varying
+  procerealistabeneficiario  character varying
+  dataultalteracao  character varying
+  procnaeid  character varying
+  proservicolistacodigoid  character varying
+  promunicipiocodigotributacaoid  character varying
+  proaliqdiferimento  character varying
+  proenviarinforlub  character varying
+  pronaoenviarmaxvendasandroid  character varying
+  protipopizza  character varying
+  proqtdesaborpizza  character varying
+  prodesctampizza  character varying
+  protipobordapizza  character varying
+  promateriaprimausamultiplo  character varying
+  promateriaprimamultiploqtd  character varying
+  profooddepartamento  character varying
+  propedcompradataprevchegada  character varying
+  propedcompravedid  character varying
+  prousam3  character varying
+  procodcsosnprodutorrural  character varying
+  profoodpromocao  character varying
+  proreclassificacao  character varying
+  prokit  character varying
+  profarmapopvalorcapsula  character varying
+  profarmapopvalorun  character varying
+  proreclassificacaotipo  character varying
+  profarmaprincipioativo  character varying
+  profarmavidalink  character varying
+  profarmafarmaciapopular  character varying
+  profarmapharmasystem  character varying
+  profarmafuncional  character varying
+  proicmsexcconsaliqred  character varying
+  promsg2  character varying
+  protipobotijao  character varying
+  proaliqfcp  character varying
+  profooddiaprooferta  character varying
+  profoodvlrprooferta  character varying
+  procestid  character varying
+  profoodhorainioferta  character varying
+  profoodhorafimoferta  character varying
+  profarmaindicacao  character varying
+  profarmaposologia  character varying
+  prodescricaocomp  character varying
+  provlrpromocao  character varying
+  prousareceituarioagronomico  character varying
+  profooddiaval  character varying
+  proicmsexcconsforauf  character varying
+  proicmsexcconsaliqredforauf  character varying
+  profoodinformnutric  character varying
+  prousacordestaque  character varying
+  procordestaquetexto  character varying
+  procordestaquefundo  character varying
+  proaliqcomissaocompartilhada  character varying
+  proinformarimei  character varying
+  procodigoportoseguro  character varying
+  pronbsid  character varying
+  profoodpercprooferta  character varying
+  zzz_proformacaoprecoid  character varying
+  procontaentradaid  character varying
+  procontasaidaid  character varying
+  procontainventarioid  character varying
+  propromocaotemvencimento  character varying
+  propromocaodatavencimento  character varying
+  zzz_prodescricaocombanp  character varying
+  promedicamento  character varying
+  profoodimprimepreco  character varying
+  proanpid  character varying
+  profarmaepharma  character varying
+  prodescricaocombanp  character varying
+  procodcombanp  character varying
+  proprecosugerido  character varying
+  proimpostolancarredicmscomodesconto  character varying
+  pronaogerarreg0210blocok  character varying
+  procodigosku  character varying
+  profoodpainelprod  character varying
+  vcalc_prooferta  character varying
+
+[maxclientemb]
+  cliid  integer
+  clitipo  smallint
+  clitipocad  smallint
+  cliprofissao  integer
+  clinome  character varying
+  clicpfcgc  character varying
+  clirginsc  character varying
+  clifantasia  character varying
+  clifatend  character varying
+  clifatbairro  character varying
+  clifatcidade  character varying
+  clifatuf  character varying
+  clifatcep  character varying
+  clicobend  character varying
+  clicobbairro  character varying
+  clicobcidade  character varying
+  clicobuf  character varying
+  clicobcep  character varying
+  clidatcad  character varying
+  clidatnasc  character varying
+  clidatpricomp  character varying
+  clidatultcomp  character varying
+  clilimitcred  numeric
+  cliconceito  integer
+  cliobsvend  character varying
+  clifone  character varying
+  clifax  character varying
+  clicelular  character varying
+  clisite  character varying
+  cliemail  character varying
+  clicontnome1  character varying
+  clicontdepto1  character varying
+  clicontfone1  character varying
+  clicontnome2  character varying
+  clicontdepto2  character varying
+  clicontfone2  character varying
+  clivendpref  integer
+  clicartnum  character varying
+  clicartsenha  character varying
+  clicartvalid  character varying
+  clicartmat  character varying
+  climaladir  integer
+  clicartcob  integer
+  clidesativa  smallint
+  clifoto  character varying
+  clirefcomnome1  character varying
+  clirefcomcontat1  character varying
+  clirefcomfone1  character varying
+  clirefcomnome2  character varying
+  clirefcomcontat2  character varying
+  clirefcomfone2  character varying
+  clirefcomnome3  character varying
+  clirefcomcontat3  character varying
+  clirefcomfone3  character varying
+  clirefpesnome1  character varying
+  clirefpescontat1  character varying
+  clirefpesfone1  character varying
+  clirefpesnome2  character varying
+  clirefpescontat2  character varying
+  clirefpesfone2  character varying
+  clirefpesnome3  character varying
+  clirefpescontat3  character varying
+  clirefpesfone3  character varying
+  clialteravenda  smallint
+  clitabpreco  integer
+  clibpdin  smallint
+  clibpcartaod  smallint
+  clibpcheq  smallint
+  clibpdeposito  smallint
+  clibpcartaoc  smallint
+  clibpcheqpre  smallint
+  clibpcarteira  smallint
+  clibpboleto  smallint
+  cliatacado  smallint
+  clideferidoie  character varying
+  clitxjuro  numeric
+  cliusatxjuro  smallint
+  cliplaca  character varying
+  clicarteiradiavenc  integer
+  cliimgfoto  character varying
+  cliususenha  character varying
+  cliusuperfil  integer
+  cliusucompro  numeric
+  cliusucomserv  numeric
+  cliusumeta  numeric
+  cliusuloginid  integer
+  clipostousaprecodif  smallint
+  clipostoprecodata  character varying
+  cliempchaveacesso  character varying
+  cliusuccusto  integer
+  clirotaid  integer
+  cliusucontamov  integer
+  clifatendref  character varying
+  clifatcidcodibge  integer
+  clicobcidcodibge  integer
+  clicalculaicmssubst  integer
+  clicadsexo  character varying
+  clicadestcivil  character varying
+  clicadnaturalidadecidade  character varying
+  clicadnaturalidadeuf  character varying
+  clicadnomepai  character varying
+  clicadnomemae  character varying
+  clicadnumdependentes  integer
+  clifatendtipo  character varying
+  clifatendtempomeses  integer
+  clicadfaturamentomensal  numeric
+  clidadosprofnomeempresa  character varying
+  clidadosprofcnpj  character varying
+  clidadosprofend  character varying
+  clidadosprofbairro  character varying
+  clidadosprofcidade  character varying
+  clidadosprofuf  character varying
+  clidadosprofcep  character varying
+  clidadosproffone  character varying
+  clidadosprofdataadmissao  character varying
+  clidadosprofocupacao  character varying
+  clidadosprofcargo  character varying
+  clidadosprofrendamensal  numeric
+  clidadosprofoutrasrendas  numeric
+  clidadosbancnumbanco  integer
+  clidadosbancnomebanco  character varying
+  clidadosbancagencia  character varying
+  clidadosbancnumconta  character varying
+  clidadosbanctipoconta  character varying
+  clidadosbancdataconta  character varying
+  clidadosbancfoneag  character varying
+  clipostoidentncartao  character varying
+  proinssretidofonte  integer
+  proissretidofonte  integer
+  proirretidofonte  integer
+  cliinssretidofonte  integer
+  cliissretidofonte  integer
+  cliirretidofonte  integer
+  clioticalongeodesf  numeric
+  clioticalongeodcil  numeric
+  clioticalongeodeixo  numeric
+  clioticalongeoddnp  numeric
+  clioticalongeodalt  numeric
+  clioticalongeoeesf  numeric
+  clioticalongeoecil  numeric
+  clioticalongeoeeixo  numeric
+  clioticalongeoednp  numeric
+  clioticalongeoealt  numeric
+  clioticapertoodesf  numeric
+  clioticapertoodcil  numeric
+  clioticapertoodeixo  numeric
+  clioticapertooddnp  numeric
+  clioticapertoodalt  numeric
+  clioticapertoodad  numeric
+  clioticapertooeesf  numeric
+  clioticapertooecil  numeric
+  clioticapertooeeixo  numeric
+  clioticapertooednp  numeric
+  clioticapertooealt  numeric
+  clioticapertooead  numeric
+  clioticamedicoid  integer
+  cliobsgeral  character varying
+  cliusubloqosconcluir  boolean
+  cliusubloqosabrir  boolean
+  cliusubloqoscancelar  boolean
+  cliusubloqconsultavendaoutrosvend  boolean
+  clisocionome1  character varying
+  clisociocpf1  character varying
+  clisociorg1  character varying
+  clisociodatanasc1  character varying
+  clisocionome2  character varying
+  clisociocpf2  character varying
+  clisociorg2  character varying
+  clisociodatanasc2  character varying
+  cliusubloqcontapagarquitar  boolean
+  cliusubloqcontapagarreceber  boolean
+  cliusubloqcontapagarcancelar  boolean
+  cliusubloqcontareceberquitar  boolean
+  cliusubloqcontareceberreceber  boolean
+  cliusubloqcontarecebercancelar  boolean
+  clifatendnumero  character varying
+  clicobendnumero  character varying
+  clicontribuinte  boolean
+  clisociofone1  character varying
+  clisociofone2  character varying
+  cliramoatividade  character varying
+  clicarteiradiavencadicional  integer
+  cliregimeapuracao  integer
+  clidadosbancobs  character varying
+  cliusubloqosreceberantecipado  boolean
+  cliusufarmaciapopularusuario  character varying
+  cliusufarmaciapopularsenha  character varying
+  cliconsulta  character varying
+  cliusubloqcontapagarreativar  boolean
+  cliusubloqcontareceberreativar  boolean
+  cliportadorcobrebemid  integer
+  zzz_clipostotipoprecodif  integer
+  cliusucodexp  integer
+  clicarteiradiavencsemana  smallint
+  clitipoconvenio  boolean
+  cliconveniorefid  integer
+  clicadnomeconjuge  character varying
+  cliempchaveacesso2  character varying
+  clipostoprecocomb1  numeric
+  clipostoprecocomb2  numeric
+  clipostoprecocomb3  numeric
+  clipostoprecocomb4  numeric
+  clipostoprecocomb5  numeric
+  clipostoprecocomb6  numeric
+  clipostoprecocomb7  numeric
+  clipostoprecocomb8  numeric
+  clipostoprecocomb9  numeric
+  clipostoprecocomb10  numeric
+  cliim  character varying
+  clioticadatavencconsulta  character varying
+  cliusubloqcontapagaralterar  boolean
+  cliusubloqcontareceberalterar  boolean
+  cliusuusamaxvendasandroid  boolean
+  cliempchavedtvalidade  character varying
+  cliusumenucompleto  boolean
+  cliimpostoid  integer
+  clipostogrupobico  integer
+  cliusuariousasistema  boolean
+  cliusubloqcadproalterar  boolean
+  cliempchaveusugravou  integer
+  clidiasavisovisita  integer
+  cligpslatitude  bigint
+  cligpslongitude  bigint
+  cliusubloqcadproalterarpreco  boolean
+  clioticaobs  character varying
+  cliusubloqt351alterartec  boolean
+  clidescontoautoaplicar  boolean
+  clidescontoautoaliq  numeric
+  cliusubloqcontapagarmarcarcontaperdida  boolean
+  cliusubloqcontarecebermarcarcontaperdida  boolean
+  dataultalteracao  character varying
+  cliindicadoraliqcom  numeric
+  cliusubloqcadclialterarstatus  boolean
+  cliusubloqcadpronovo  boolean
+  cliusubloqcadclinovo  boolean
+  cliempchaveqtdmaquinas  integer
+  cliempchaveacesso2complemento  character varying
+  cliusucad  integer
+  cliusumenucompletomaxfood  boolean
+  clicadandroidpendenterevisao  boolean
+  cliusubloqcadproalterardescricao  boolean
+  clicartaofidelidadenumero  character varying
+  clicartaofidelidadesenha  character varying
+  cliobsnfe  character varying
+  cliusubloqoslancarproduto  boolean
+  cliusubloqoslancarservico  boolean
+  clidatacasamento  character varying
+  clilogprecodif  character varying
+  cligrupoimpostoid  integer
+  cliusapgtdiastoleranciajuros  boolean
+  clipgtdiastoleranciajuros  integer
+  cliusapgtaliqmultaatraso  boolean
+  clipgtaliqmultaatraso  numeric
+  clifarmaciafazusomedusocont  boolean
+  cliportadoracbrid  integer
+  cliusubloqcadpromateriaprima  boolean
+  cliusuidpdv  character varying
+  cliusubloqcadclialterarcrediario  boolean
+  clioticalongeodco  numeric
+  clioticalongeoeco  numeric
+  clioticapertoodco  numeric
+  clioticapertooeco  numeric
+  cliusualiqaltlimitecadcli  numeric
+  clilimitcredoriginal  numeric
+  clicarteiraprazovencdias  integer
+  cliusumaxvendasandroidbloqcadprodutos  boolean
+  cliusubloqcadprovisualizarpcusto  boolean
+  clidatademissao  character varying
+  cliconsumidorfinal  boolean
+  cliusubloqcaixacancelarvenda  boolean
+  clisocio1end  character varying
+  clisocio1endnumero  character varying
+  clisocio1endbairro  character varying
+  clisocio1endcep  character varying
+  clisocio1endcidade  character varying
+  clisocio1enduf  character varying
+  clisocio2end  character varying
+  clisocio2endnumero  character varying
+  clisocio2endbairro  character varying
+  clisocio2endcep  character varying
+  clisocio2endcidade  character varying
+  clisocio2enduf  character varying
+  clivedqtddiasvencidobloqueio  integer
+  cliusupostosomenteabastproprio  boolean
+  clipostosolicitasenhaprecodif  boolean
+  clipostosenhaprecodif  character varying
+  cliusubloqcontapagaralterarvalor  boolean
+  cliusubloqcontareceberalterarvalor  boolean
+  cliusumaxvendasandroidfiltrargrupoprod  boolean
+  cliacompanhamento  character varying
+  cliorigemid  integer
+  cliindicadoraliqcomserv  numeric
+  cliusubloqconsultaorcoutrosvend  boolean
+  cliusubloqcontareceberalterarjuros  boolean
+  cliusubloqcontapagaralterarjuros  boolean
+  cliusubloqosimprimir  boolean
+  cliusareceituarioagronomico  boolean
+  clidependenterefid  integer
+  clidependente  boolean
+  zzz_clidiassemanavisita  character varying
+  clidatavisita  character varying
+  cliusubloqdelitemmaxcom  boolean
+  climaxdatavendedorid  integer
+  climaxdatavlradesao  numeric
+  climaxdatavlrmensalidade  numeric
+  climaxdatatapid  integer
+  climaxdataobs  character varying
+  cliusubloqcontamovnovo  boolean
+  cliusubloqcontamovalterardatalanc  boolean
+  cliusubloqcontamovdevestorno  boolean
+  cliusubloqcontamovalterarvalor  boolean
+  cliusubloqcontamovcancelar  boolean
+  clidominiosistemacodcontacliente  character varying
+  clidominiosistemacodcontafornecedor  character varying
+  clidatavisitahoraini  character varying
+  clidatavisitahorafim  character varying
+  clivetcrmv  character varying
+  cliusumaxvendasandroidfiltrarfabricante  boolean
+  cliusubloqosmostrarconcluida  boolean
+  cliusubloqosmostrarimprimir  boolean
+  cliusubloqvetcaractanimal  boolean
+  cliusubloqconsultarptoutrosvend  boolean
+  cliusubloqcontapagaralterarfinanfaturado  boolean
+  cliusubloqcontareceberalterarfinanfaturado  boolean
+  cliusubloqvendatipoorc  boolean
+  cliusubloqcadclibotaoserasa  boolean
+  cliusumetapordia  numeric
+  clivisitatipoid  integer
+  clivedwebususenha  character varying
+  clivedwebusuinternet  boolean
+  clivedwebusuvendaliberada  boolean
+  clivedwebusuprimeiroacesso  boolean
+  climaxdatarateiocredito_ag_01  character varying
+  climaxdatarateiocredito_cc_01  character varying
+  climaxdatarateiocredito_cc_dig_01  character varying
+  climaxdatarateiocredito_aliq_01  numeric
+  climaxdatarateiocredito_obs_01  character varying
+  climaxdatarateiocredito_ag_02  character varying
+  climaxdatarateiocredito_cc_02  character varying
+  climaxdatarateiocredito_cc_dig_02  character varying
+  climaxdatarateiocredito_aliq_02  numeric
+  climaxdatarateiocredito_obs_02  character varying
+  climaxdatarateiocredito_ag_03  character varying
+  climaxdatarateiocredito_cc_03  character varying
+  climaxdatarateiocredito_cc_dig_03  character varying
+  climaxdatarateiocredito_aliq_03  numeric
+  climaxdatarateiocredito_obs_03  character varying
+  cliusubloqcadproofertapromocao  boolean
+  cliusapgtdesconto  boolean
+  clipgtdescontoaliq  numeric
+  clipgtdescontovlr  numeric
+  cliusumaxvendasandroidbloqcontasreceber  boolean
+  cliusualiqdescmax  numeric
+  cliusualiqdescmaxger  numeric
+  cliusuidpdvsenhagerentecript  character varying
+  cliusupermitecadastrarcliente  boolean
+  cliempqtdandroid  integer
+  clioticaarmacaoponte  character varying
+  clioticaarmacaoaro  character varying
+  clioticaarmacaodiagmaior  character varying
+  clioticaarmacaoaltura  character varying
+  clioticaarmacaoacetato  character varying
+  clioticaarmacaometal  character varying
+  clioticaarmacaoparafusada  character varying
+  clioticaarmacaofionylon  character varying
+
+[montagemkit]
+  i_cdmontagemkit  integer
+  i_cdfunc_execucao  integer
+  i_cdfunc_solicitacao  integer
+  i_cdproduto  integer
+  n_quantidade  numeric
+  f_status  character
+  f_acao  character
+  d_solicitacao  timestamp without time zone
+  i_cdempresa  smallint
+  i_cdagregacao  integer
+  i_cdlocal_estoque  integer
+  i_cdprodutosaida  integer
+  i_cdlocalestoque_saida  integer
+  f_tipooperacao  character varying
+  d_separacao  timestamp without time zone
+  n_totalseparado  numeric
+  f_separadokit  character
+  n_quantidadedestino  numeric
+
+[mov_estoque]
+  i_cdmov_estoque  integer
+  i_cdlocal_estoque  integer
+  i_cdproduto  integer
+  c_tabmov  character varying
+  c_idtabmov  character varying
+  n_qtd  numeric
+  f_tipomov  character
+  d_mov  timestamp without time zone
+  c_codigotemp  character varying
+  n_saldoant  numeric
+  n_previsaoant  numeric
+  n_reservadoant  numeric
+  c_tabmov_pai  character varying
+  i_idtabmov_pai  integer
+  c_acao  character varying
+  i_idtabmov  integer
+  n_prccusto  numeric
+  n_prcvenda  numeric
+  i_cdsittrib  integer
+  i_cdparceiro_resp  integer
+  c_ip  character varying
+
+[nfentrada]
+  i_cddare  integer
+  i_cdconhecfrete  integer
+  i_cfop  integer
+  i_cdparceiro  integer
+  i_cdnfentrada  integer
+  i_nrnf  integer
+  c_serienf  character varying
+  d_emissao  timestamp without time zone
+  d_entrada  timestamp without time zone
+  n_vlrdesconto  numeric
+  n_vlrbcicms  numeric
+  n_vlricms  numeric
+  n_vlrfrete  numeric
+  n_aliqicms  numeric
+  n_vlrseguro  numeric
+  n_vlrbcicmssubst  numeric
+  n_vlripi  numeric
+  n_vlricmssubst  numeric
+  n_vlrprodutos  numeric
+  n_vlrdespacess  numeric
+  n_vlrnf  numeric
+  n_aliqipi  numeric
+  f_fechado  character
+  n_redbasecalc  numeric
+  i_cdpedidocompra  integer
+  i_cdempresa  smallint
+  c_modelonf  character varying
+  n_vlrconhec_frete  numeric
+  i_cdtransp  integer
+  f_tppgto  character
+  n_isentoicms  numeric
+  n_isentoipi  numeric
+  n_baseipi  numeric
+  c_nfechave  character varying
+  c_nrprotocolo  character varying
+  f_validasped  character
+  n_aliqicmsst  numeric
+  n_perciva  numeric
+  n_basecalcoutroscred  numeric
+  n_aliqicmsoutroscred  numeric
+  n_vlricmsoutroscred  numeric
+  c_codajuste  character varying
+  i_cdlocal_estoque  integer
+  n_vlrfrete_extra  numeric
+  n_redbasecalcst  numeric
+  n_vlrpis  numeric
+  n_vlrcofins  numeric
+  n_peso  numeric
+  i_qtdvolumes  numeric
+  d_spedfiscal  timestamp without time zone
+  i_cdconhecfrete_ref  integer
+  n_icmsant  numeric
+  n_bcicmsant  numeric
+  c_obsoutroscred  character varying
+  c_obs  character varying
+  f_pagfrete  character varying
+  f_atualizadocusto  character
+  c_dare  character varying
+
+[notafiscal]
+  i_nrpedido  integer
+  i_nrnf  integer
+  i_cdnf  integer
+  i_cdcontafin  integer
+  i_cfop  integer
+  i_cdtransp  integer
+  d_faturamento  date
+  n_valnf  numeric
+  n_valbasecalcicms  numeric
+  d_saida  date
+  n_valicms  numeric
+  n_aliqicms  numeric
+  i_qtdvolumes  smallint
+  n_peso  numeric
+  n_valcustofrete  numeric
+  n_valfreteincluso  numeric
+  c_conferidor  character varying
+  n_valdespacessorias  numeric
+  n_valbasecalcicmssubst  numeric
+  f_situacaonf  character
+  f_tppgto  character
+  n_valicmssubst  numeric
+  f_impresso  character
+  n_vlrprodutos  numeric
+  n_vlrseguro  numeric
+  n_vlripi  numeric
+  n_vlrdesconto  numeric
+  n_vlrsuframa  numeric
+  c_mensagem  character varying
+  i_cdparceiro  integer
+  f_tipo  character
+  c_serie  character varying
+  n_redbasecalc  numeric
+  n_icmsufdest  numeric
+  n_perciva  numeric
+  i_coo  integer
+  c_num_equip_fiscal  character varying
+  f_origem  character
+  i_cdfatura  integer
+  f_pagfrete  character varying
+  i_cdempresa  smallint
+  f_manifesto  character
+  f_fechada  character
+  i_cdlotemanifesto  integer
+  i_cdnotafiscalmanifesto  integer
+  i_cdorcamento  integer
+  c_obs  character varying
+  i_cdparc_responsavel  integer
+  f_form_proprio  character
+  c_inscrestadual  character varying
+  c_modelonf  character varying
+  n_vlrconhec_frete  numeric
+  i_cdconhecfrete  integer
+  i_cdlotenfe  integer
+  i_cfop2  integer
+  i_cfop3  integer
+  i_cfop4  integer
+  n_vlrcfop  numeric
+  n_vlrcfop2  numeric
+  n_vlrcfop3  numeric
+  n_vlrcfop4  numeric
+  n_bcicmsant  numeric
+  n_icmsant  numeric
+  f_atualizado  character varying
+  f_gerafatura  character
+  n_percabateitemsuframa  numeric
+  d_emissao  date
+  c_marca  character varying
+  c_especie  character varying
+  f_nffutura  character
+  n_isentoicms  numeric
+  n_isentoipi  numeric
+  n_baseipi  numeric
+  f_finalidadenfe  character
+  i_cdnf_ref  integer
+  f_validasped  character
+  n_redbasecalcst  numeric
+  n_aliqabat  numeric
+  f_tipodesconto  character
+  c_pais  character varying
+  i_codpais  integer
+  n_totimposto_imp  numeric
+  i_cdlocal_estoque  integer
+  n_perc_ii  numeric
+  c_nfechave  character varying
+  n_pesoliq_imp  numeric
+  n_vlrfrete_imp  numeric
+  n_vlrseguro_imp  numeric
+  n_vlrdespesas_imp  numeric
+  n_totmercadorias_imp  numeric
+  n_vlrcotacaodolar_imp  numeric
+  n_totpis_imp  numeric
+  n_totcofins_imp  numeric
+  n_totdespesasgerais_imp  numeric
+  f_naorateia  character
+  f_agregaicmstotnf  character
+  n_vlrpis  numeric
+  n_vlrcofins  numeric
+  i_cdnf_saida  integer
+  i_cdparceiro_vendedor  integer
+  f_devolvido  character varying
+  c_localembarque  character varying
+  i_cdufembarque  integer
+  d_spedfiscal  timestamp without time zone
+  i_cdproduto_ent_saida  integer
+  i_cdnfentrada_ref  integer
+  f_opconsumidorfinal  character varying
+  f_contribuinteicms  character
+  n_vlrfrete_pago  numeric
+  n_icmsfrete_pago  numeric
+  i_cdconhecfrete_ref  integer
+  f_status  character varying
+  i_cdmdfe  integer
+  f_enviadows  character varying
+  f_usaperfiltrib  character varying
+  i_cdregime_tributariocliente  integer
+  n_fretecotado  numeric
+  f_importaxml  character
+  f_gnregerado  character varying
+  d_gnrevencimento  timestamp without time zone
+  i_gnrerecibo  character varying
+  c_gnreboletotxt  character varying
+  i_cdfuncgerou  integer
+  i_cdfuncimprimiu  integer
+  i_cdcontroledevolucao_ref  integer
+  n_vlricmsdesonerado  numeric
+  i_cdenderecoextra  integer
+  c_dare  character varying
+  f_modalidade_emissao  character
+
+[old_estatvenda]
+  i_cdestatvenda  integer
+  i_cdproduto  integer
+  i_ano  integer
+  i_mes  integer
+  n_precocusto  numeric
+  n_qtdevenda  numeric
+  n_totalvenda  numeric
+  n_totalcusto  numeric
+  n_totalliquido  numeric
+  i_cdempresa  integer
+  n_mediavendadia  numeric
+  f_abcvenda  character
+  f_abclucra  character
+  i_qtde_dias_mes  integer
+  i_qtdecliente  integer
+  n_mediacliente  numeric
+  n_qtdepedida  numeric
+  f_abcpopularidade  character varying
+
+[orcamento]
+  i_cdorcamento  integer
+  i_cdmovfinanceira  integer
+  i_nrpedidofaturamento  integer
+  i_cdparccliente  integer
+  i_cdfunccadastro  integer
+  d_lancamento  timestamp without time zone
+  f_status  character
+  n_totorcamento  numeric
+  c_observacao  character varying
+  f_cadastrovalido  character
+  i_cdparcvendedor  integer
+  i_cdfatura  integer
+  n_percdesconto  numeric
+  n_totliquido  numeric
+  i_cdempresa  smallint
+  c_nrequipfiscal  character varying
+  c_nrdocfiscal  character varying
+  f_gerou_vale  character
+  f_liberado_pagto  character
+  i_qtvolumes  integer
+  n_peso  numeric
+  n_custofrete  numeric
+  n_despacess  numeric
+  n_aliqicms  numeric
+  n_vlrseguro  numeric
+  f_foraestado  character
+  f_icmsantecipado  character
+  f_bonificacao  character
+  f_avista  character
+  i_cdobjeto  integer
+  i_cdservico  integer
+  c_descricao_obj  character varying
+  c_identificador_obj  character varying
+  d_entrega  timestamp without time zone
+  d_previsao_entrega  timestamp without time zone
+  c_hora_prev_entrega  character varying
+  n_vlrdesconto  numeric
+  n_vlrbruto  numeric
+  f_situacao_os  character
+  f_tipo  character
+  i_cdcondicaopagto  integer
+  c_codigo_os  character varying
+  d_fatura  timestamp without time zone
+  f_notafutura  character
+  f_reservado  character
+  i_cdlista_preco  integer
+  i_cdlista_precoprom  integer
+  i_cdarea  integer
+  i_cdtransp  integer
+  i_cdformapagto  integer
+  f_tipofrete  character
+  c_prazo  character varying
+  f_tiporequisicao  character
+  f_requisicaovarejo  character
+  i_nrvarejorequisicao  integer
+  n_percdescautorizado  numeric
+  n_despesa  numeric
+  i_nrpedidovendarequisicao  integer
+  i_cdlocal_estoque  integer
+  i_cddav  integer
+  i_cdprevenda  integer
+  d_conferencia  timestamp without time zone
+  i_cdconferente  integer
+  n_basecalcicms  numeric
+  n_vlrfrete  numeric
+  n_basecalcicmssubst  numeric
+  n_vlricmssubst  numeric
+  n_vlricms  numeric
+  n_redbasecalc  numeric
+  n_vlripi  numeric
+  i_cdseparador  integer
+  f_separadocoletor  character
+  d_agendamento  date
+  t_agendinicial  time without time zone
+  t_agendfinal  time without time zone
+  i_cdusuario_autconf  integer
+  n_prcvenda_custas  numeric
+  f_osimpressa  character varying
+  i_cdfunc_reativacao  integer
+  i_cdfunc_cancela  integer
+  d_finalizada  timestamp without time zone
+  i_cdenderecoextra  integer
+  c_cpf_cnpj  character varying
+  f_enviadocoaf  character varying
+  f_entrega  character varying
+  i_cdfechamentocaixa  integer
+  i_cdorigem_venda  integer
+  f_conferido  character
+  i_cdusuario_entrega  integer
+  c_obscancelamento  character varying
+
+[pedidocompra]
+  i_cdpedidocompra  integer
+  d_pedido  timestamp without time zone
+  f_situacao  character
+  c_contato  character varying
+  c_condicaopgto  character varying
+  n_percdescpedido  numeric
+  c_observacao  character varying
+  i_totalprodutos  integer
+  n_totalpedido  numeric
+  n_outrosdesc  numeric
+  n_vlrentrada  numeric
+  i_cdfuncionario  integer
+  i_cdcotacao  integer
+  i_cdtransp  integer
+  i_cdempresa  smallint
+  i_cdformapagto  integer
+  i_cdparc_fornec  integer
+  f_tpfrete  character
+  n_totalipi  numeric
+  n_totalitens  numeric
+  n_custofrete  numeric
+  n_totalpedsemipi  numeric
+  d_entrega  date
+  i_cdconferente  integer
+  i_cdlocal_estoque  integer
+  i_cdfunc_autoriza  integer
+  d_efetuacao  timestamp without time zone
+  n_vlricmssubst  numeric
+  c_obsfiscal  character varying
+  d_descarregamento  timestamp without time zone
+  i_cddescarregador  integer
+  f_statuspedido  character varying
+  d_libera_embalacao  timestamp without time zone
+  i_cdliberador_embalacao  integer
+  f_status  character varying
+  d_previsaoentrega  date
+
+[pedidovenda]
+  i_nrpedido  integer
+  i_cdcontafin  integer
+  i_cdnf  integer
+  i_cdseparador  integer
+  i_cdcliente  integer
+  i_cdtransp  integer
+  d_liberacao  timestamp without time zone
+  i_cdlista_preco  integer
+  i_cdlista_precoprom  integer
+  d_cadastro  timestamp without time zone
+  f_tppgto  character
+  f_tpfrete  character varying
+  n_vlrdigitado  numeric
+  n_vlrinformado  numeric
+  n_vlrfaturamento  numeric
+  n_credcliente  numeric
+  n_basecalcicms  numeric
+  n_percdescpedido  numeric
+  c_obsliberacao  character varying
+  i_qtvolumes  smallint
+  n_peso  numeric
+  n_freteincluso  numeric
+  n_despacess  numeric
+  d_pedido  timestamp without time zone
+  i_cfop  smallint
+  n_vlrcomis  numeric
+  n_vlrentrada  numeric
+  n_aliqicms  numeric
+  d_faturamento  timestamp without time zone
+  f_faturou  character
+  d_fatfuturo  timestamp without time zone
+  d_despacho  timestamp without time zone
+  f_arredondapreco  character
+  f_icmsantecipado  character
+  d_separacao  timestamp without time zone
+  f_cancelado  character
+  c_prazo  character varying
+  f_prioridade  character
+  f_conferido  character
+  n_vlrseguro  numeric
+  n_basecalcicmssubst  numeric
+  n_vlricmssubst  numeric
+  n_vlrseparado  numeric
+  n_vlrsuframa  numeric
+  n_vlricms  numeric
+  n_basecalcicmsprod  numeric
+  n_vlrdesconto  numeric
+  f_foraestado  character
+  c_observacao  character varying
+  f_imprititnf  character
+  n_custofrete  numeric
+  f_requisicao  character
+  f_separadocoletor  character
+  i_cdultfuncalterar  integer
+  f_cobraboleto  character
+  i_media_atraso  integer
+  i_cdfunc_cancela  integer
+  i_cdempresa  smallint
+  f_liberado  character
+  c_observacaonf  character varying
+  f_gnre_impresso  character
+  i_cdformapagto  integer
+  c_obsinterna  character varying
+  c_cpfcnpj  character varying
+  i_cdarea  integer
+  i_totalitem  integer
+  f_status_vol  character
+  i_cdped_principal  integer
+  d_atualizacao  timestamp without time zone
+  d_inclusao  timestamp without time zone
+  d_previsaoentrega  timestamp without time zone
+  f_geramov  character
+  d_cancelado  timestamp without time zone
+  n_reducaomargemlucro  numeric
+  i_cdconferente  integer
+  n_percdescentrada  numeric
+  c_prazoentrada  character varying
+  f_substtrib  character
+  f_atualizado  character
+  n_percdescitens  numeric
+  n_bcicmsant  numeric
+  n_icmsant  numeric
+  c_nrequipfiscal  character varying
+  c_nrdocfiscal  character varying
+  n_redbasecalc  numeric
+  n_percentualdecontrato  double precision
+  f_pendenciaresolvida  character
+  i_cdenderecoextra  integer
+  f_geranotafutura  character
+  f_origem  character
+  f_pedidomae  character
+  i_nrpedidomae  integer
+  f_objvenda  character
+  f_faturaantecipada  character
+  c_placaveiculo  character varying
+  i_cdufveiculo  integer
+  f_inicialconferido  character
+  n_redbasecalcst  numeric
+  f_campanha  character
+  f_atualizacao  character
+  n_taracaminhao  numeric
+  c_antt  character varying
+  f_financeiro_gerado  character
+  n_vlr_frete_proprio  numeric
+  n_vlr_frete_terceiro  numeric
+  i_cdlocal_estoque  integer
+  i_cdcarga  integer
+  i_ordemcarga  integer
+  n_kilometragem  numeric
+  n_pesototal  numeric
+  f_importacao  character varying
+  i_cdnftransf  integer
+  n_despesasadd  numeric
+  n_vlripi  numeric
+  n_vlrpis  numeric
+  n_vlrcofins  numeric
+  c_localizacao  character varying
+  f_devolvido  character varying
+  f_protesta  character
+  f_reservado  character
+  i_cdfunc_reservado  integer
+  c_fone  character varying
+  i_fatura  integer
+  i_viaromaneio  integer
+  c_motivocanc  character varying
+  c_observacao_boleto  character varying
+  d_previsaocancela  timestamp without time zone
+  n_qtsdispensada  integer
+  i_cdfaturista  integer
+  n_latitude  character varying
+  n_longitude  character varying
+  n_fretecotado  numeric
+  i_cdregimetributario  integer
+  i_priodridade_separacao  integer
+  i_prioridade_separacao  integer
+  n_vlrfrete_pago  numeric
+  n_icmsfrete_pago  numeric
+  c_cpf_cnpj  character varying
+  i_nrpedidoimportado  integer
+  i_cdfechamentocaixa  integer
+  c_placaantiga  character varying
+  i_medio  integer
+  i_cdorigem_venda  integer
+  d_entregue  timestamp without time zone
+  c_receptor_entrega  character varying
+  i_cdveiculo  integer
+  n_vlrdesc  numeric
+  n_vlrliquido  numeric
+  c_codigo_externo  character varying
+  c_marketplace  character varying
+  n_vlricmsdesonerado  numeric
+  n_taxaenvio  numeric
+  n_tarifavenda  numeric
+  n_fretecomprador  numeric
+  f_desc_st_nf  character
+  f_desc_ipi_nf  character
+  n_vlrstpagofora  numeric
+  i_nrpedidopai  integer
+  i_cdstatus_pedido  integer
+  f_faturaautomatico  character
+  c_packid  character varying
+  f_faturanfce  character
+  i_cdfuncgerou  integer
+  n_perccomissao  numeric
+  n_vrcomissao  numeric
+  d_despacholimite  timestamp without time zone
+
+[planoconta]
+  c_conta  character varying
+  i_cdplanoconta  integer
+  c_tituloconta  character varying
+  f_analitico  character
+  f_tpconta  character
+  i_cdcontapai  integer
+  f_classificacao  character
+  f_tipo  character
+  f_atualizacao  character
+  f_classepreco  character
+
+[preco]
+  i_cdlista_preco  integer
+  i_cdpreco  integer
+  n_markuplista  numeric
+  i_cdproduto  integer
+  n_precovenda  numeric
+  n_indicedesconto  numeric
+  n_precocusto  numeric
+  c_codigo  character varying
+  n_prcservico  numeric
+  n_descmax  numeric
+  i_cdlistaprecokit  integer
+  f_atualizado  character
+  n_perclucratividade  numeric
+  n_perccustasvenda  numeric
+  n_precovendacustas  numeric
+  f_atualizamarkup  character varying
+  f_travapreco  character
+  d_inclusao  date
+  d_alteracao  date
+  n_percipi  numeric
+  n_percst  numeric
+  i_cdclassfiscal  integer
+  n_precovenda_original  numeric
+  i_cdperfiltributario  integer
+  n_perccustofixo  numeric
+  n_percmargemlucro  numeric
+  n_percir  numeric
+  n_perccomissao  numeric
+  n_percoutros  numeric
+  n_percpis  numeric
+  n_perccofins  numeric
+
+[preco20190813]
+  i_cdlista_preco  integer
+  i_cdpreco  integer
+  n_markuplista  numeric
+  i_cdproduto  integer
+  n_precovenda  numeric
+  n_indicedesconto  numeric
+  n_precocusto  numeric
+  c_codigo  character varying
+  n_prcservico  numeric
+  n_descmax  numeric
+  i_cdlistaprecokit  integer
+  f_atualizado  character
+  n_perclucratividade  numeric
+  n_perccustasvenda  numeric
+  n_precovendacustas  numeric
+  f_atualizamarkup  character varying
+
+[preco20231010]
+  i_cdlista_preco  integer
+  i_cdpreco  integer
+  n_markuplista  numeric
+  i_cdproduto  integer
+  n_precovenda  numeric
+  n_indicedesconto  numeric
+  n_precocusto  numeric
+  c_codigo  character varying
+  n_prcservico  numeric
+  n_descmax  numeric
+  i_cdlistaprecokit  integer
+  f_atualizado  character
+  n_perclucratividade  numeric
+  n_perccustasvenda  numeric
+  n_precovendacustas  numeric
+  f_atualizamarkup  character varying
+  f_travapreco  character
+  d_inclusao  date
+  d_alteracao  date
+
+[precobkp]
+  i_cdlista_preco  integer
+  i_cdpreco  integer
+  n_markuplista  numeric
+  i_cdproduto  integer
+  n_precovenda  numeric
+  n_indicedesconto  numeric
+  n_precocusto  numeric
+  c_codigo  character varying
+  n_prcservico  numeric
+  n_descmax  numeric
+  i_cdlistaprecokit  integer
+  f_atualizado  character
+  n_perclucratividade  numeric
+  n_perccustasvenda  numeric
+  n_precovendacustas  numeric
+  f_atualizamarkup  character varying
+
+[precobkp24072019]
+  i_cdlista_preco  integer
+  i_cdpreco  integer
+  n_markuplista  numeric
+  i_cdproduto  integer
+  n_precovenda  numeric
+  n_indicedesconto  numeric
+  n_precocusto  numeric
+  c_codigo  character varying
+  n_prcservico  numeric
+  n_descmax  numeric
+  i_cdlistaprecokit  integer
+  f_atualizado  character
+  n_perclucratividade  numeric
+  n_perccustasvenda  numeric
+  n_precovendacustas  numeric
+  f_atualizamarkup  character varying
+
+[precocerto]
+  seq  integer
+  markup  numeric
+
+[previsao_blocok]
+  i_cdprevisao_blocok  integer
+  i_cdempresa  integer
+  i_cdproduto  integer
+  n_saldoestant  numeric
+  n_saldoestblocokant  numeric
+  n_saldoestblocok  numeric
+  n_qtdentrada  numeric
+  n_qtdsaida  numeric
+  n_qtdestatual  numeric
+  n_difestoque  numeric
+  d_est_fim  timestamp without time zone
+
+[producaodiaria]
+  i_cdproducaodiaria  integer
+  i_cdproduto  integer
+  i_cdresponsavel  integer
+  d_producao  date
+  d_informado  timestamp without time zone
+  i_cdlocal_estoque  integer
+  f_status  character
+  c_total_hora  character varying
+
+[produto]
+  i_cdproduto  integer
+  i_cdunidade  integer
+  i_cdlinha  integer
+  c_descricao  character varying
+  i_nrordem  integer
+  c_cdmontadora  character varying
+  i_qtembalagem  numeric
+  i_qtetiqueta  smallint
+  f_tributado  character
+  f_controlaestoque  character
+  f_listapreco  character
+  n_precocusto  numeric
+  f_balanco  character
+  n_markupideal  numeric
+  n_peso  numeric
+  d_cadastro  timestamp without time zone
+  c_cdbarras  character varying
+  f_catalogo  character
+  f_tpproduto  character
+  i_cdgrupo  integer
+  c_codigo  character varying
+  c_aplicacao  character varying
+  temp_gruposubgrupo  character varying
+  i_cdclassfiscal  integer
+  n_limite_desconto  numeric
+  i_cdultimofornecedor  integer
+  n_ultimoprecocompra  numeric
+  f_freteespecial  character
+  d_atualizacao  timestamp without time zone
+  d_inclusao  timestamp without time zone
+  f_excluido  character
+  i_cdindice  integer
+  n_pcusto  numeric
+  c_cdprodforn_ultcompra  character varying
+  n_precovenda  numeric
+  f_situacao  character
+  n_aliqipi_ultcompra  numeric
+  n_aliqicms_ultcompra  numeric
+  f_vendabloq  character
+  f_comprabloq  character
+  c_arqfoto  character varying
+  f_embalado  character
+  f_servico  character
+  i_fornbase  integer
+  n_customedio  numeric
+  n_perc_frete  numeric
+  n_aliqicms_subst  numeric
+  n_aliqipi  double precision
+  f_destaque  character
+  c_observacao  text
+  f_classificacao  character
+  i_dias_garantia  integer
+  f_almoxarife  character
+  f_importado  character
+  i_cdtipoproduto  integer
+  i_cdcontager  integer
+  f_similar  character
+  f_sazonal  character
+  f_enviapalm  character
+  c_codigoanp  character varying
+  c_codigoreduzido  character varying
+  d_ultauditoria  timestamp without time zone
+  i_cdmarca  integer
+  n_perc_ii_ultcompra  numeric
+  n_perc_desp_ad_ultcompra  numeric
+  i_cdfuncionario_auditor  integer
+  n_qtdminima  numeric
+  f_prioridade_emb  character
+  f_origemproduto  character
+  c_cest  character varying
+  i_cdsegmentacao  integer
+  c_enderecocatalogo  character varying
+  i_cdfuncionario  integer
+  n_aliqicms_antec  numeric
+  n_aliqdifal_ultcompra  numeric
+  n_largura  numeric
+  n_comprimento  numeric
+  n_profundidade  numeric
+  c_descricao_longa  character varying
+  c_descricao_curta  character varying
+  c_palavras_chaves  character varying
+  n_altura  numeric
+  c_cdlojavirtual  character varying
+  c_custokit  character varying
+  n_fattrib  numeric
+  i_cdtipoembalacao  integer
+  d_ultimobalanco  timestamp without time zone
+  f_desmembra  character
+  i_qtdvolumeprd  integer
+  f_abcvenda  character
+  f_abclucra  character
+  f_abcpopularidade  character
+  n_perc_desconto  numeric
+  f_brinde  character
+  f_usamarketplace  character
+  d_ultcompra  date
+  d_validade  date
+  marketplace_code  character varying
+  n_qtdmaximaitempromocao  numeric
+  i_origem  integer
+  f_top10  integer
+  c_segmento  character varying
+
+[produto3107]
+  i_cdproduto  integer
+  i_cdunidade  integer
+  i_cdlinha  integer
+  c_descricao  character varying
+  i_nrordem  integer
+  c_cdmontadora  character varying
+  i_qtembalagem  numeric
+  i_qtetiqueta  smallint
+  f_tributado  character
+  f_controlaestoque  character
+  f_listapreco  character
+  n_precocusto  numeric
+  f_balanco  character
+  n_markupideal  numeric
+  n_peso  numeric
+  d_cadastro  timestamp without time zone
+  c_cdbarras  character varying
+  f_catalogo  character
+  f_tpproduto  character
+  i_cdgrupo  integer
+  c_codigo  character varying
+  c_aplicacao  character varying
+  temp_gruposubgrupo  character varying
+  i_cdclassfiscal  integer
+  n_limite_desconto  numeric
+  i_cdultimofornecedor  integer
+  n_ultimoprecocompra  numeric
+  f_freteespecial  character
+  d_atualizacao  timestamp without time zone
+  d_inclusao  timestamp without time zone
+  f_excluido  character
+  i_cdindice  integer
+  n_pcusto  numeric
+  c_cdprodforn_ultcompra  character varying
+  n_precovenda  numeric
+  f_situacao  character
+  n_aliqipi_ultcompra  numeric
+  n_aliqicms_ultcompra  numeric
+  f_vendabloq  character
+  f_comprabloq  character
+  c_arqfoto  character varying
+  f_embalado  character
+  f_servico  character
+  i_fornbase  integer
+  n_customedio  numeric
+  n_perc_frete  numeric
+  n_aliqicms_subst  numeric
+  n_aliqipi  double precision
+  f_destaque  character
+  c_observacao  text
+  f_classificacao  character
+  i_dias_garantia  integer
+  f_almoxarife  character
+  f_importado  character
+  i_cdtipoproduto  integer
+  i_cdcontager  integer
+  f_similar  character
+  f_sazonal  character
+  f_enviapalm  character
+  c_codigoanp  character varying
+  c_codigoreduzido  character varying
+  d_ultauditoria  timestamp without time zone
+  i_cdmarca  integer
+  n_perc_ii_ultcompra  numeric
+  n_perc_desp_ad_ultcompra  numeric
+  i_cdfuncionario_auditor  integer
+  n_qtdminima  numeric
+  f_prioridade_emb  character
+  f_origemproduto  character
+  c_cest  character varying
+  i_cdsegmentacao  integer
+  c_enderecocatalogo  character varying
+  i_cdfuncionario  integer
+  n_aliqicms_antec  numeric
+  n_aliqdifal_ultcompra  numeric
+  n_largura  numeric
+  n_comprimento  numeric
+  n_profundidade  numeric
+  c_descricao_longa  character varying
+  c_descricao_curta  character varying
+  c_palavras_chaves  character varying
+  n_altura  numeric
+  c_cdlojavirtual  character varying
+  c_custokit  character varying
+
+[produto_bkp201907261117]
+  i_cdproduto  integer
+  i_cdunidade  integer
+  i_cdlinha  integer
+  c_descricao  character varying
+  i_nrordem  integer
+  c_cdmontadora  character varying
+  i_qtembalagem  numeric
+  i_qtetiqueta  smallint
+  f_tributado  character
+  f_controlaestoque  character
+  f_listapreco  character
+  n_precocusto  numeric
+  f_balanco  character
+  n_markupideal  numeric
+  n_peso  numeric
+  d_cadastro  timestamp without time zone
+  c_cdbarras  character varying
+  f_catalogo  character
+  f_tpproduto  character
+  i_cdgrupo  integer
+  c_codigo  character varying
+  c_aplicacao  character varying
+  temp_gruposubgrupo  character varying
+  i_cdclassfiscal  integer
+  n_limite_desconto  numeric
+  i_cdultimofornecedor  integer
+  n_ultimoprecocompra  numeric
+  f_freteespecial  character
+  d_atualizacao  timestamp without time zone
+  d_inclusao  timestamp without time zone
+  f_excluido  character
+  i_cdindice  integer
+  n_pcusto  numeric
+  c_cdprodforn_ultcompra  character varying
+  n_precovenda  numeric
+  f_situacao  character
+  n_aliqipi_ultcompra  numeric
+  n_aliqicms_ultcompra  numeric
+  f_vendabloq  character
+  f_comprabloq  character
+  c_arqfoto  character varying
+  f_embalado  character
+  f_servico  character
+  i_fornbase  integer
+  n_customedio  numeric
+  n_perc_frete  numeric
+  n_aliqicms_subst  numeric
+  n_aliqipi  double precision
+  f_destaque  character
+  c_observacao  text
+  f_classificacao  character
+  i_dias_garantia  integer
+  f_almoxarife  character
+  f_importado  character
+  i_cdtipoproduto  integer
+  i_cdcontager  integer
+  f_similar  character
+  f_sazonal  character
+  f_enviapalm  character
+  c_codigoanp  character varying
+  c_codigoreduzido  character varying
+  d_ultauditoria  timestamp without time zone
+  i_cdmarca  integer
+  n_perc_ii_ultcompra  numeric
+  n_perc_desp_ad_ultcompra  numeric
+  i_cdfuncionario_auditor  integer
+  n_qtdminima  numeric
+  f_prioridade_emb  character
+  f_origemproduto  character
+  c_cest  character varying
+  i_cdsegmentacao  integer
+  c_enderecocatalogo  character varying
+  i_cdfuncionario  integer
+  n_aliqicms_antec  numeric
+  n_aliqdifal_ultcompra  numeric
+  n_largura  numeric
+  n_comprimento  numeric
+  n_profundidade  numeric
+  c_descricao_longa  character varying
+  c_descricao_curta  character varying
+  c_palavras_chaves  character varying
+  n_altura  numeric
+  c_cdlojavirtual  character varying
+  c_custokit  character varying
+
+[produto_ent_saida]
+  i_cdproduto_ent_saida  integer
+  i_cdparc_cliente  integer
+  i_cdparc_vendedor  integer
+  i_nrpedido_envio  integer
+  i_cdfunc_lanc_acerto  integer
+  i_cdfunc_lanc_vale  integer
+  f_tipo  character
+  d_lancamento  timestamp without time zone
+  f_saiu  character
+  f_entrou  character
+  f_entregue  character
+  c_observacao  character
+  i_nrtroca  integer
+  n_desconto  numeric
+  i_cdnf  integer
+  i_cdempresa  integer
+  i_nrpedido  integer
+  f_classificacao  character
+  i_cdfunc_resp  integer
+  i_cdlocal_estoque  integer
+  d_entrada  timestamp without time zone
+  d_saida  timestamp without time zone
+  f_atualizacao  character
+  i_cdorcamento  integer
+  i_cdlocal_estoque_ent  integer
+  i_cdnf_avulsa  integer
+  f_devolucaototal  character
+  f_acertocliente  character
+  i_cdnfgeradaavulsa  integer
+
+[produtobkp]
+  i_cdproduto  integer
+  i_cdunidade  integer
+  i_cdlinha  integer
+  c_descricao  character varying
+  i_nrordem  integer
+  c_cdmontadora  character varying
+  i_qtembalagem  numeric
+  i_qtetiqueta  smallint
+  f_tributado  character
+  f_controlaestoque  character
+  f_listapreco  character
+  n_precocusto  numeric
+  f_balanco  character
+  n_markupideal  numeric
+  n_peso  numeric
+  d_cadastro  timestamp without time zone
+  c_cdbarras  character varying
+  f_catalogo  character
+  f_tpproduto  character
+  i_cdgrupo  integer
+  c_codigo  character varying
+  c_aplicacao  character varying
+  temp_gruposubgrupo  character varying
+  i_cdclassfiscal  integer
+  n_limite_desconto  numeric
+  i_cdultimofornecedor  integer
+  n_ultimoprecocompra  numeric
+  f_freteespecial  character
+  d_atualizacao  timestamp without time zone
+  d_inclusao  timestamp without time zone
+  f_excluido  character
+  i_cdindice  integer
+  n_pcusto  numeric
+  c_cdprodforn_ultcompra  character varying
+  n_precovenda  numeric
+  f_situacao  character
+  n_aliqipi_ultcompra  numeric
+  n_aliqicms_ultcompra  numeric
+  f_vendabloq  character
+  f_comprabloq  character
+  c_arqfoto  character varying
+  f_embalado  character
+  f_servico  character
+  i_fornbase  integer
+  n_customedio  numeric
+  n_perc_frete  numeric
+  n_aliqicms_subst  numeric
+  n_aliqipi  double precision
+  f_destaque  character
+  c_observacao  text
+  f_classificacao  character
+  i_dias_garantia  integer
+  f_almoxarife  character
+  f_importado  character
+  i_cdtipoproduto  integer
+  i_cdcontager  integer
+  f_similar  character
+  f_sazonal  character
+  f_enviapalm  character
+  c_codigoanp  character varying
+  c_codigoreduzido  character varying
+  d_ultauditoria  timestamp without time zone
+  i_cdmarca  integer
+  n_perc_ii_ultcompra  numeric
+  n_perc_desp_ad_ultcompra  numeric
+  i_cdfuncionario_auditor  integer
+  n_qtdminima  numeric
+  f_prioridade_emb  character
+  f_origemproduto  character
+  c_cest  character varying
+  i_cdsegmentacao  integer
+  c_enderecocatalogo  character varying
+  i_cdfuncionario  integer
+  n_aliqicms_antec  numeric
+  n_aliqdifal_ultcompra  numeric
+  n_largura  numeric
+  n_comprimento  numeric
+  n_profundidade  numeric
+  c_descricao_longa  character varying
+  c_descricao_curta  character varying
+  c_palavras_chaves  character varying
+  n_altura  numeric
+  c_cdlojavirtual  character varying
+  c_custokit  character varying
+
+[produtobrinde]
+  i_cdprodutobrinde  integer
+  i_nrpedido  integer
+  i_cdproduto  integer
+  i_cdfunc_lanc  integer
+  n_valor  numeric
+  n_quantidade  numeric
+  n_qtdeseparada  numeric
+  f_separado  character
+
+[produtocodigofornecedor_max]
+  pcfid  integer
+  pcfcliid  integer
+  pcfproid  integer
+  pcfprocodforn  character varying
+
+[produtos_max]
+  proid  integer
+  zzz_procodigo  character varying
+  progrupo  integer
+  prosubgrupo  integer
+  prodescricao  character varying
+  prodescpdv  character varying
+  proun  character varying
+  proembalagem  character varying
+  prolote  character varying
+  proestoquemin  numeric
+  zzz_proestoqueatual  numeric
+  zzz_proestoquecons  numeric
+  propeso  numeric
+  provolume  character varying
+  zzz_proprateleira  character varying
+  zzz_prolocalizador  character varying
+  promedvenda  integer
+  proaplicacao  text
+  zzz_procusto  numeric
+  procustoent  numeric
+  proipient  character varying
+  zzz_proatacado  numeric
+  proatacadoper1  numeric
+  zzz_provenda  numeric
+  provendaper1  numeric
+  proalteranome  smallint
+  prolistainvent  character varying
+  prodesativaprod  smallint
+  prodescontomax  numeric
+  profoto  character varying
+  proicmsexccons  character varying
+  proicmsexccont  character varying
+  procodcst1  integer
+  procodcst2  character varying
+  proreducaoicms  character varying
+  proimpretpis  character varying
+  proimpretcofins  character varying
+  proimpreticms  character varying
+  protipo  character varying
+  profab  integer
+  procomissao  numeric
+  zzz_proprecredicms  numeric
+  zzz_propreicmssub  numeric
+  zzz_proprecustoop  numeric
+  zzz_propreencargfinan  numeric
+  zzz_proprefrete  numeric
+  zzz_propreoutros  numeric
+  zzz_propreipi  numeric
+  zzz_propretribfed  numeric
+  zzz_propreicms  numeric
+  zzz_propreatacadomlucro  numeric
+  zzz_proprevendamlucro  numeric
+  proconfdesconto  smallint
+  proconfcomisao  integer
+  proalteravalor  smallint
+  progarantia  character varying
+  propauta  numeric
+  probasecalc  integer
+  prousappauta  smallint
+  prousacomissao  smallint
+  proissqn  numeric
+  propontuacao  integer
+  prodata  character varying
+  prosite  smallint
+  prooferta  smallint
+  probalanca  smallint
+  pronaocontestoque  smallint
+  promsg  character varying
+  prousam2  smallint
+  proimgfoto  character varying
+  promultiplo  numeric
+  promonitorado  smallint
+  protipopiscofins  smallint
+  zzz_procustodolar  numeric
+  zzz_procodigoncm  character varying
+  procontrolado  smallint
+  proprecomaxcons  numeric
+  proprecovendaant  numeric
+  proprecovendadataalt  character varying
+  proultimaentradafornid  integer
+  proultimaentradadata  character varying
+  proimprimenacomanda  smallint
+  zzz_propreoutroscusto  numeric
+  propaftipoproducao  smallint
+  propaftipoarredondamento  smallint
+  propafcodgtin  character varying
+  prolancaobscomanda  smallint
+  proimpressorapadrao  integer
+  zzz_propercpis  numeric
+  zzz_properccofins  numeric
+  zzz_propercimpostorenda  numeric
+  protipovenda  smallint
+  prousagrade  character
+  proconferido  character
+  promultiploun  character varying
+  proncmid  integer
+  prousacalculoteoricopeso  character
+  propesoteoricoespessuraid  integer
+  progeraarquivobalanca  character
+  proreferencia  integer
+  proipiperc  numeric
+  proivaperc  numeric
+  procodcsosn  character varying
+  proqtdembalagem  numeric
+  prountrib  character varying
+  proinfadprod  text
+  prodescontomaxatacado  numeric
+  proconfdescontoatacado  character
+  protiposped  character varying
+  proqtdcomentrada  numeric
+  zzz_proprecredpis  numeric
+  zzz_proprecredcofins  numeric
+  zzz_proprecontribsocial  numeric
+  zzz_proprecomissao  numeric
+  prodescontomaxlancauto  character
+  prouncomercialid  integer
+  prountribid  integer
+  prounmultiploid  integer
+  zzz_procodcombanp  character varying
+  proagroformulacaoid  integer
+  proagroclassificacaoid  integer
+  proagroprincipioativoid  integer
+  proagrometodoaplicacao  text
+  proagroobs  text
+  proagroclassificacaoambientalid  integer
+  zzz_proagrodosagem  character varying
+  zzz_proagronumaplicacao  integer
+  zzz_proagroperiodocarenciadias  integer
+  proregistroms  character varying
+  procodcst2produtorrural  character varying
+  proclasseid  integer
+  prodcbid  integer
+  promedicamentoportaria  character varying
+  proapresentacao  character varying
+  promedicamentotiporeceituario  integer
+  promedicamentotiporeceita  character varying
+  proatacarejoqtd  numeric
+  proatacarejovlrdesconto  numeric
+  md5hash  character varying
+  proveiculonovo  character
+  promedicamentounmedida  smallint
+  promedicamentousoprolongado  character
+  procubagem  numeric
+  provasilhameproid  integer
+  promedicamentoinsumo  character
+  procurvaabc  character varying
+  provlrcomissao  numeric
+  proproducaoqtdinsumofixa  character
+  prousacomissaoatacado  smallint
+  procomissaoatacado  numeric
+  proiiperc  numeric
+  zzz_procomissaopordescontoid  integer
+  provlrcomissaoentrega  numeric
+  procfopexcdentrouf  integer
+  procfopexcforauf  integer
+  procerealistabeneficiario  character
+  dataultalteracao  character varying
+  procnaeid  integer
+  proservicolistacodigoid  integer
+  promunicipiocodigotributacaoid  integer
+  proaliqdiferimento  numeric
+  proenviarinforlub  character
+  pronaoenviarmaxvendasandroid  character
+  protipopizza  character
+  proqtdesaborpizza  integer
+  prodesctampizza  character varying
+  protipobordapizza  character
+  promateriaprimausamultiplo  character
+  promateriaprimamultiploqtd  numeric
+  profooddepartamento  integer
+  propedcompradataprevchegada  character varying
+  propedcompravedid  integer
+  prousam3  character
+  procodcsosnprodutorrural  character varying
+  profoodpromocao  character
+  proreclassificacao  character
+  prokit  character
+  profarmapopvalorcapsula  numeric
+  profarmapopvalorun  numeric
+  proreclassificacaotipo  integer
+  profarmaprincipioativo  integer
+  profarmavidalink  character
+  profarmafarmaciapopular  character
+  profarmapharmasystem  character
+  profarmafuncional  character
+  proicmsexcconsaliqred  numeric
+  promsg2  text
+  protipobotijao  integer
+  proaliqfcp  numeric
+  profooddiaprooferta  character varying
+  profoodvlrprooferta  numeric
+  procestid  integer
+  profoodhorainioferta  character varying
+  profoodhorafimoferta  character varying
+  profarmaindicacao  text
+  profarmaposologia  text
+  prodescricaocomp  character varying
+  provlrpromocao  numeric
+  prousareceituarioagronomico  character
+  profooddiaval  integer
+  proicmsexcconsforauf  numeric
+  proicmsexcconsaliqredforauf  numeric
+  profoodinformnutric  integer
+  prousacordestaque  character
+  procordestaquetexto  character varying
+  procordestaquefundo  character varying
+  proaliqcomissaocompartilhada  numeric
+  proinformarimei  character
+  procodigoportoseguro  character varying
+  pronbsid  integer
+  profoodpercprooferta  numeric
+  zzz_proformacaoprecoid  integer
+  procontaentradaid  integer
+  procontasaidaid  integer
+  procontainventarioid  integer
+  propromocaotemvencimento  character
+  propromocaodatavencimento  character varying
+  zzz_prodescricaocombanp  character varying
+  promedicamento  character
+  profoodimprimepreco  character
+  proanpid  integer
+  profarmaepharma  character
+  prodescricaocombanp  character varying
+  procodcombanp  character varying
+  proprecosugerido  numeric
+  proimpostolancarredicmscomodesconto  character
+  pronaogerarreg0210blocok  character
+  procodigosku  character varying
+  profoodpainelprod  character
+  vcalc_prooferta  integer
+  preid  integer
+  empid  integer
+  proestoqueatual  numeric
+  procusto  numeric
+  procustodolar  numeric
+  provenda  numeric
+  proatacado  numeric
+  proformacaoprecoid  integer
+  proprecredicms  numeric
+  proprecredpis  numeric
+  proprecredcofins  numeric
+  propreipi  numeric
+  propreicmssub  numeric
+  proprefrete  numeric
+  propreoutroscusto  numeric
+  proprecustoop  numeric
+  propretribfed  numeric
+  propercpis  numeric
+  properccofins  numeric
+  propercimpostorenda  numeric
+  propreoutros  numeric
+  propreencargfinan  numeric
+  propreicms  numeric
+  proprecontribsocial  numeric
+  proprecomissao  numeric
+  proprevendamlucro  numeric
+  propreatacadomlucro  numeric
+  procodigo  character varying
+  prolocalizador  character varying
+  proprateleira  character varying
+  cdbcodigo  character varying
+  c_codigo  character varying
+
+[produtos_projetos]
+  i_cdprodutos_projetos  integer
+  i_cdprojeto  integer
+  i_cdproduto  integer
+  n_valor  numeric
+  d_inicio  date
+  d_final  date
+  n_quantidade  numeric
+  n_valortotal  numeric
+
+[regk200]
+  i_cdregk200  integer
+  d_est_fim  timestamp without time zone
+  n_qtdestoque  numeric
+  f_indicadorest  character
+  i_cdproduto  integer
+  i_cdempresa  integer
+  i_cdregk280  integer
+
+[reqestoque]
+  i_cdreqestoque  integer
+  i_cdempresa  integer
+  c_obs  character varying
+  f_tipo  character
+  f_confirmado  character
+  i_cdparc_resp  integer
+
+[saldo_mov_estoque]
+  i_cdsaldo_mov_estoque  integer
+  i_cdmov_estoque  integer
+  i_cdempresa  integer
+  n_saldoant_empr  numeric
+  n_saldoant_total  numeric
+  n_previsaoant_empr  numeric
+  n_previsaoant_total  numeric
+  n_reservadoant_empr  numeric
+  n_reservadoant_total  numeric
+
+[saldoestoque]
+  i_cdsaldoestoque  integer
+  i_cdlocal_estoque  integer
+  i_cdproduto  integer
+  d_estoque  date
+  n_qtdestoque  numeric
+  n_reservadosaida  numeric
+  n_previsaoentrada  numeric
+  n_prccusto  numeric
+  i_cdsittrib  integer
+  c_descricaosped  character varying
+  f_salvo  character
+  i_cdempresa  integer
+
+[serie]
+  i_cdserie  integer
+  i_cdproduto  integer
+  i_cdlocal_estoque  integer
+  c_descricao  character varying
+  f_status  character
+  i_cditemnfentrada  integer
+  i_cditem_orcamento  integer
+  i_cditempedvenda  integer
+  d_saida  timestamp without time zone
+  d_entrada  timestamp without time zone
+  d_devolvido_cli  timestamp without time zone
+  d_enviado_for  timestamp without time zone
+  i_cdgarantia  integer
+  i_cdserie_troca  integer
+  i_cditem_nfdevolucao  integer
+  n_peso  numeric
+  c_caixa  character varying
+  i_cditem_notafiscal  integer
+  d_garantia  timestamp without time zone
+  c_observacao  character varying
+
+[tipoproduto]
+  i_cdtipoproduto  integer
+  c_cdtipo  character varying
+  c_descricao  character varying
+
+[transf_estoque]
+  i_cdtransf_estoque  integer
+  i_cdproduto  integer
+  d_data  timestamp without time zone
+  n_qtde  numeric
+  i_cdfuncionario  integer
+  f_finalizado  character
+  c_caixa  character
+
+[ult_mov_produto]
+  saldo  numeric
+  i_cdmov_estoque  integer
+  i_cdproduto  integer
+  i_cdlocal_estoque  integer
+  n_reservadosaida  numeric
+  n_previsaoentrada  numeric
+  cst  integer
+  custo  numeric
+
+[unidade]
+  i_cdunidade  integer
+  c_cdunidade  character varying
+  c_descricao  character varying
+  f_fracionado  character
+
+[vendedorsaldoflex]
+  i_cdvendedorsaldoflex  integer
+  i_nrpedido  integer
+  i_cdvendedor  integer
+  n_valorflex  numeric
+  d_datamov  timestamp without time zone
+  n_valorflexbruto  numeric
+  f_tipo  character
+
+[vestoquetotal]
+  i_registros  bigint
+  n_qtdestoque  numeric
+  i_cdproduto  integer
+  n_reservadosaida  numeric
+  n_previsaoentrada  numeric
+
+[vitem_notafiscal]
+  i_cdvitem_notafiscal  integer
+  i_cdnotafiscal  integer
+  i_nrnf  integer
+  c_serie  character varying
+  i_cfop  integer
+  d_faturamento  timestamp without time zone
+  c_cpf_cnpj  character varying
+  i_cdparceiro  integer
+  c_inscrestadual  character varying
+  i_cdcidade  integer
+  i_cdempresa  smallint
+  i_cdsittrib  integer
+  i_cdproduto  integer
+  i_cdnf  integer
+  f_tpfrete  character varying
+  i_ctitem  integer
+  c_codigo  character varying
+  c_descricao  character varying
+  n_quantidade  numeric
+  n_prunitario  numeric
+  n_aliqicms  numeric
+  n_percdesconto  numeric
+  n_precovenda  numeric
+  f_situacaonf  character
+  i_ordem  integer
+  origem  text
+  n_vlripi  numeric
+  c_modelonf  character varying
+  i_cdconhecfrete  integer
+  i_cdtransp  integer
+  f_tipo  character
+  n_vlrfretenota  numeric
+  i_cfopitem  integer
+  n_vlricmssubst  numeric
+  n_basecalcicmssubst  numeric
+  n_aliqipi  numeric
+  n_basecalcicms  numeric
+  n_vlricms  numeric
+  n_vlrfrete  numeric
+  n_vlrseguro  numeric
+  n_vlroutros  numeric
+  n_vlrdesc  numeric
+  n_redbasecalc  numeric
+  n_aliqaprovipi  numeric
+  n_vlraprovipi  numeric
+  f_tipodesconto  character
+  descontonota  numeric
+  vlrprodutosnota  numeric
+  d_entradasaida  timestamp without time zone
+  n_vlrsuframa  numeric
+  i_cdclassfiscal  integer
+  n_vlrpis  numeric
+  n_vlrcofins  numeric
+  d_spedfiscal  timestamp without time zone
+  n_basecalc_ipi  numeric
+  n_basecalc_pis  numeric
+  n_basecalc_cofins  numeric
+  n_aliqpis  numeric
+  n_aliqcofins  numeric
+  n_aliqabat  numeric
+  n_perciva  numeric
+  n_aliqicmsst  numeric
+  n_redbasecalcst  numeric
+  i_cdsittrib_ipi  integer
+  i_cdsittrib_pis  integer
+  i_cdsittrib_cofins  integer
+  n_vlricmsdeso  numeric
+  n_aliqestadualreduzida  numeric
+  i_cdperfiltributario  integer
+  c_codbenficiariofiscal  character varying
+  i_cdmotivo_desoneracao  integer
+
+[vitempedvenda]
+  i_cdvitempedvenda  integer
+  i_nrpedido  integer
+  i_cdproduto  integer
+  i_ctitem  integer
+  n_quantidade  numeric
+  n_percdesconto  numeric
+  n_prcunitario  numeric
+  n_perccomissao  numeric
+  n_valcomissao  numeric
+  i_nrrequisicao  integer
+  n_aliqicms  numeric
+  i_cdnf  integer
+  n_qtdeseparada  numeric
+  f_retiracomissao  character
+  f_bonifica  character
+  i_cdsittrib  integer
+  i_cdfuncionario  integer
+  n_qtdeconferida  numeric
+  n_vlrcusto  numeric
+  f_separado  character
+  n_prcvenda  numeric
+  c_codigo  character varying
+  i_qtembalagem  integer
+  i_cdarea  integer
+  n_prctotalitem  numeric
+  n_basecalcicms  numeric
+  n_vlricmssubst  numeric
+  n_vlricms  numeric
+  n_basecalcicmssubst  numeric
+  i_cdlista_preco  integer
+  i_ordem  integer
+  f_atualizado  character
+  i_cfop  integer
+  n_bcicmsant  numeric
+  n_icmsant  numeric
+  n_vlrbonificacao  numeric
+  c_observacaoitem  character varying
+  n_aliqipi  numeric
+  n_valoripi  numeric
+  n_vlrfrete  numeric
+  n_vlrseguro  numeric
+  n_vlroutros  numeric
+  n_conferidoinicial  numeric
+  n_aliqabat  numeric
+  n_redbasecalcst  numeric
+  n_perciva  numeric
+  n_aliqicmsst  numeric
+  n_aliqestadualreduzida  numeric
+  n_aliqicmssuframa  numeric
+  i_cdclassfiscal  integer
+  f_mediapreco  character varying
+  f_temkit  character varying
+  n_aliqpis  numeric
+  n_aliqcofins  numeric
+  n_vlrcofins  numeric
+  n_vlrpis  numeric
+  n_basecalc_pis  numeric
+  n_basecalc_cofins  numeric
+  n_basecalc_ipi  numeric
+  i_cdsittrib_ipi  integer
+  i_cdsittrib_pis  integer
+  i_cdsittrib_cofins  integer
+  n_qtderequisicao  numeric
+  n_vlricmsdeso  numeric
+  n_vlrdesc  numeric
+  i_cdperfiltributario  integer
+  n_precovendaimpostos  numeric
+  c_codbenficiariofiscal  character varying
+  n_vlroriginal  numeric
+  n_prcvendaoriginal  numeric
+  n_vlrcustooriginal  numeric
+  c_cdenq_ipi  character varying
+  f_separacao_remota  character
+  f_tabela  text
+  i_cdseparador  integer
+
+[vitempedvendab]
+  i_cdvitempedvendab  integer
+  i_nrpedido  integer
+  i_cdproduto  integer
+  i_ctitem  integer
+  n_quantidade  numeric
+  n_percdesconto  numeric
+  n_prcunitario  numeric
+  n_perccomissao  numeric
+  n_valcomissao  numeric
+  i_nrrequisicao  integer
+  n_aliqicms  numeric
+  i_cdnf  integer
+  n_qtdeseparada  numeric
+  f_retiracomissao  character
+  f_bonifica  character
+  i_cdsittrib  integer
+  i_cdfuncionario  integer
+  n_qtdeconferida  numeric
+  n_vlrcusto  numeric
+  f_separado  character
+  n_prcvenda  numeric
+  c_codigo  character varying
+  i_qtembalagem  integer
+  i_cdarea  integer
+  n_prctotalitem  numeric
+  n_basecalcicms  numeric
+  n_vlricmssubst  numeric
+  n_vlricms  numeric
+  n_basecalcicmssubst  numeric
+  i_cdlista_preco  integer
+  i_ordem  integer
+  f_atualizado  character
+  i_cfop  integer
+  n_bcicmsant  numeric
+  n_icmsant  numeric
+  n_vlrbonificacao  numeric
+  c_observacaoitem  character varying
+  n_aliqipi  numeric
+  n_valoripi  numeric
+  n_vlrfrete  numeric
+  n_vlrseguro  numeric
+  n_vlroutros  numeric
+  n_conferidoinicial  numeric
+  n_aliqabat  numeric
+  n_redbasecalcst  numeric
+  n_perciva  numeric
+  n_aliqicmsst  numeric
+  n_aliqestadualreduzida  numeric
+  n_aliqicmssuframa  numeric
+  i_cdclassfiscal  integer
+  f_mediapreco  character varying
+  f_temkit  character varying
+  n_aliqpis  numeric
+  n_aliqcofins  numeric
+  n_vlrcofins  numeric
+  n_vlrpis  numeric
+  n_basecalc_pis  numeric
+  n_basecalc_cofins  numeric
+  n_basecalc_ipi  numeric
+  i_cdsittrib_ipi  integer
+  i_cdsittrib_pis  integer
+  i_cdsittrib_cofins  integer
+  n_qtderequisicao  numeric
+  n_vlricmsdeso  numeric
+  n_vlrdesc  numeric
+  i_cdperfiltributario  integer
+  n_precovendaimpostos  numeric
+  c_codbenficiariofiscal  character varying
+  n_vlroriginal  numeric
+  n_prcvendaoriginal  numeric
+  n_vlrcustooriginal  numeric
+  c_cdenq_ipi  character varying
+
+[vnotafiscal]
+  i_cdconhecfrete_ref  integer
+  origem  character varying
+  i_cdnotafiscal  integer
+  i_cdnf  integer
+  i_nrnf  integer
+  d_emissao  date
+  c_serie  character varying
+  c_modelonf  character varying
+  i_cfop  integer
+  d_faturamento  timestamp without time zone
+  i_cdconhecfrete  integer
+  i_cdempresa  smallint
+  i_cdparceiro  integer
+  i_nrpedido  integer
+  i_cdtransp  integer
+  n_aliqicms  numeric
+  n_redbasecalc  numeric
+  n_valbasecalcicms  numeric
+  n_valbasecalcicmssubst  numeric
+  n_valdespacessorias  numeric
+  n_vlrdesconto  numeric
+  n_valfreteincluso  numeric
+  n_valicms  numeric
+  n_valicmssubst  numeric
+  n_vlripi  numeric
+  n_valnf  numeric
+  n_vlrconhec_frete  numeric
+  n_vlrprodutos  numeric
+  n_vlrseguro  numeric
+  f_situacaonf  character
+  f_origem  character
+  f_pagfrete  character varying
+  i_cdorcamento  integer
+  f_impresso  character
+  n_vlrsuframa  numeric
+  c_obs  character varying
+  i_cfop2  integer
+  i_cfop3  integer
+  i_cfop4  integer
+  n_vlrcfop  numeric
+  n_vlrcfop2  numeric
+  n_vlrcfop3  numeric
+  n_vlrcfop4  numeric
+  n_peso  numeric
+  i_qtdvolumes  smallint
+  n_bcicmsant  numeric
+  n_icmsant  numeric
+  f_tipo  character
+  f_form_proprio  character
+  f_tppgto  character
+  f_validasped  character
+  f_tipodesconto  character
+  d_entradasaida  timestamp without time zone
+  i_cdlocal_estoque  integer
+  c_nfechave  character varying
+  n_totcofins_imp  numeric
+  n_totpis_imp  numeric
+  n_vlrpis  numeric
+  n_vlrcofins  numeric
+  d_spedfiscal  timestamp without time zone
+  i_cdfuncgerou  integer
+  i_cdfuncimprimiu  integer
+  f_finalidadenfe  character
+  c_inscrestadual  character varying
+  c_dare  character varying
+
+[vpedido]
+  i_cdpedido  bigint
+  i_cdoriginal  integer
+  c_origem  character varying
+  i_cdparceiro  integer
+  d_cadastro  timestamp without time zone
+  f_tppgto  character
+  n_vlrfaturamento  numeric
+  c_observacao  character varying
+  i_cdempresa  smallint
+  i_cdlocal_estoque  integer
+  i_fatura  integer
+  i_cdformapagto  integer
+  i_cdcontafin  integer
+  f_tpfrete  character varying
+  i_cdtransp  integer
+
+[vpedidovenda]
+  i_nrpedidosimples  integer
+  i_nrpedido  integer
+  i_cdcontafin  integer
+  i_cdnf  integer
+  i_cdseparador  integer
+  i_cdcliente  integer
+  i_cdtransp  integer
+  d_liberacao  timestamp without time zone
+  i_cdlista_preco  integer
+  i_cdlista_precoprom  integer
+  d_cadastro  timestamp without time zone
+  f_tppgto  character
+  f_tpfrete  character varying
+  n_vlrdigitado  numeric
+  n_vlrinformado  numeric
+  n_vlrfaturamento  numeric
+  n_credcliente  numeric
+  n_basecalcicms  numeric
+  n_percdescpedido  numeric
+  c_obsliberacao  character varying
+  i_qtvolumes  smallint
+  n_peso  numeric
+  n_freteincluso  numeric
+  n_despacess  numeric
+  d_pedido  timestamp without time zone
+  i_cfop  smallint
+  n_vlrcomis  numeric
+  n_vlrentrada  numeric
+  n_aliqicms  numeric
+  d_faturamento  timestamp without time zone
+  f_faturou  character
+  d_fatfuturo  timestamp without time zone
+  d_despacho  timestamp without time zone
+  f_arredondapreco  character
+  f_icmsantecipado  character
+  d_separacao  timestamp without time zone
+  f_cancelado  character
+  c_prazo  character varying
+  f_prioridade  character
+  f_conferido  character
+  n_vlrseguro  numeric
+  n_basecalcicmssubst  numeric
+  n_vlricmssubst  numeric
+  n_vlrseparado  numeric
+  n_vlrsuframa  numeric
+  n_vlricms  numeric
+  n_basecalcicmsprod  numeric
+  n_vlrdesconto  numeric
+  f_foraestado  character
+  c_observacao  character varying
+  f_imprititnf  character
+  n_custofrete  numeric
+  f_requisicao  character
+  f_separadocoletor  character
+  i_cdultfuncalterar  integer
+  f_cobraboleto  character
+  i_media_atraso  integer
+  i_cdfunc_cancela  integer
+  i_cdempresa  smallint
+  f_liberado  character
+  c_observacaonf  character varying
+  f_gnre_impresso  character
+  i_cdformapagto  integer
+  c_obsinterna  character varying
+  c_cpfcnpj  character varying
+  i_cdarea  integer
+  i_totalitem  integer
+  f_status_vol  character
+  i_cdped_principal  integer
+  d_atualizacao  timestamp without time zone
+  d_inclusao  timestamp without time zone
+  d_previsaoentrega  timestamp without time zone
+  f_geramov  character
+  d_cancelado  timestamp without time zone
+  n_reducaomargemlucro  numeric
+  i_cdconferente  integer
+  n_percdescentrada  numeric
+  c_prazoentrada  character varying
+  f_substtrib  character
+  f_atualizado  character
+  n_percdescitens  numeric
+  n_bcicmsant  numeric
+  n_icmsant  numeric
+  c_nrequipfiscal  character varying
+  c_nrdocfiscal  character varying
+  n_redbasecalc  numeric
+  n_percentualdecontrato  double precision
+  f_pendenciaresolvida  character
+  i_cdenderecoextra  integer
+  f_geranotafutura  character
+  f_origem  character
+  f_pedidomae  character
+  i_nrpedidomae  integer
+  f_objvenda  character
+  f_faturaantecipada  character
+  f_inicialconferido  character
+  n_redbasecalcst  numeric
+  f_campanha  character
+  f_atualizacao  character
+  n_taracaminhao  numeric
+  c_antt  character varying
+  f_financeiro_gerado  character
+  n_vlr_frete_proprio  numeric
+  n_vlr_frete_terceiro  numeric
+  i_cdlocal_estoque  integer
+  i_cdcarga  integer
+  i_ordemcarga  integer
+  n_kilometragem  numeric
+  n_pesototal  numeric
+  f_importacao  character varying
+  i_cdnftransf  integer
+  n_despesasadd  numeric
+  n_vlripi  numeric
+  n_vlrpis  numeric
+  n_vlrcofins  numeric
+  c_localizacao  character varying
+  f_devolvido  character varying
+  f_protesta  character
+  f_reservado  character
+  i_cdfunc_reservado  integer
+  i_fatura  integer
+  i_viaromaneio  integer
+  c_observacao_boleto  character varying
+  c_motivocanc  character varying
+  i_cdufveiculo  integer
+  c_placaveiculo  character varying
+  d_previsaocancela  timestamp without time zone
+  c_cpf_cnpj  character varying
+  n_latitude  character varying
+  n_longitude  character varying
+  i_cdfaturista  integer
+  n_fretecotado  numeric
+  i_cdregimetributario  integer
+  n_vlrdesc  numeric
+  c_fone  character varying
+  i_nrpedidoimportado  integer
+  n_vlrfrete_pago  numeric
+  n_icmsfrete_pago  numeric
+  i_medio  integer
+  i_cdfechamentocaixa  integer
+
+[vprodutovenda]
+  i_cdproduto  integer
+  c_codigo  character varying
+  c_descricao  character varying
+  n_qtdestoque  numeric
+  i_qtembalagem  numeric
+  c_cdbarras  character varying
+  c_aplicacao  character varying
+  c_marca  character varying
+  f_vendabloq  character
+  c_cdmontadora  character varying
+  endereco  character varying
+  c_corredor  character varying
+  i_escaninho  integer
+  n_fileira  numeric
+  prod_similar  character varying
+  n_qtdminima  numeric
+  n_previsaoentrada  numeric
+  f_comprabloq  character
+  f_origemproduto  character
+  i_cdlocal_estoque  integer
+  prodsimilar  character varying
+  d_primeiraprevisao  date
+
+[vsaldo_produto]
+  i_cdvsaldo_produto  integer
+  i_cdempresa  smallint
+  i_cdproduto  integer
+  c_codigo  character varying
+  c_descricao  character varying
+  n_quantidade  numeric
+  f_tipo  character
+  d_entradasaida  timestamp without time zone
+  foraestado  text
