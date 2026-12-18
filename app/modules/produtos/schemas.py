@@ -50,6 +50,11 @@ class Marca(BaseModel):
     qtd_produtos: int
 
 
+class Veiculo(BaseModel):
+    nome: str
+    qtd_produtos: int
+
+
 class Atualizacao(BaseModel):
     atualizado_em: str | None
     total: int | None

@@ -61,6 +61,6 @@ async function pegar(caminho, parametros = {}, sinal) {
 export const api = {
   produtos: (filtros, sinal) => pegar("/produtos", filtros, sinal),
   categorias: () => pegar("/categorias"),
-  marcas: () => pegar("/marcas"),
+  veiculos: (categoriaId) => pegar("/veiculos", { categoria_id: categoriaId }),
   atualizacao: () => pegar("/atualizacao"),
 };

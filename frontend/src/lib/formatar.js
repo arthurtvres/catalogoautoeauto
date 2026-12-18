@@ -14,3 +14,12 @@ export function candidatasFoto(url) {
   const base = url.replace(/\.[A-Za-z]+$/, "");
   return [`${base}.JPG`, `${base}.jpg`, `${base}.png`];
 }
+
+// O Age guarda categorias em MAIÚSCULAS; na tela mostramos "Anéis o-ring"-style: Primeira Letra Maiúscula.
+const MINUSCULAS = new Set(["de", "da", "do", "das", "dos", "e", "em", "para", "com"]);
+export const titulo = (texto) =>
+  String(texto ?? "")
+    .toLowerCase()
+    .split(" ")
+    .map((w, i) => (i > 0 && MINUSCULAS.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(" ");

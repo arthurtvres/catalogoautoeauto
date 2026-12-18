@@ -1,5 +1,6 @@
 """Leitura do catálogo no Supabase (a gravação fica em repository.py)."""
 from app.core.banco_sistema import conectar_sistema
+from app.modules.produtos import veiculos
 
 DISP_IMP = "GREATEST(estoque_imperatriz - reservado_imperatriz, 0)"
 DISP_MAR = "GREATEST(estoque_maraba - reservado_maraba, 0)"
@@ -25,7 +26,7 @@ LIMIAR_PARECIDO = 0.45
 TAMANHO_MIN_PARECIDO = 4
 
 
-def _filtros(categoria_id, grupo_id, marca_id, em_estoque):
+def _filtros(categoria_id, grupo_id, marca_id, marca, veiculo_padrao, em_estoque):
     where, params = [], []
     if categoria_id is not None:
         where.append("categoria_id = %s")
@@ -36,6 +37,12 @@ def _filtros(categoria_id, grupo_id, marca_id, em_estoque):
     if marca_id is not None:
         where.append("marca_id = %s")
         params.append(marca_id)
+    if marca:
+        where.append("marca = %s")
+        params.append(marca)
+    if veiculo_padrao:
+        where.append(f"{veiculos.TEXTO_VEICULO} ~* %s")
+        params.append(veiculo_padrao)
     if em_estoque:
         where.append(f"({DISP_IMP} > 0 OR {DISP_MAR} > 0)")
     return where, params
@@ -58,11 +65,11 @@ def _contar(where, params):
         return con.execute(f"SELECT count(*) AS n FROM produto {filtro}", params).fetchone()["n"]
 
 
-def listar(busca, categoria_id, grupo_id, marca_id, em_estoque, pagina, por_pagina):
+def listar(busca, categoria_id, grupo_id, marca_id, marca, veiculo_padrao, em_estoque, pagina, por_pagina):
     """Devolve (total, linhas, aproximada). aproximada=True quando a busca exata
     não achou nada e o resultado veio da busca por parecido."""
     termos = (busca or "").lower().split()
-    where_f, params_f = _filtros(categoria_id, grupo_id, marca_id, em_estoque)
+    where_f, params_f = _filtros(categoria_id, grupo_id, marca_id, marca, veiculo_padrao, em_estoque)
 
     # 1) Busca exata: todas as palavras aparecem em algum lugar do produto.
     where = [f"{TEXTO_BUSCA} ILIKE %s" for _ in termos] + where_f
@@ -108,12 +115,35 @@ def categorias():
         ).fetchall()
 
 
-def marcas():
+def marcas(categoria_id=None):
+    """Marcas que têm produto (na categoria escolhida, se vier). O Age tem marcas
+    repetidas com o mesmo nome (ex.: AUTO NORTE), então agrupamos pelo nome."""
+    filtro, params = "", []
+    if categoria_id is not None:
+        filtro, params = "AND categoria_id = %s", [categoria_id]
     with conectar_sistema() as con:
         return con.execute(
-            """SELECT marca_id AS id, marca AS nome, count(*) AS qtd_produtos
-               FROM produto WHERE marca_id IS NOT NULL
-               GROUP BY marca_id, marca ORDER BY marca"""
+            f"""SELECT min(marca_id) AS id, marca AS nome, count(*) AS qtd_produtos
+                FROM produto WHERE marca_id IS NOT NULL AND marca IS NOT NULL {filtro}
+                GROUP BY marca ORDER BY marca""",
+            params,
+        ).fetchall()
+
+
+def contar_veiculos(categoria_id=None):
+    """Quantos produtos casam com cada montadora (na categoria escolhida, se vier)."""
+    nomes, padroes = veiculos.todos()
+    filtro, params = "", [nomes, padroes]
+    if categoria_id is not None:
+        filtro, params = "WHERE p.categoria_id = %s", params + [categoria_id]
+    with conectar_sistema() as con:
+        return con.execute(
+            f"""SELECT v.nome, count(*) AS qtd_produtos
+                FROM unnest(%s::text[], %s::text[]) AS v(nome, padrao)
+                JOIN produto p ON lower(concat_ws(' ', p.nome, p.aplicacao, p.ref_montadora)) ~* v.padrao
+                {filtro}
+                GROUP BY v.nome ORDER BY v.nome""",
+            params,
         ).fetchall()
 
 

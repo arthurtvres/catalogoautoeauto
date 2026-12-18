@@ -2,8 +2,8 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.core.seguranca import usuario_logado
-from app.modules.produtos import service
-from app.modules.produtos.schemas import Atualizacao, Categoria, ListaProdutos, Marca, Produto
+from app.modules.produtos import service, veiculos
+from app.modules.produtos.schemas import Atualizacao, Categoria, ListaProdutos, Marca, Produto, Veiculo
 
 router = APIRouter(dependencies=[Depends(usuario_logado)])
 
@@ -14,11 +14,15 @@ def listar_produtos(
     categoria_id: int | None = None,
     grupo_id: int | None = None,
     marca_id: int | None = None,
+    marca: str | None = Query(None, description="Nome exato da marca"),
+    veiculo: str | None = Query(None, description="Montadora (veja /veiculos), ex.: Nissan"),
     em_estoque: bool = False,
     pagina: int = Query(1, ge=1),
     por_pagina: int = Query(24, ge=1, le=100),
 ):
-    return service.listar_produtos(busca, categoria_id, grupo_id, marca_id, em_estoque, pagina, por_pagina)
+    if veiculo and veiculos.padrao(veiculo) is None:
+        raise HTTPException(status_code=400, detail="Montadora desconhecida.")
+    return service.listar_produtos(busca, categoria_id, grupo_id, marca_id, marca, veiculo, em_estoque, pagina, por_pagina)
 
 
 @router.get("/produtos/{produto_id}", response_model=Produto)
@@ -35,8 +39,13 @@ def listar_categorias():
 
 
 @router.get("/marcas", response_model=list[Marca])
-def listar_marcas():
-    return service.listar_marcas()
+def listar_marcas(categoria_id: int | None = None):
+    return service.listar_marcas(categoria_id)
+
+
+@router.get("/veiculos", response_model=list[Veiculo])
+def listar_veiculos(categoria_id: int | None = None):
+    return service.listar_veiculos(categoria_id)
 
 
 @router.get("/atualizacao", response_model=Atualizacao)

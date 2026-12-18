@@ -1,57 +1,183 @@
-/* Tema da marca sobre o Bootstrap (herdado do catálogo antigo) */
+/* ─── TEMA DA MARCA (overrides sobre o Bootstrap) ──────────── */
 :root {
   --bs-primary: #2454A8;
   --bs-primary-rgb: 36, 84, 168;
   --bs-danger: #F0303C;
   --bs-danger-rgb: 240, 48, 60;
+  --bs-danger-bg-subtle: #FDEDEE;
+  --bs-danger-border-subtle: #F9C2C6;
+  --bs-danger-text-emphasis: #9C1F27;
+
+
   --bs-dark: #1A1A1A;
+  --bs-dark-rgb: 26, 26, 26;
   --bs-secondary-color: #888888;
   --bs-border-color: #EBEBEB;
   --bs-tertiary-bg: #F5F5F5;
-  --bs-body-bg: #F7F7F9;
+  --bs-body-bg: #FFFFFF;
   --bs-body-color: #1A1A1A;
+  --bs-card-bg: #FFFFFF;
+
+  --bs-border-radius-sm: 6px;
   --bs-border-radius: 10px;
   --bs-border-radius-lg: 16px;
+
   --bs-body-font-family: 'Work Sans', 'Segoe UI', system-ui, sans-serif;
-  --bs-body-font-size: 16px;
+  --bs-body-font-size: 18px;
+
   --sombra-card: 0 1px 3px rgba(0,0,0,0.10), 0 4px 12px rgba(0,0,0,0.06);
 }
 
-.header-sticky { position: sticky; top: 0; z-index: 1020; }
-.navbar-marca { background-color: #1C1142; border-bottom-color: #DA241D !important; }
+/* ─── NAVBAR (paleta da marca) ──────────────────────────────── */
+.header-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
 
+.navbar-marca {
+  background-color: #1C1142;
+  border-bottom-color: #DA241D !important;
+}
+
+/* ─── LOGO ──────────────────────────────────────────────────── */
 .logo-mark {
-  height: 56px; width: auto; flex-shrink: 0;
-  filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
-}
-.bandeira-mark { height: 36px; width: auto; flex-shrink: 0; }
-.brand-nome { display: block; font-size: 22px; font-weight: 700; line-height: 1.2; }
-@media (max-width: 640px) {
-  .logo-mark { height: 40px; }
-  .bandeira-mark { height: 24px; }
-  .brand-nome { font-size: 18px; }
+  height: 66px;
+  width: auto;
+  flex-shrink: 0;
+  filter:
+    drop-shadow(1px 0 0 #fff)
+    drop-shadow(-1px 0 0 #fff)
+    drop-shadow(0 1px 0 #fff)
+    drop-shadow(0 -1px 0 #fff)
+    drop-shadow(1px 1px 0 #fff)
+    drop-shadow(-1px -1px 0 #fff)
+    drop-shadow(1px -1px 0 #fff)
+    drop-shadow(-1px 1px 0 #fff);
 }
 
-.header-search { flex: 1; min-width: 240px; max-width: 560px; }
-.header-search .form-control {
+@media (max-width: 640px) {
+  .logo-mark { height: 44px; }
+}
+
+.logo-clicavel { cursor: pointer; }
+
+/* ─── BANDEIRA ──────────────────────────────────────────────── */
+.bandeira-mark {
+  height: 40px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .bandeira-mark { height: 26px; }
+}
+
+/* ─── MARCA (nome/subtítulo no header) ─────────────────────── */
+.brand-nome {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+  line-height: 1.2;
+}
+
+@media (max-width: 640px) {
+  .brand-nome { font-size: 20px; }
+}
+
+/* ─── HEADER / BUSCA (vidro translúcido no fundo escuro) ───── */
+.header-search {
+  flex: 1;
+  min-width: 240px;
+  max-width: 560px;
+}
+
+/* Centraliza a busca no navbar: marca e spacer crescem igualmente dos lados */
+@media (min-width: 768px) {
+  .navbar-marca .navbar-brand,
+  .header-spacer {
+    flex: 1 1 0;
+    min-width: fit-content;
+  }
+  .header-search { flex: 0 1 560px; }
+}
+
+@media (max-width: 640px) {
+  .header-search { min-width: 100%; }
+}
+
+.header-search .form-control,
+.header-search .input-group-text {
   background: rgba(255,255,255,0.10);
   border: 1.5px solid rgba(255,255,255,0.15);
   color: #fff;
 }
-.header-search .form-control::placeholder { color: rgba(255,255,255,0.45); }
+
+.header-search .form-control::placeholder { color: rgba(255, 255, 255, 0.4); }
+
 .header-search .form-control:focus {
-  background: rgba(255,255,255,0.14);
+  background: rgba(255, 255, 255, 0.14);
   border-color: var(--bs-primary);
   box-shadow: none;
   color: #fff;
 }
 
-.produto-card { box-shadow: var(--sombra-card); transition: transform .15s, box-shadow .15s; cursor: pointer; }
-.produto-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
-.produto-img-wrap { background: #fff; overflow: hidden; border-radius: var(--bs-border-radius) var(--bs-border-radius) 0 0; }
-.produto-img-inner { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
-.produto-img { object-fit: contain; padding: 14px; max-width: 100%; max-height: 100%; }
 
+.search-clear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.50);
+  cursor: pointer;
+  font-size: 15px;
+  padding: 4px;
+  border-radius: 50%;
+  line-height: 1;
+  z-index: 5;
+}
+.search-clear:hover { color: #fff; }
+
+.produto-card {
+  box-shadow: var(--sombra-card);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.produto-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.produto-card { cursor: pointer; }
+
+.produto-img-wrap {
+  background: #fff;
+  overflow: hidden;
+  border-radius: var(--bs-border-radius) var(--bs-border-radius) 0 0;
+}
+
+.produto-img-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.produto-img {
+  object-fit: contain;
+  object-position: center;
+  padding: 16px;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+}
+
+/* ─── Novo: preço/estoque por loja, login, limpar filtros ───── */
+.header-spacer { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .loja-bloco { background: #f8f9fa; border: 1px solid var(--bs-border-color); border-radius: 8px; padding: 8px 10px; }
 .loja-nome { font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #666; }
 .loja-preco { font-size: 20px; font-weight: 800; line-height: 1.1; }
@@ -59,7 +185,6 @@
 .estoque-zero { color: #b42318; font-weight: 600; }
 .login-caixa { max-width: 400px; box-shadow: var(--sombra-card); }
 
-/* Botão "Limpar filtros" */
 .btn-limpar {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 6px 14px; border-radius: 999px;
@@ -76,3 +201,25 @@
   background: #9C1F27; color: #fff; font-size: 12px; font-weight: 800; line-height: 1;
 }
 .btn-limpar:hover .btn-limpar-qtd { background: #fff; color: var(--bs-danger); }
+
+/* Cabeçalho em 3 colunas: logo | busca no centro | e-mail + Sair */
+.header-email {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: .8;
+}
+@media (min-width: 768px) {
+  .navbar-marca .navbar-grade {
+    display: grid !important;
+    grid-template-columns: 1fr minmax(0, 460px) 1fr;
+    align-items: center;
+  }
+  .navbar-marca .navbar-grade .navbar-brand { flex: none; justify-self: start; min-width: 0; }
+  .navbar-marca .navbar-grade .header-search { flex: none; justify-self: center; width: 100%; max-width: 460px; min-width: 0; }
+  .navbar-marca .navbar-grade .header-spacer { flex: none; justify-self: end; min-width: 0; }
+}
+@media (max-width: 767.98px) {
+  .header-spacer { margin-left: auto; }
+}

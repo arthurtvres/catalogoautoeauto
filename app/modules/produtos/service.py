@@ -1,6 +1,6 @@
 """Regras: monta a resposta (loja, foto, números) a partir das linhas do banco."""
 from app.core.config import settings
-from app.modules.produtos import consultas
+from app.modules.produtos import consultas, veiculos
 
 
 def _num(v):
@@ -45,8 +45,11 @@ def _produto(p: dict) -> dict:
     }
 
 
-def listar_produtos(busca, categoria_id, grupo_id, marca_id, em_estoque, pagina, por_pagina) -> dict:
-    total, linhas, aproximada = consultas.listar(busca, categoria_id, grupo_id, marca_id, em_estoque, pagina, por_pagina)
+def listar_produtos(busca, categoria_id, grupo_id, marca_id, marca, veiculo, em_estoque, pagina, por_pagina) -> dict:
+    total, linhas, aproximada = consultas.listar(
+        busca, categoria_id, grupo_id, marca_id, marca, veiculos.padrao(veiculo) if veiculo else None,
+        em_estoque, pagina, por_pagina,
+    )
     return {
         "total": total,
         "pagina": pagina,
@@ -65,8 +68,12 @@ def listar_categorias() -> list[dict]:
     return consultas.categorias()
 
 
-def listar_marcas() -> list[dict]:
-    return consultas.marcas()
+def listar_veiculos(categoria_id=None) -> list[dict]:
+    return [{"nome": l["nome"], "qtd_produtos": l["qtd_produtos"]} for l in consultas.contar_veiculos(categoria_id)]
+
+
+def listar_marcas(categoria_id=None) -> list[dict]:
+    return consultas.marcas(categoria_id)
 
 
 def atualizacao() -> dict:

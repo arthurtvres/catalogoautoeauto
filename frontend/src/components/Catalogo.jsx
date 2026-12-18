@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Alert, Button, Container, Form, Navbar, Pagination, Spinner } from "react-bootstrap";
 import { api } from "../lib/api";
 import { supabase } from "../lib/supabase";
-import { quando } from "../lib/formatar";
+import { quando, titulo } from "../lib/formatar";
+import SearchBar from "./SearchBar";
 import ProdutoCard from "./ProdutoCard";
 import ProdutoModal from "./ProdutoModal";
 
@@ -11,13 +12,13 @@ const POR_PAGINA = 24;
 export default function Catalogo({ email }) {
   const [texto, setTexto] = useState("");
   const [busca, setBusca] = useState(""); // texto já "assentado" (debounce)
-  const [categoriaId, setCategoriaId] = useState("");
-  const [marcaId, setMarcaId] = useState("");
+  const [categoriaId, setCategoriaId] = useState(""); // "" = todas
+  const [veiculo, setVeiculo] = useState(""); // montadora (ex.: Nissan), "" = todas
   const [emEstoque, setEmEstoque] = useState(false);
   const [pagina, setPagina] = useState(1);
 
   const [categorias, setCategorias] = useState([]);
-  const [marcas, setMarcas] = useState([]);
+  const [veiculos, setVeiculos] = useState([]); // montadoras (com contagem na categoria escolhida)
   const [atualizacao, setAtualizacao] = useState(null);
   const [resultado, setResultado] = useState(null);
   const [carregando, setCarregando] = useState(true);
@@ -26,12 +27,23 @@ export default function Catalogo({ email }) {
   const [aberto, setAberto] = useState(null);
   const topoRef = useRef(null);
 
-  // Listas dos filtros + data da última atualização (refaz no "Tentar de novo").
+  // Categorias e data da última atualização (refaz no "Tentar de novo").
   useEffect(() => {
     api.categorias().then(setCategorias).catch(() => {});
-    api.marcas().then(setMarcas).catch(() => {});
     api.atualizacao().then(setAtualizacao).catch(() => {});
   }, [tentativa]);
+
+  // Montadoras: contagem dentro da categoria escolhida (ou de todas).
+  useEffect(() => {
+    let vivo = true;
+    api
+      .veiculos(categoriaId)
+      .then((v) => vivo && setVeiculos(v))
+      .catch(() => vivo && setVeiculos([]));
+    return () => {
+      vivo = false;
+    };
+  }, [categoriaId, tentativa]);
 
   // Espera 350 ms parado de digitar antes de buscar.
   useEffect(() => {
@@ -51,7 +63,7 @@ export default function Catalogo({ email }) {
         {
           busca,
           categoria_id: categoriaId,
-          marca_id: marcaId,
+          veiculo,
           em_estoque: emEstoque,
           pagina,
           por_pagina: POR_PAGINA,
@@ -69,7 +81,7 @@ export default function Catalogo({ email }) {
         setCarregando(false);
       });
     return () => controle.abort();
-  }, [busca, categoriaId, marcaId, emEstoque, pagina, tentativa]);
+  }, [busca, categoriaId, veiculo, emEstoque, pagina, tentativa]);
 
   const totalPaginas = resultado ? Math.max(1, Math.ceil(resultado.total / POR_PAGINA)) : 1;
 
@@ -78,16 +90,26 @@ export default function Catalogo({ email }) {
     topoRef.current?.scrollIntoView({ behavior: "smooth" });
   }
 
+  function escolherCategoria(id) {
+    setCategoriaId(id);
+    setPagina(1);
+  }
+
+  function escolherVeiculo(nome) {
+    setVeiculo(nome);
+    setPagina(1);
+  }
+
   function limpar() {
     setTexto("");
     setBusca(""); // sem esperar o "debounce": volta na hora
     setCategoriaId("");
-    setMarcaId("");
+    setVeiculo("");
     setEmEstoque(false);
     setPagina(1);
   }
 
-  // Clique na logo = voltar para a home (tudo limpo, primeira página, topo da tela).
+  // Clique na logo = voltar para o início (tudo limpo, primeira página, topo da tela).
   function irParaInicio(e) {
     e.preventDefault();
     limpar();
@@ -95,14 +117,15 @@ export default function Catalogo({ email }) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  const qtdFiltros = [texto.trim(), categoriaId, marcaId, emEstoque].filter(Boolean).length;
+  const qtdFiltros = [texto.trim(), categoriaId, veiculo, emEstoque].filter(Boolean).length;
   const filtrando = qtdFiltros > 0;
 
   return (
-    <>
+    <div className="app">
+      {/* Cabeçalho (igual ao catálogo antigo), fixo no topo */}
       <div className="header-sticky">
-        <Navbar data-bs-theme="dark" className="navbar-marca border-bottom border-3">
-          <Container fluid style={{ maxWidth: 1280 }} className="flex-wrap gap-3">
+        <Navbar expand="md" data-bs-theme="dark" className="navbar-marca border-bottom border-3">
+          <Container fluid style={{ maxWidth: 1280 }} className="navbar-grade flex-wrap gap-3">
             <Navbar.Brand
               href="/"
               onClick={irParaInicio}
@@ -110,22 +133,18 @@ export default function Catalogo({ email }) {
               className="d-flex align-items-center gap-3 m-0"
             >
               <img src="/images/bandeirabrasil.png" alt="Brasil" className="bandeira-mark" />
-              <img src="/images/logo.png" alt="Auto & Auto" className="logo-mark" />
-              <span className="brand-nome d-none d-md-block">Catálogo Interno</span>
+              <img src="/images/logo.png" alt="Auto & Auto" className="logo-mark logo-clicavel" />
+              <div>
+                <span className="brand-nome">Catálogo Interno</span>
+              </div>
             </Navbar.Brand>
 
-            <Form className="header-search" onSubmit={(e) => e.preventDefault()}>
-              <Form.Control
-                type="search"
-                placeholder="Buscar por nome, código, marca, aplicação..."
-                value={texto}
-                onChange={(e) => setTexto(e.target.value)}
-                aria-label="Buscar produto"
-              />
-            </Form>
+            <div className="header-search order-3 order-md-0">
+              <SearchBar value={texto} onChange={setTexto} />
+            </div>
 
-            <div className="d-flex align-items-center gap-2 text-white small">
-              <span className="d-none d-lg-inline opacity-75">{email}</span>
+            <div className="header-spacer text-white small">
+              <span className="header-email" title={email}>{email}</span>
               <Button size="sm" variant="outline-light" onClick={() => supabase.auth.signOut()}>
                 Sair
               </Button>
@@ -136,40 +155,46 @@ export default function Catalogo({ email }) {
 
       <Container as="main" style={{ maxWidth: 1280 }} className="py-4 pb-5">
         <div ref={topoRef} />
+
         <div className="row g-2 align-items-center mb-3">
           <div className="col-12 col-md-4">
-            <Form.Select value={categoriaId} onChange={(e) => { setCategoriaId(e.target.value); setPagina(1); }} aria-label="Categoria">
+            <Form.Select value={categoriaId} onChange={(e) => escolherCategoria(e.target.value)} aria-label="Categoria">
               <option value="">Todas as categorias</option>
               {categorias.map((c) => (
-                <option key={c.id} value={c.id}>{c.nome} ({c.qtd_produtos})</option>
+                <option key={c.id} value={c.id}>{titulo(c.nome)} ({c.qtd_produtos})</option>
               ))}
             </Form.Select>
           </div>
           <div className="col-12 col-md-4">
-            <Form.Select value={marcaId} onChange={(e) => { setMarcaId(e.target.value); setPagina(1); }} aria-label="Marca">
-              <option value="">Todas as marcas</option>
-              {marcas.map((m) => (
-                <option key={m.id} value={m.id}>{m.nome} ({m.qtd_produtos})</option>
+            <Form.Select value={veiculo} onChange={(e) => escolherVeiculo(e.target.value)} aria-label="Montadora">
+              <option value="">Todas as montadoras</option>
+              {/* mantém a escolhida na lista mesmo se ela não tiver produto na categoria atual */}
+              {veiculo && !veiculos.some((v) => v.nome === veiculo) && <option value={veiculo}>{veiculo} (0)</option>}
+              {veiculos.map((v) => (
+                <option key={v.nome} value={v.nome}>{v.nome} ({v.qtd_produtos})</option>
               ))}
             </Form.Select>
           </div>
-          <div className="col-12 col-md-4 d-flex align-items-center gap-3">
-            <Form.Check
-              type="switch"
-              id="so-estoque"
-              label="Só com estoque"
-              checked={emEstoque}
-              onChange={(e) => { setEmEstoque(e.target.checked); setPagina(1); }}
-            />
-            {filtrando && (
-              <button type="button" className="btn-limpar" onClick={limpar}>
-                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                  <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" fill="none" />
-                </svg>
-                Limpar filtros
-                <span className="btn-limpar-qtd">{qtdFiltros}</span>
-              </button>
-            )}
+          <div className="col-12 col-md-4 d-flex flex-wrap align-items-center gap-3">
+          <Form.Check
+            type="switch"
+            id="so-estoque"
+            label="Só com estoque"
+            checked={emEstoque}
+            onChange={(e) => {
+              setEmEstoque(e.target.checked);
+              setPagina(1);
+            }}
+          />
+          {filtrando && (
+            <button type="button" className="btn-limpar" onClick={limpar}>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" fill="none" />
+              </svg>
+              Limpar filtros
+              <span className="btn-limpar-qtd">{qtdFiltros}</span>
+            </button>
+          )}
           </div>
         </div>
 
@@ -219,13 +244,15 @@ export default function Catalogo({ email }) {
         {totalPaginas > 1 && (
           <Pagination className="justify-content-center mt-4 flex-wrap">
             <Pagination.Prev disabled={pagina === 1} onClick={() => irPara(pagina - 1)} />
-            <Pagination.Item active>{pagina} de {totalPaginas}</Pagination.Item>
+            <Pagination.Item active>
+              {pagina} de {totalPaginas}
+            </Pagination.Item>
             <Pagination.Next disabled={pagina === totalPaginas} onClick={() => irPara(pagina + 1)} />
           </Pagination>
         )}
       </Container>
 
       <ProdutoModal produto={aberto} onFechar={() => setAberto(null)} />
-    </>
+    </div>
   );
 }

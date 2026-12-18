@@ -71,6 +71,11 @@ ORDER BY p.i_cdproduto
 _LIXO_APLICACAO = re.compile(r"^[\s.\-]*\d*[\s.\-]*$")
 
 
+# Nome da própria empresa: no Age quase todo produto vem com essa "marca",
+# então ela não ajuda a filtrar. Tratamos como "sem marca".
+MARCAS_IGNORADAS = {"AUTO NORTE"}
+
+
 def _limpar(texto):
     """Tira quebras de linha (\\r, \\n) e espaços repetidos."""
     texto = " ".join(str(texto).split()) if texto else ""
@@ -97,6 +102,10 @@ def _tratar(linha):
     linha["ref_montadora"] = _limpar(linha["ref_montadora"])
     linha["cod_interno"] = _limpar(linha["cod_interno"]) or str(linha["id"])
     linha["cod_produto"] = _limpar(linha["cod_produto"]) or linha["cod_interno"]
+    linha["marca"] = _limpar(linha["marca"])
+    if linha["marca"] and linha["marca"].upper() in MARCAS_IGNORADAS:
+        linha["marca"] = None
+        linha["marca_id"] = None
     linha["preco_imperatriz"] = _preco(linha["preco_imperatriz"])
     linha["preco_maraba"] = _preco(linha["preco_maraba"])
     return {coluna: linha[coluna] for coluna in COLUNAS}
