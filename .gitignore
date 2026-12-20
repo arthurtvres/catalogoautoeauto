@@ -10,3 +10,6 @@ teste_consulta_age.txt
 
 # Log da sincronizacao diaria
 logs/
+
+# Guia privado de recuperação (não vai para o GitHub)
+RECUPERACAO.md
