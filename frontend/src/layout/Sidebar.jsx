@@ -1,19 +1,20 @@
 import { Badge, Button, Offcanvas } from "react-bootstrap";
-import { IconeAtualizar, textoAtualizar } from "./BotaoAtualizar";
+import { IconeAtualizar, textoAtualizar } from "../compartilhado/BotaoAtualizar";
 import { supabase } from "../lib/supabase";
-import { EMPRESA, PAPEL, gereUsuarios, veRelatorios } from "../lib/formatar";
+import { EMPRESA, PAPEL, gereUsuarios, veAlertas, veRelatorios } from "../lib/formatar";
 
 const Icone = ({ children }) => (
   <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8"
     strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
 );
 
-function Item({ icone, children, onClick, ativo }) {
+function Item({ icone, children, onClick, ativo, numero }) {
   return (
     <button type="button" className={`sidebar-item${ativo ? " ativo" : ""}`} onClick={onClick}
       aria-current={ativo ? "page" : undefined}>
       {icone}
       <span>{children}</span>
+      {numero > 0 && <span className="sidebar-numero" aria-label={`${numero} avisos`}>{numero > 99 ? "99+" : numero}</span>}
     </button>
   );
 }
@@ -38,7 +39,7 @@ function Atualizar({ sync }) {
 // Conteúdo do menu (o mesmo na barra fixa do computador e na gaveta do celular).
 // Para adicionar uma tela nova: um <Item> aqui, uma entrada em PAGINAS (Shell.jsx)
 // e `ehGestor(eu)` se for só comprador/admin.
-function Conteudo({ sync, empresa, onTrocarEmpresa, eu, pagina, onIr, onInicio, depois, comUsuario }) {
+function Conteudo({ sync, empresa, onTrocarEmpresa, eu, pagina, alertas, onIr, onInicio, depois, comUsuario }) {
   const inicial = (eu.nome || eu.email || "?").trim().charAt(0).toUpperCase();
   const ir = (p) => () => { depois(); onIr(p); };
 
@@ -58,9 +59,21 @@ function Conteudo({ sync, empresa, onTrocarEmpresa, eu, pagina, onIr, onInicio, 
 
       <nav className="sidebar-menu">
         <Item ativo={pagina === "catalogo"} onClick={ir("catalogo")}
-          icone={<Icone><path d="M3 9l7-6 7 6v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z" /><path d="M8 18v-6h4v6" /></Icone>}>
+          icone={<Icone><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v13H5.5A1.5 1.5 0 0 0 4 17.5v-13z" /><path d="M4 17.5A1.5 1.5 0 0 0 5.5 19H16" /><path d="M8 7h5" /></Icone>}>
           Catálogo
         </Item>
+        {veRelatorios(eu) && (
+          <Item ativo={pagina === "painel"} onClick={ir("painel")}
+            icone={<Icone><rect x="3" y="3" width="6" height="8" rx="1" /><rect x="11" y="3" width="6" height="5" rx="1" /><rect x="3" y="13" width="6" height="4" rx="1" /><rect x="11" y="10" width="6" height="7" rx="1" /></Icone>}>
+            Painel
+          </Item>
+        )}
+        {veAlertas(eu) && (
+          <Item ativo={pagina === "alertas"} onClick={ir("alertas")} numero={alertas}
+            icone={<Icone><path d="M10 3a5 5 0 0 0-5 5v3l-1.5 3h13L15 11V8a5 5 0 0 0-5-5z" /><path d="M8 17a2 2 0 0 0 4 0" /></Icone>}>
+            Alertas
+          </Item>
+        )}
         {veRelatorios(eu) && (
           <Item ativo={pagina === "relatorios"} onClick={ir("relatorios")}
             icone={<Icone><path d="M3 17V9M8 17V4M13 17v-6M18 17V7" /></Icone>}>

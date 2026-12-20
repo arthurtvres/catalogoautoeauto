@@ -9,6 +9,8 @@ from fastapi.responses import JSONResponse
 from app.core import banco_sistema
 from app.core.config import settings
 from app.core.erros import Recusado
+from app.modules.alertas.router import router as alertas_router
+from app.modules.painel.router import router as painel_router
 from app.modules.produtos.router import router as produtos_router
 from app.modules.relatorios.router import router as relatorios_router
 from app.modules.sincronizacao.router import router as sincronizacao_router
@@ -74,3 +76,5 @@ app.include_router(usuarios_router)
 app.include_router(produtos_router)
 app.include_router(sincronizacao_router)
 app.include_router(relatorios_router)
+app.include_router(painel_router)
+app.include_router(alertas_router)

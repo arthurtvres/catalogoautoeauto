@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Alert, Button, Container, Form, Navbar, Pagination, Spinner } from "react-bootstrap";
-import { api } from "../lib/api";
-import { EMPRESA, quando, titulo } from "../lib/formatar";
+import { api } from "../../lib/api";
+import { EMPRESA, quando, titulo } from "../../lib/formatar";
 import SearchBar from "./SearchBar";
 import ProdutoCard from "./ProdutoCard";
+import AjudaPagina from "../../compartilhado/AjudaPagina";
 import ProdutoModal from "./ProdutoModal";
-import BotaoAtualizar from "./BotaoAtualizar";
-import UsuarioTopo from "./UsuarioTopo";
+import BotaoAtualizar from "../../compartilhado/BotaoAtualizar";
+import UsuarioTopo from "../../compartilhado/UsuarioTopo";
 
 const POR_PAGINA = 24;
 
@@ -158,7 +159,7 @@ export default function Catalogo({ eu, empresa, sync, versao, fixa, onMenu }) {
 
             <div className="header-spacer">
               <div className="header-titulo">
-                <span className="brand-nome">Catálogo</span>
+                <div className="titulo-linha"><span className="brand-nome">Catálogo</span><AjudaPagina chave="catalogo" /></div>
                 {atualizacao?.total != null && atualizacao?.com_estoque != null && (
                   <div className="header-stats" aria-label="Resumo do catálogo">
                     <span><b>{atualizacao.total.toLocaleString("pt-BR")}</b> produtos</span>

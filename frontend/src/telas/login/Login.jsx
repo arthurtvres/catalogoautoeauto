@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Form } from "react-bootstrap";
-import { supabase } from "../lib/supabase";
+import { supabase } from "../../lib/supabase";
 
 const CHAVE_EMAIL = "login_email";
 

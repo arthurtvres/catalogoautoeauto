@@ -1,15 +1,20 @@
 import { useEffect, useState } from "react";
 import { FAVICON_AUTOLEVE } from "../lib/faviconAutoleve";
-import { gereUsuarios, veRelatorios } from "../lib/formatar";
+import { api } from "../lib/api";
+import { gereUsuarios, veAlertas, veRelatorios } from "../lib/formatar";
 import { useSincronizacao } from "../lib/useSincronizacao";
-import Catalogo from "./Catalogo";
-import RelatoriosHub from "./RelatoriosHub";
+import Alertas from "../telas/alertas/Alertas";
+import Catalogo from "../telas/catalogo/Catalogo";
+import Painel from "../telas/painel/Painel";
+import RelatoriosHub from "../telas/relatorios/RelatoriosHub";
 import Sidebar from "./Sidebar";
-import Usuarios from "./Usuarios";
+import Usuarios from "../telas/usuarios/Usuarios";
 
 // Telas do sistema. Tela nova = entrada aqui + <Item> na Sidebar.
 const PAGINAS = {
   catalogo: { Tela: Catalogo },
+  painel: { Tela: Painel, podeVer: veRelatorios },
+  alertas: { Tela: Alertas, podeVer: veAlertas },
   relatorios: { Tela: RelatoriosHub, podeVer: veRelatorios },
   usuarios: { Tela: Usuarios, podeVer: gereUsuarios },
 };
@@ -36,6 +41,7 @@ export default function Shell({ eu, empresa, onTrocarEmpresa }) {
   const [menuAberto, setMenuAberto] = useState(false);
   const [versao, setVersao] = useState(0); // sobe quando uma atualização termina: as telas recarregam
   const [inicio, setInicio] = useState(0); // sobe ao clicar na logo: o catálogo recomeça limpo
+  const [alertas, setAlertas] = useState(0); // número vermelho do menu
   const larga = useTelaLarga();
   const sync = useSincronizacao(() => setVersao((v) => v + 1));
 
@@ -44,6 +50,12 @@ export default function Shell({ eu, empresa, onTrocarEmpresa }) {
     window.addEventListener("hashchange", mudou);
     return () => window.removeEventListener("hashchange", mudou);
   }, []);
+
+  // Total de alertas no menu: recarrega ao trocar de empresa, depois de atualizar e ao mudar de tela
+  useEffect(() => {
+    if (!veAlertas(eu)) return;
+    api.alertasTotal().then((r) => setAlertas(r.total)).catch(() => {});
+  }, [eu, empresa, versao, hash]);
 
   // Ícone da aba do navegador: "AL" na AutoLeve, o de sempre na Auto e Auto
   useEffect(() => {
@@ -63,7 +75,7 @@ export default function Shell({ eu, empresa, onTrocarEmpresa }) {
   return (
     <div className={`shell${larga ? " shell-fixa" : ""}`}>
       <Sidebar fixa={larga} aberto={menuAberto} onFechar={() => setMenuAberto(false)} sync={sync} empresa={empresa}
-        onTrocarEmpresa={onTrocarEmpresa} eu={eu} pagina={pagina} onIr={ir} onInicio={irInicio}
+        onTrocarEmpresa={onTrocarEmpresa} eu={eu} pagina={pagina} alertas={alertas} onIr={ir} onInicio={irInicio}
         />
       <div className="shell-conteudo">
         <Tela key={`${empresa}-${inicio}`} eu={eu} empresa={empresa} sync={sync} versao={versao}

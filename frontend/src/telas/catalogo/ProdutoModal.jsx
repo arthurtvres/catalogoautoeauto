@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { Alert, Button, Form, Modal, Spinner, Table } from "react-bootstrap";
 import Foto from "./Foto";
 import Loja from "./Loja";
-import { api } from "../lib/api";
-import { dataBR, dinheiroPreciso, pode, quantidade } from "../lib/formatar";
-import { prepararFoto } from "../lib/imagem";
+import { api } from "../../lib/api";
+import { dataBR, dinheiroPreciso, pode, quantidade } from "../../lib/formatar";
+import { prepararFoto } from "../../lib/imagem";
 
 function Linha({ rotulo, valor }) {
   if (valor === null || valor === undefined || valor === "") return null;

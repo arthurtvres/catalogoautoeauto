@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { candidatasFoto } from "../lib/formatar";
+import { candidatasFoto } from "../../lib/formatar";
 
 function Placeholder() {
   return (

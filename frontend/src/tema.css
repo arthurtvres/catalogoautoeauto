@@ -331,3 +331,52 @@ a { color: var(--marca); }
 .login-botao:disabled { opacity: .7; }
 .login-ajuda { margin: 18px 0 0; text-align: center; font-size: 13px; color: var(--texto-3); }
 .login-rodape { font-size: 13px; color: var(--texto-3); text-align: center; }
+
+/* dicas de cálculo (passar o mouse no rótulo) */
+.rel-dica { cursor: help; }
+.rel-dica:focus-visible { box-shadow: var(--foco); border-radius: 3px; }
+.dica-calculo .tooltip-inner { max-width: 300px; text-align: left; padding: 8px 12px; font-size: 13px; line-height: 1.45; font-weight: 400; background: var(--texto); }
+.dica-calculo .dica-rodape { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.25); color: #CBD5E1; font-size: 12px; }
+.dica-calculo { --bs-tooltip-bg: var(--texto); --bs-tooltip-opacity: 1; }
+
+.rel-badge-aviso { background: #FEF3C7; color: var(--aviso); }
+
+/* Painel */
+.painel-grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.painel-quadro-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.painel-quadro-topo .rel-titulo { margin: 0; }
+.painel-vazio { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); padding: 24px; text-align: center; color: var(--mudo); }
+.painel-alerta { color: var(--erro); }
+.rel-tabela th.num { text-align: right; }
+.rel-card-link { text-decoration: none; cursor: pointer; transition: box-shadow .15s, border-color .15s, transform .15s; }
+.rel-card-link:hover { border-color: var(--marca); box-shadow: var(--e-2); transform: translateY(-1px); }
+.rel-card-link:focus-visible { outline: none; box-shadow: var(--foco); }
+
+/* Ajuda (?) ao lado do título da tela */
+.titulo-linha { display: flex; align-items: center; gap: 8px; }
+.btn-ajuda { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1.5px solid var(--marca); background: transparent; color: var(--marca); font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; flex: none; transition: background .15s, color .15s; }
+.btn-ajuda:hover { background: var(--marca); color: #fff; }
+.btn-ajuda:focus-visible { outline: none; box-shadow: var(--foco); }
+.ajuda-lista { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 15px; color: var(--texto); }
+/* Alertas e menu */
+.sidebar-numero { margin-left: auto; min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--vermelho); color: #fff; font-size: 12px; font-weight: 700; text-align: center; }
+.alerta-secao { margin-bottom: 28px; }
+.alerta-secao .rel-titulo .rel-badge { margin-left: 8px; vertical-align: middle; }
+.rel-tabela tr.linha-clicavel { cursor: pointer; }
+.rel-tabela tr.linha-clicavel:hover td { background: var(--fundo); }
+
+/* Tabelas do painel e dos alertas: colunas numéricas com largura fixa, para alinhar entre as listas */
+.painel-quadro .rel-tabela, .alerta-secao .rel-tabela { table-layout: fixed; width: 100%; }
+.painel-quadro .rel-tabela .num, .alerta-secao .rel-tabela .num { width: 150px; text-align: right; }
+.painel-quadro .rel-tabela .c-pos { width: 64px; }
+.painel-quadro .rel-tabela .c-sit, .alerta-secao .rel-tabela .c-sit { width: 110px; }
+
+/* Alertas: seções que abrem e fecham */
+.alerta-secao { margin-bottom: 12px; }
+.alerta-cabeca { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); padding: 6px 16px 6px 6px; box-shadow: var(--e-1); }
+.alerta-titulo { display: flex; align-items: center; gap: 10px; flex: 1; padding: 10px; border: 0; background: transparent; color: var(--marca-tinta); font-size: 18px; font-weight: 700; text-align: left; cursor: pointer; border-radius: var(--r); }
+.alerta-titulo:hover { background: var(--fundo); }
+.alerta-titulo:focus-visible { outline: none; box-shadow: var(--foco); }
+.alerta-seta { transition: transform .15s; flex: none; }
+.alerta-secao.aberta .alerta-seta { transform: rotate(90deg); }
+.alerta-corpo { margin-top: 10px; }

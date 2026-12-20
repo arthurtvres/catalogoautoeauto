@@ -35,10 +35,12 @@ export const titulo = (texto) =>
 export const EMPRESA = { autoeauto: "Auto e Auto", autoleve: "AutoLeve" };
 export const PAPEL = { admin: "Admin", geral: "Acesso geral", comprador: "Comprador", vendedor: "Vendedor" };
 export const ehGestor = (eu) => eu?.papel === "admin" || eu?.papel === "comprador";
-// Relatórios: gestor + acesso geral (o dono). Só leitura para o acesso geral.
 // Tela Usuários: quem cadastra gente (o acesso geral cadastra comprador e vendedor)
 export const gereUsuarios = (eu) => ehGestor(eu) || eu?.papel === "geral";
-export const veRelatorios = (eu) => ehGestor(eu) || eu?.papel === "geral";
+// Tem algum relatório liberado? (a lista de relatórios mostra só os que a pessoa pode abrir)
+// Alertas: quem tem pelo menos um assunto liberado (ruptura, sem preço ou sem custo).
+export const veAlertas = (eu) => ['relatorio_ruptura', 'editar_produtos', 'ver_custo'].some((p) => eu?.permissoes?.includes(p));
+export const veRelatorios = (eu) => !!eu?.permissoes?.some((p) => p.startsWith("relatorio_"));
 
 // Senha aleatória fácil de ditar (sem letras parecidas: 0/O, 1/l/I).
 export function gerarSenha(tamanho = 10) {

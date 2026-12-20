@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Alert, Badge, Button, Container, Form, Spinner, Table } from "react-bootstrap";
-import { api } from "../lib/api";
+import { api } from "../../lib/api";
 import PermissoesModal from "./PermissoesModal";
-import UsuarioTopo from "./UsuarioTopo";
-import { EMPRESA, PAPEL, gerarSenha } from "../lib/formatar";
+import AjudaPagina from "../../compartilhado/AjudaPagina";
+import UsuarioTopo from "../../compartilhado/UsuarioTopo";
+import { EMPRESA, PAPEL, gerarSenha } from "../../lib/formatar";
 
 const VAZIO = { nome: "", email: "", senha: "", papel: "vendedor", empresas: ["autoeauto"] };
 const EMPRESAS = ["autoeauto", "autoleve"];
@@ -97,7 +98,7 @@ export default function Usuarios({ eu, fixa, onMenu }) {
             </button>
           )}
           <div className="flex-grow-1">
-            <span className="brand-nome">Usuários</span>
+            <div className="titulo-linha"><span className="brand-nome">Usuários</span><AjudaPagina chave="usuarios" /></div>
             <small className="opacity-75">Quem acessa o catálogo e o que cada um pode ver</small>
           </div>
           <Button variant="light" className="fw-bold" onClick={() => setNovoAberto((v) => !v)} aria-expanded={novoAberto}>

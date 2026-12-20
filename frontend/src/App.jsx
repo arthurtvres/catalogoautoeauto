@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { Spinner } from "react-bootstrap";
 import { api, definirEmpresa } from "./lib/api";
 import { supabase } from "./lib/supabase";
-import AcessoNegado from "./components/AcessoNegado";
-import Login from "./components/Login";
-import Shell from "./components/Shell";
+import AcessoNegado from "./compartilhado/AcessoNegado";
+import Login from "./telas/login/Login";
+import Shell from "./layout/Shell";
 
 const Carregando = () => (
   <div className="d-flex justify-content-center py-5">

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Alert, Button, Form, Modal, Spinner } from "react-bootstrap";
-import { api } from "../lib/api";
-import { PAPEL } from "../lib/formatar";
+import { api } from "../../lib/api";
+import { PAPEL } from "../../lib/formatar";
 
 // Só o admin abre: escolhe o que esse usuário pode usar (além do padrão da função dele).
 export default function PermissoesModal({ usuario, onFechar, onSalvo }) {

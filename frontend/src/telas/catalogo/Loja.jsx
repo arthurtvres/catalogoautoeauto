@@ -1,4 +1,4 @@
-import { dinheiro, quantidade } from "../lib/formatar";
+import { dinheiro, quantidade } from "../../lib/formatar";
 
 // Preço e estoque de uma loja (Imperatriz ou Marabá).
 export default function Loja({ nome, dados, unidade }) {

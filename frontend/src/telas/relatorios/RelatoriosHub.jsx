@@ -1,13 +1,18 @@
 import { Container } from "react-bootstrap";
-import UsuarioTopo from "./UsuarioTopo";
-import Relatorios from "./Relatorios";
+import AjudaPagina from "../../compartilhado/AjudaPagina";
+import UsuarioTopo from "../../compartilhado/UsuarioTopo";
+import Relatorios from "./RelatorioProdutos";
 import RelatorioVendedores from "./RelatorioVendedores";
-import { pode } from "../lib/formatar";
+import RelatorioEstoqueParado from "./RelatorioEstoqueParado";
+import RelatorioRuptura from "./RelatorioRuptura";
+import { pode } from "../../lib/formatar";
 
 // Lista de relatórios. Relatório novo = uma linha aqui + a tela dele.
 const RELATORIOS = [
   { id: "produtos", permissao: "relatorio_produtos", titulo: "Ranking de produtos", texto: "Os produtos que mais venderam no mês, com lucro e comparação com o mês anterior.", Tela: Relatorios },
   { id: "vendedores", permissao: "relatorio_vendedores", titulo: "Ranking de vendedores", texto: "Quem mais vendeu e lucrou no mês, com ticket médio e comparação com o mês anterior.", Tela: RelatorioVendedores },
+  { id: "estoque-parado", permissao: "relatorio_estoque_parado", titulo: "Estoque parado", texto: "Produtos com estoque que não vendem há meses e quanto dinheiro está preso neles.", Tela: RelatorioEstoqueParado },
+  { id: "ruptura", permissao: "relatorio_ruptura", titulo: "Ruptura de estoque", texto: "Produtos que vendem bem e estão zerados ou com estoque para poucos dias.", Tela: RelatorioRuptura },
 ];
 
 export default function RelatoriosHub({ subtela, onIr, ...resto }) {
@@ -29,7 +34,7 @@ export default function RelatoriosHub({ subtela, onIr, ...resto }) {
               </button>
             )}
             <div>
-              <span className="brand-nome">Relatórios</span>
+              <div className="titulo-linha"><span className="brand-nome">Relatórios</span><AjudaPagina chave="relatorios" /></div>
               <small className="d-block">Escolha o relatório que quer abrir</small>
             </div>
             {fixa && <div className="ms-auto"><UsuarioTopo eu={eu} /></div>}

@@ -15,19 +15,27 @@ export class ErroApi extends Error {
 
 // Chamada à API já com o token do login. Token vencido/inválido => sai da sessão.
 // corpo: objeto (vai como JSON) ou FormData (envio de foto).
-async function chamar(metodo, caminho, { params = {}, corpo, sinal } = {}) {
-  const { data } = await supabase.auth.getSession();
-  const token = data.session?.access_token;
-
+function montarUrl(caminho, params) {
   const url = new URL(`${API}${caminho}`, window.location.origin);
   for (const [chave, valor] of Object.entries(params)) {
     if (valor !== undefined && valor !== null && valor !== "" && valor !== false) {
       url.searchParams.set(chave, valor);
     }
   }
+  return url;
+}
 
+async function cabecalhosDoLogin() {
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
   const cabecalhos = token ? { Authorization: `Bearer ${token}` } : {};
   if (empresaAtual) cabecalhos["X-Empresa"] = empresaAtual;
+  return cabecalhos;
+}
+
+async function chamar(metodo, caminho, { params = {}, corpo, sinal } = {}) {
+  const url = montarUrl(caminho, params);
+  const cabecalhos = await cabecalhosDoLogin();
   let body;
   if (corpo instanceof FormData) {
     body = corpo; // o navegador define o Content-Type com o limite do multipart
@@ -72,6 +80,34 @@ async function chamar(metodo, caminho, { params = {}, corpo, sinal } = {}) {
   }
 }
 
+// Baixa um arquivo (Excel/PDF) gerado pelo servidor, com as permissões da pessoa.
+async function baixar(caminho, params = {}) {
+  let resposta;
+  try {
+    resposta = await fetch(montarUrl(caminho, params), { headers: await cabecalhosDoLogin() });
+  } catch {
+    throw new ErroApi(0, "Sem conexão com o servidor. Confira a internet e tente de novo.");
+  }
+  if (resposta.status === 401) {
+    await supabase.auth.signOut();
+    throw new ErroApi(401, "Sessão expirada. Entre de novo.");
+  }
+  if (!resposta.ok) {
+    let detalhe = "";
+    try { detalhe = (await resposta.json()).detail ?? ""; } catch { /* sem JSON */ }
+    throw new ErroApi(resposta.status, typeof detalhe === "string" && detalhe ? detalhe : "Não consegui gerar o arquivo. Tente de novo.");
+  }
+  const nome = /filename="([^"]+)"/.exec(resposta.headers.get("Content-Disposition") ?? "")?.[1] ?? "relatorio";
+  const endereco = URL.createObjectURL(await resposta.blob());
+  const link = document.createElement("a");
+  link.href = endereco;
+  link.download = nome;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(endereco), 10000);
+}
+
 export const api = {
   eu: () => chamar("GET", "/eu"),
   produtos: (filtros, sinal) => chamar("GET", "/produtos", { params: filtros, sinal }),
@@ -93,6 +129,16 @@ export const api = {
   relatorioRanking: (params, sinal) => chamar("GET", "/relatorios/ranking", { params, sinal }),
   vendedoresMeses: () => chamar("GET", "/relatorios/vendedores/meses"),
   vendedoresRanking: (params, sinal) => chamar("GET", "/relatorios/vendedores/ranking", { params, sinal }),
+  alertas: (limite, sinal) => chamar("GET", "/alertas", { params: { limite }, sinal }),
+  alertasTotal: () => chamar("GET", "/alertas/total"),
+  produto: (id) => chamar("GET", `/produtos/${id}`),
+  painel: (sinal) => chamar("GET", "/painel", { sinal }),
+  estoqueParado: (params, sinal) => chamar("GET", "/relatorios/estoque-parado", { params, sinal }),
+  exportarEstoqueParado: (params) => baixar("/relatorios/estoque-parado/exportar", params),
+  ruptura: (params, sinal) => chamar("GET", "/relatorios/ruptura", { params, sinal }),
+  exportarRuptura: (params) => baixar("/relatorios/ruptura/exportar", params),
+  exportarRanking: (params) => baixar("/relatorios/ranking/exportar", params),
+  exportarVendedores: (params) => baixar("/relatorios/vendedores/ranking/exportar", params),
   catalogoPermissoes: () => chamar("GET", "/permissoes"),
   definirPermissoes: (id, permissoes) => chamar("PUT", `/usuarios/${id}/permissoes`, { corpo: { permissoes } }),
   usuarios: () => chamar("GET", "/usuarios"),
