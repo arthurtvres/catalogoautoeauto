@@ -30,8 +30,8 @@ def _foto(p: dict) -> str | None:
 
 
 def _pode_ver_compra(perfil: dict | None) -> bool:
-    """Custo/compra é só da gestão. Sem perfil = esconde (o padrão é o seguro)."""
-    return bool(perfil) and perfil["papel"] in ("admin", "comprador", "geral")
+    """Custo/compra só para quem tem a permissão ver_custo. Sem perfil = esconde (o padrão é o seguro)."""
+    return bool(perfil) and "ver_custo" in (perfil.get("permissoes") or [])
 
 
 def _ultima_compra(p: dict) -> dict | None:

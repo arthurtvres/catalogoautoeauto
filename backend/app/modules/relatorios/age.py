@@ -32,3 +32,33 @@ def buscar_ranking(empresa: str, data_inicial, data_final) -> list[dict]:
     """Uma linha por produto e mês dentro do período (DI e DF)."""
     with conectar(empresa) as con:
         return con.execute(SQL_RANKING, {"di": data_inicial, "df": data_final}).fetchall()
+
+
+# Ranking por vendedor. O vínculo pedido x vendedor é a tabela pedvenda_vendedor, que tem linha por
+# item (i_cditempedvenda) ou, quando vazio/0, por pedido inteiro. Casar pelo item evita repetir o
+# item quando o pedido tem uma linha por item. Pedido sem vendedor entra como "Sem vendedor" (id 0).
+SQL_VENDEDORES = """
+SELECT COALESCE(pvv.i_cdvendedor, 0)                                AS vendedor_id,
+       COALESCE(MAX(v.c_nome), 'Sem vendedor')                      AS nome,
+       date_trunc('month', pv.d_faturamento)::date                  AS mes,
+       SUM(ipv.n_qtdeseparada)                                      AS quantidade,
+       SUM(ipv.n_prcvenda * ipv.n_qtdeseparada)                     AS valor,
+       SUM(ipv.n_vlrcusto * ipv.n_qtdeseparada)                     AS custo,
+       COUNT(DISTINCT pv.i_nrpedido)                                AS pedidos,
+       COUNT(DISTINCT pv.i_cdcliente)                               AS clientes
+FROM itempedvenda ipv
+JOIN pedidovenda pv ON pv.i_nrpedido = ipv.i_nrpedido
+LEFT JOIN pedvenda_vendedor pvv ON pvv.i_nrpedido = pv.i_nrpedido
+       AND (pvv.i_cditempedvenda = ipv.i_cditempedvenda OR COALESCE(pvv.i_cditempedvenda, 0) = 0)
+LEFT JOIN vendedor v ON v.i_cdvendedor = pvv.i_cdvendedor
+WHERE pv.f_faturou = 'S'
+  AND date(pv.d_faturamento) BETWEEN %(di)s AND %(df)s
+  AND ipv.n_qtdeseparada > 0
+GROUP BY COALESCE(pvv.i_cdvendedor, 0), date_trunc('month', pv.d_faturamento)
+"""
+
+
+def buscar_vendedores(empresa: str, data_inicial, data_final) -> list[dict]:
+    """Uma linha por vendedor e mês dentro do período (DI e DF)."""
+    with conectar(empresa) as con:
+        return con.execute(SQL_VENDEDORES, {"di": data_inicial, "df": data_final}).fetchall()

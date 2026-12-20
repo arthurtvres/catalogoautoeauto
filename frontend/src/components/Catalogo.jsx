@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { FAVICON_AUTOLEVE } from "../lib/faviconAutoleve";
 import { Alert, Button, Container, Form, Navbar, Pagination, Spinner } from "react-bootstrap";
 import { api } from "../lib/api";
 import { EMPRESA, quando, titulo } from "../lib/formatar";
@@ -7,19 +6,11 @@ import SearchBar from "./SearchBar";
 import ProdutoCard from "./ProdutoCard";
 import ProdutoModal from "./ProdutoModal";
 import BotaoAtualizar from "./BotaoAtualizar";
-import Sidebar from "./Sidebar";
-import { useSincronizacao } from "../lib/useSincronizacao";
-import UsuariosModal from "./UsuariosModal";
+import UsuarioTopo from "./UsuarioTopo";
 
 const POR_PAGINA = 24;
 
-export default function Catalogo({ eu, empresa, onTrocarEmpresa }) {
-  // Ícone da aba do navegador: "AL" na AutoLeve, o de sempre na Auto e Auto
-  useEffect(() => {
-    const icone = empresa === "autoleve" ? FAVICON_AUTOLEVE : "/images/logo.png";
-    document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach((l) => { l.href = icone; });
-  }, [empresa]);
-
+export default function Catalogo({ eu, empresa, sync, versao, fixa, onMenu }) {
   const [texto, setTexto] = useState("");
   const [busca, setBusca] = useState(""); // texto já "assentado" (debounce)
   const [categoriaId, setCategoriaId] = useState(""); // "" = todas
@@ -34,13 +25,10 @@ export default function Catalogo({ eu, empresa, onTrocarEmpresa }) {
   const [resultado, setResultado] = useState(null);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
-  const [tentativa, setTentativa] = useState(0);
+  const [tentativaLocal, setTentativa] = useState(0);
+  const tentativa = tentativaLocal + versao; // "Tentar de novo" ou atualização do sistema terminada
   const [aberto, setAberto] = useState(null);
-  const [verUsuarios, setVerUsuarios] = useState(false);
-  const [menuAberto, setMenuAberto] = useState(false);
   const topoRef = useRef(null);
-  // Botão "Atualizar agora": quando termina, recarrega lista, categorias e a data.
-  const sync = useSincronizacao(() => setTentativa((t) => t + 1));
 
   // Categorias e data da última atualização (refaz no "Tentar de novo").
   useEffect(() => {
@@ -146,7 +134,7 @@ export default function Catalogo({ eu, empresa, onTrocarEmpresa }) {
     <div className="app">
       {/* Cabeçalho (igual ao catálogo antigo), fixo no topo */}
       <div className="header-sticky">
-        <Navbar expand="md" data-bs-theme="dark" className="navbar-marca">
+        <Navbar expand="md" data-bs-theme="dark" className={`navbar-marca${fixa ? " sem-marca" : ""}`}>
           <Container fluid style={{ maxWidth: 1280 }} className="navbar-grade flex-wrap gap-3">
             <Navbar.Brand
               href="/"
@@ -170,14 +158,19 @@ export default function Catalogo({ eu, empresa, onTrocarEmpresa }) {
 
             <div className="header-spacer">
               <div className="header-titulo">
-                <span className="brand-nome">Catálogo Interno</span>
-                {(eu.empresas.length > 1 || empresa !== "autoeauto") && (
-                  <span className="brand-empresa">{EMPRESA[empresa] ?? empresa}</span>
+                <span className="brand-nome">Catálogo</span>
+                {atualizacao?.total != null && atualizacao?.com_estoque != null && (
+                  <div className="header-stats" aria-label="Resumo do catálogo">
+                    <span><b>{atualizacao.total.toLocaleString("pt-BR")}</b> produtos</span>
+                    <span><b>{atualizacao.com_estoque.toLocaleString("pt-BR")}</b> com estoque</span>
+                    <span><b>{atualizacao.sem_estoque.toLocaleString("pt-BR")}</b> sem estoque</span>
+                  </div>
                 )}
               </div>
               <div className="header-btns">
               <BotaoAtualizar sync={sync} />
-              <button type="button" className="btn-menu" onClick={() => setMenuAberto(true)} aria-label="Abrir menu" title="Menu">
+              {fixa && <UsuarioTopo eu={eu} />}
+              <button type="button" className="btn-menu" onClick={onMenu} aria-label="Abrir menu" title="Menu">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                   <path d="M4 7h16M4 12h16M4 17h16" />
                 </svg>
@@ -248,7 +241,7 @@ export default function Catalogo({ eu, empresa, onTrocarEmpresa }) {
         </div>
       </div>
 
-      <Container as="main" style={{ maxWidth: 1280 }} className="py-4 pb-5">
+      <Container fluid as="main" style={{ maxWidth: 1280 }} className="py-4 pb-5">
         <div ref={topoRef} className="topo-ancora" />
 
         <div className="d-flex justify-content-between flex-wrap gap-2 text-secondary small mb-3">
@@ -288,7 +281,7 @@ export default function Catalogo({ eu, empresa, onTrocarEmpresa }) {
 
         <div className="row g-3" style={{ opacity: carregando ? 0.6 : 1, transition: "opacity .15s" }}>
           {resultado?.itens.map((p) => (
-            <div key={p.id} className="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <div key={p.id} className="col-12 col-sm-6 col-lg-4 col-xl-3 col-card">
               <ProdutoCard produto={p} onClick={() => setAberto(p)} />
             </div>
           ))}
@@ -306,8 +299,6 @@ export default function Catalogo({ eu, empresa, onTrocarEmpresa }) {
       </Container>
 
       <ProdutoModal produto={aberto} eu={eu} onFechar={() => setAberto(null)} onAtualizado={produtoAtualizado} />
-      <Sidebar sync={sync} empresa={empresa} onTrocarEmpresa={onTrocarEmpresa} eu={eu} aberto={menuAberto} onFechar={() => setMenuAberto(false)} onUsuarios={() => setVerUsuarios(true)} />
-      {verUsuarios && <UsuariosModal eu={eu} onFechar={() => setVerUsuarios(false)} />}
     </div>
   );
 }

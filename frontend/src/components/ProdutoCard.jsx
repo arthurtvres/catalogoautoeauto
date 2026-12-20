@@ -1,37 +1,30 @@
-import { Badge, Card } from "react-bootstrap";
+import { Card } from "react-bootstrap";
 import Foto from "./Foto";
 import Loja from "./Loja";
 
 export default function ProdutoCard({ produto, onClick }) {
+  const aoTeclar = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } };
   return (
-    <Card className="produto-card h-100 border" onClick={onClick} role="button">
+    <Card className="produto-card h-100" onClick={onClick} onKeyDown={aoTeclar} role="button" tabIndex={0}>
       <div className="ratio ratio-4x3 produto-img-wrap">
         <div className="produto-img-inner">
           <Foto url={produto.foto_url} personalizada={produto.foto_personalizada} alt={produto.nome} />
         </div>
       </div>
 
-      <Card.Body className="d-flex flex-column gap-2 p-3">
-        <Card.Title as="h3" className="fw-semibold mb-0" style={{ fontSize: 15, lineHeight: 1.35 }}>
-          {produto.nome}
-        </Card.Title>
+      <Card.Body className="d-flex flex-column">
+        <Card.Title as="h3" className="produto-nome mb-0" title={produto.nome}>{produto.nome}</Card.Title>
 
-        <div className="d-flex flex-wrap gap-1">
-          <Badge bg="danger-subtle" text="danger-emphasis" className="border border-danger-subtle fw-normal">
-            Cód. Prod.: <strong>{produto.cod_produto}</strong>
-          </Badge>
-          <Badge bg="light" text="dark" className="border fw-normal">
-            Cód. Int.: <strong>{produto.cod_interno}</strong>
-          </Badge>
-          {produto.marca && (
-            <Badge bg="light" text="dark" className="border fw-normal">{produto.marca}</Badge>
-          )}
+        <div className="produto-codigos">
+          <span className="cod-prod">Cód. Prod. <strong>{produto.cod_produto}</strong></span>
+          <span>Cód. Int. <strong>{produto.cod_interno}</strong>{produto.marca && <> · <span className="produto-marca">{produto.marca}</span></>}</span>
         </div>
 
-        <div className="row g-2 mt-auto">
-          <div className={produto.maraba ? "col-6" : "col-12"}><Loja nome="Imperatriz" dados={produto.imperatriz} unidade={produto.unidade} /></div>
-          {produto.maraba && <div className="col-6"><Loja nome="Marabá" dados={produto.maraba} unidade={produto.unidade} /></div>}
+        <div className={`produto-lojas${produto.maraba ? " duas" : ""}`}>
+          <Loja nome="Imperatriz" dados={produto.imperatriz} unidade={produto.unidade} />
+          {produto.maraba && <Loja nome="Marabá" dados={produto.maraba} unidade={produto.unidade} />}
         </div>
+        <div className="produto-ver">Ver detalhes ›</div>
       </Card.Body>
     </Card>
   );

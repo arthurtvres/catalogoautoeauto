@@ -4,7 +4,7 @@ import { api, definirEmpresa } from "./lib/api";
 import { supabase } from "./lib/supabase";
 import AcessoNegado from "./components/AcessoNegado";
 import Login from "./components/Login";
-import Catalogo from "./components/Catalogo";
+import Shell from "./components/Shell";
 
 const Carregando = () => (
   <div className="d-flex justify-content-center py-5">
@@ -48,8 +48,8 @@ function Autenticado({ userId }) {
     setEstado((s) => ({ ...s, empresa }));
   }
 
-  // key = empresa: ao trocar, a tela recomeça do zero (filtros, página, busca)
-  return <Catalogo key={estado.empresa} eu={estado.eu} empresa={estado.empresa} onTrocarEmpresa={trocarEmpresa} />;
+  // key = empresa: ao trocar, tudo recomeça do zero (filtros, página, busca)
+  return <Shell key={estado.empresa} eu={estado.eu} empresa={estado.empresa} onTrocarEmpresa={trocarEmpresa} />;
 }
 
 export default function App() {

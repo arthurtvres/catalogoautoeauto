@@ -3,7 +3,7 @@ import { Alert, Button, Form, Modal, Spinner, Table } from "react-bootstrap";
 import Foto from "./Foto";
 import Loja from "./Loja";
 import { api } from "../lib/api";
-import { dataBR, dinheiroPreciso, ehGestor, quantidade } from "../lib/formatar";
+import { dataBR, dinheiroPreciso, pode, quantidade } from "../lib/formatar";
 import { prepararFoto } from "../lib/imagem";
 
 function Linha({ rotulo, valor }) {
@@ -31,7 +31,7 @@ export default function ProdutoModal({ produto, eu, onFechar, onAtualizado }) {
   const [enviandoFoto, setEnviandoFoto] = useState(false);
   const [erro, setErro] = useState("");
   const arquivoRef = useRef(null);
-  const podeEditar = ehGestor(eu);
+  const podeEditar = pode(eu, "editar_produtos");
 
   // Abriu outro produto: sai do modo edição.
   useEffect(() => {

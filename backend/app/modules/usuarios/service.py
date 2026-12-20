@@ -4,7 +4,7 @@ import uuid
 
 from app.core import empresas as cadastro_empresas, supabase_api
 from app.core.erros import Recusado
-from app.modules.usuarios import acesso, repository
+from app.modules.usuarios import acesso, permissoes, repository
 
 # Quem cria quem. Admin só existe por cadastro direto no banco.
 CRIA = {"admin": {"geral", "comprador", "vendedor"}, "geral": {"comprador", "vendedor"}, "comprador": {"vendedor"}}
@@ -60,9 +60,32 @@ def _empresas(autor: dict, lista) -> list[str] | None:
     return lista
 
 
+def _publico(u: dict) -> dict:
+    """Linha do banco -> o que a tela recebe (permissões já resolvidas)."""
+    return {**u, "permissoes": permissoes.efetivas(u["papel"], u.get("permissoes")),
+            "personalizadas": u.get("permissoes") is not None and u["papel"] != "admin"}
+
+
 def listar(autor: dict) -> list[dict]:
     papeis = {"admin": ["admin", "geral", "comprador", "vendedor"], "geral": ["comprador", "vendedor"]}.get(autor["papel"], ["vendedor"])
-    return repository.listar(papeis)
+    return [_publico(u) for u in repository.listar(papeis)]
+
+
+def definir_permissoes(autor: dict, user_id: str, lista) -> dict:
+    """Só o admin. lista=None volta ao padrão da função. O admin não é personalizável."""
+    if autor["papel"] != "admin":
+        raise Recusado("Só o admin muda as permissões.", 403)
+    alvo = _alvo(autor, user_id)
+    if alvo["papel"] == "admin":
+        raise Recusado("O admin sempre tem todas as permissões.", 403)
+    if lista is not None:
+        try:
+            lista = permissoes.validar(lista)
+        except ValueError as erro:
+            raise Recusado(str(erro))
+    novo = repository.definir_permissoes(alvo["id"], lista)
+    acesso.esquecer(alvo["id"])
+    return _publico(novo)
 
 
 def criar(autor: dict, nome: str, email: str, senha: str, papel: str, empresas=None) -> dict:
@@ -78,7 +101,7 @@ def criar(autor: dict, nome: str, email: str, senha: str, papel: str, empresas=N
 
     user_id = supabase_api.criar_usuario(email, senha, nome)
     try:
-        return repository.inserir(user_id, nome, email, papel, autor["id"], empresas)
+        return _publico(repository.inserir(user_id, nome, email, papel, autor["id"], empresas))
     except Exception:
         supabase_api.apagar_usuario(user_id)  # não deixa login sem perfil
         raise
@@ -101,8 +124,10 @@ def atualizar(autor: dict, user_id: str, nome=None, ativo=None, papel=None, empr
     if ativo is not None and ativo != alvo["ativo"]:
         supabase_api.definir_banido(alvo["id"], banido=not ativo)
     novo = repository.atualizar(alvo["id"], nome=nome, ativo=ativo, papel=papel, empresas=empresas)
+    if papel is not None and papel != alvo["papel"]:
+        novo = repository.definir_permissoes(alvo["id"], None)  # mudou de função: volta ao padrão da nova
     acesso.esquecer(alvo["id"])
-    return novo
+    return _publico(novo)
 
 
 def trocar_senha(autor: dict, user_id: str, senha: str) -> None:

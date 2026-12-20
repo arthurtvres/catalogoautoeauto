@@ -1,8 +1,11 @@
 """Quem pode o quê. Toda rota (menos /saude) usa uma destas dependências.
 
+O que cada um VÊ (relatórios, lucro, custo, edição) vem das permissões (usuarios/permissoes.py), que o
+admin personaliza por usuário. Cadastrar gente segue a função (service de usuários).
+
 Papéis:
   admin    tudo (o Arthur)
-  geral    acesso geral (o dono): vê tudo, todas as empresas e os totais de faturamento/lucro; não edita nem cadastra
+  geral    acesso geral (o dono): todas as empresas; cadastra comprador e vendedor
   comprador  cadastra vendedores, edita produtos e fotos
   vendedor só consulta
 """
@@ -13,7 +16,7 @@ from fastapi import Depends, Header, HTTPException
 from app.core import empresas
 
 from app.core.seguranca import usuario_logado
-from app.modules.usuarios import repository
+from app.modules.usuarios import permissoes, repository
 
 # O papel/ativo fica um instante em memória para não ir ao banco a cada clique.
 # Desativar alguém vale em até _VALIDADE segundos (na hora, na instância que fez a troca).
@@ -36,6 +39,8 @@ def perfil_logado(token: dict = Depends(usuario_logado)) -> dict:
         perfil = guardado[1]
     else:
         perfil = repository.buscar(uid)
+        if perfil:
+            perfil = {**perfil, "permissoes": permissoes.efetivas(perfil["papel"], perfil.get("permissoes"))}
         if perfil and perfil["papel"] in ("admin", "geral"):
             perfil = {**perfil, "empresas": empresas.TODAS}  # admin e acesso geral veem todas
         _cache[uid] = (agora + _VALIDADE, perfil)
@@ -53,10 +58,23 @@ def exige(*papeis: str):
     return dependencia
 
 
-so_gestor = exige("admin", "comprador")  # editar produto/foto, cadastrar vendedor
 so_admin = exige("admin")
+
+
+def exige_permissao(*chaves: str):
+    """Libera quem tem TODAS as permissões pedidas (padrão da função ou personalizada pelo admin)."""
+    def dependencia(perfil: dict = Depends(perfil_logado)) -> dict:
+        if not set(chaves) <= set(perfil.get("permissoes") or []):
+            raise HTTPException(status_code=403, detail="Você não tem permissão para isso.")
+        return perfil
+
+    return dependencia
+
+
+def tem(perfil: dict | None, chave: str) -> bool:
+    return bool(perfil) and chave in (perfil.get("permissoes") or [])
+
 gere_usuarios = exige("admin", "geral", "comprador")  # tela Usuários (o service limita quem cria quem)
-ve_gestao = exige("admin", "comprador", "geral")  # relatórios e custo (só leitura para o acesso geral)
 
 
 def empresa_atual(x_empresa: str | None = Header(None), perfil: dict = Depends(perfil_logado)) -> str:

@@ -66,7 +66,8 @@ async function chamar(metodo, caminho, { params = {}, corpo, sinal } = {}) {
   if (resposta.status === 204) return null;
   try {
     return await resposta.json();
-  } catch {
+  } catch (e) {
+    if (e.name === "AbortError") throw e; // busca antiga cancelada no meio da leitura: não é erro
     throw new ErroApi(resposta.status, "Resposta inesperada do servidor.");
   }
 }
@@ -88,6 +89,12 @@ export const api = {
     return chamar("POST", `/produtos/${id}/foto`, { corpo: form });
   },
   removerFoto: (id) => chamar("DELETE", `/produtos/${id}/foto`),
+  relatorioMeses: () => chamar("GET", "/relatorios/meses"),
+  relatorioRanking: (params, sinal) => chamar("GET", "/relatorios/ranking", { params, sinal }),
+  vendedoresMeses: () => chamar("GET", "/relatorios/vendedores/meses"),
+  vendedoresRanking: (params, sinal) => chamar("GET", "/relatorios/vendedores/ranking", { params, sinal }),
+  catalogoPermissoes: () => chamar("GET", "/permissoes"),
+  definirPermissoes: (id, permissoes) => chamar("PUT", `/usuarios/${id}/permissoes`, { corpo: { permissoes } }),
   usuarios: () => chamar("GET", "/usuarios"),
   criarUsuario: (dados) => chamar("POST", "/usuarios", { corpo: dados }),
   atualizarUsuario: (id, dados) => chamar("PATCH", `/usuarios/${id}`, { corpo: dados }),

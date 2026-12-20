@@ -16,10 +16,11 @@ CREATE UNIQUE INDEX IF NOT EXISTS perfil_email_idx ON perfil (lower(email));
 ALTER TABLE perfil ADD COLUMN IF NOT EXISTS empresas TEXT[] NOT NULL DEFAULT '{autoeauto}';
 ALTER TABLE perfil DROP CONSTRAINT IF EXISTS perfil_papel_check;
 ALTER TABLE perfil ADD CONSTRAINT perfil_papel_check CHECK (papel IN ('admin', 'comprador', 'vendedor', 'geral'));
+ALTER TABLE perfil ADD COLUMN IF NOT EXISTS permissoes TEXT[];  -- NULL = padrão da função
 ALTER TABLE perfil ENABLE ROW LEVEL SECURITY;
 """
 
-_CAMPOS = "user_id::text AS id, nome, email, papel, ativo, criado_em, empresas"
+_CAMPOS = "user_id::text AS id, nome, email, papel, ativo, criado_em, empresas, permissoes"
 
 
 def criar_tabelas():
@@ -61,4 +62,13 @@ def atualizar(user_id: str, nome=None, ativo=None, papel=None, empresas=None):
                                   empresas = COALESCE(%s, empresas)
                 WHERE user_id = %s::uuid RETURNING {_CAMPOS}""",
             [nome, ativo, papel, empresas, user_id],
+        ).fetchone()
+
+
+def definir_permissoes(user_id: str, permissoes):
+    """permissoes: lista (personalizada) ou None (volta ao padrão da função)."""
+    with conectar_sistema() as con:
+        return con.execute(
+            f"UPDATE perfil SET permissoes = %s WHERE user_id = %s::uuid RETURNING {_CAMPOS}",
+            [permissoes, user_id],
         ).fetchone()

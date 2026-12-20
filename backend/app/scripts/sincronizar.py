@@ -9,7 +9,7 @@ from datetime import date, datetime
 from app.core import empresas
 from app.core.banco_sistema import conectar_sistema, fechar
 from app.modules.produtos import age, repository
-from app.modules.relatorios import age as vendas_age, repository as vendas
+from app.modules.relatorios import age as vendas_age, repository as vendas, vendedores_repository as vendas_vendedor
 from app.modules.sincronizacao import repository as pedidos
 from app.modules.usuarios import repository as usuarios
 
@@ -39,6 +39,12 @@ def _sincronizar_vendas(empresa: str) -> None:
     # troca todos os meses da janela (mês sem venda alguma também fica limpo)
     meses = [date((inicio.year * 12 + inicio.month - 1 + i) // 12, (inicio.month - 1 + i) % 12 + 1, 1) for i in range(MESES_DE_VENDAS)]
     vendas.gravar(empresa, linhas, meses)
+    # por vendedor: separado, para um problema aqui não atrapalhar o ranking de produtos
+    try:
+        por_vendedor = vendas_age.buscar_vendedores(empresa, inicio, hoje)
+        vendas_vendedor.gravar(empresa, por_vendedor, meses)
+    except Exception as erro:
+        print(f"{empresas.NOMES[empresa]}: ranking de vendedores não atualizado ({type(erro).__name__}: {erro})")
 
 
 def executar(empresa: str = empresas.PADRAO) -> tuple[int, int]:
@@ -51,6 +57,7 @@ def executar(empresa: str = empresas.PADRAO) -> tuple[int, int]:
     usuarios.criar_tabelas()
     pedidos.criar_tabelas()
     vendas.criar_tabelas()
+    vendas_vendedor.criar_tabelas()
 
     # Trava que vale enquanto esta transação estiver aberta (funciona com o pooler do Supabase).
     with conectar_sistema() as trava:

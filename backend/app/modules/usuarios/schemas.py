@@ -10,6 +10,7 @@ class Eu(BaseModel):
     email: str
     papel: str
     empresas: list[str] = ["autoeauto"]  # empresas que pode ver (admin: todas)
+    permissoes: list[str] = []  # o que ele pode usar (padrão da função ou personalizado pelo admin)
 
 
 class Usuario(BaseModel):
@@ -20,6 +21,8 @@ class Usuario(BaseModel):
     ativo: bool
     criado_em: datetime | None = None
     empresas: list[str] = ["autoeauto"]
+    permissoes: list[str] = []
+    personalizadas: bool = False  # True = o admin mudou em relação ao padrão da função
 
 
 class UsuarioNovo(BaseModel):
@@ -39,3 +42,7 @@ class UsuarioAtualiza(BaseModel):
 
 class NovaSenha(BaseModel):
     senha: str
+
+
+class PermissoesNovas(BaseModel):
+    permissoes: list[str] | None = None  # None = volta ao padrão da função

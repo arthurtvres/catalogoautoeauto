@@ -2,8 +2,8 @@
 from fastapi import APIRouter, Depends
 
 from app.modules.usuarios import service
-from app.modules.usuarios.acesso import gere_usuarios, perfil_logado
-from app.modules.usuarios.schemas import Eu, NovaSenha, Usuario, UsuarioAtualiza, UsuarioNovo
+from app.modules.usuarios.acesso import gere_usuarios, perfil_logado, so_admin
+from app.modules.usuarios.schemas import Eu, NovaSenha, PermissoesNovas, Usuario, UsuarioAtualiza, UsuarioNovo
 
 router = APIRouter()
 
@@ -32,3 +32,17 @@ def atualizar(user_id: str, dados: UsuarioAtualiza, perfil: dict = Depends(gere_
 @router.put("/usuarios/{user_id}/senha", status_code=204)
 def trocar_senha(user_id: str, dados: NovaSenha, perfil: dict = Depends(gere_usuarios)):
     service.trocar_senha(perfil, user_id, dados.senha)
+
+
+@router.put("/usuarios/{user_id}/permissoes", response_model=Usuario)
+def permissoes(user_id: str, dados: PermissoesNovas, perfil: dict = Depends(so_admin)):
+    """Só o admin. permissoes=null volta ao padrão da função."""
+    return service.definir_permissoes(perfil, user_id, dados.permissoes)
+
+
+@router.get("/permissoes", response_model=list[dict])
+def catalogo_permissoes(perfil: dict = Depends(so_admin)):
+    """Lista do que dá para liberar (texto e grupo) e o padrão de cada função: a tela monta o modal com isto."""
+    from app.modules.usuarios import permissoes as p
+    padrao = {f: [c for c in p.CHAVES if c in conj] for f, conj in p.PADRAO.items()}
+    return [{"chave": c, "texto": t, "grupo": g, "padrao_de": [f for f, l in padrao.items() if c in l]} for c, t, g in p.CATALOGO]

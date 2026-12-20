@@ -7,10 +7,10 @@ from app.modules.produtos import imagem, service, veiculos
 from app.modules.produtos.schemas import (
     Atualizacao, Categoria, EdicaoProduto, ListaProdutos, Marca, Produto, Veiculo,
 )
-from app.modules.usuarios.acesso import empresa_atual, perfil_logado, so_gestor
+from app.modules.usuarios.acesso import empresa_atual, exige_permissao, perfil_logado
 
 # Ver o catálogo: qualquer usuário ativo (vendedor, comprador, admin).
-# Editar produto/foto: só comprador e admin (so_gestor).
+# Editar produto/foto: quem tem a permissão editar_produtos.
 router = APIRouter(dependencies=[Depends(perfil_logado)])
 
 
@@ -45,18 +45,18 @@ def obter_produto(produto_id: int, perfil: dict = Depends(perfil_logado), empres
 
 
 @router.patch("/produtos/{produto_id}", response_model=Produto)
-def editar_produto(produto_id: int, dados: EdicaoProduto, perfil: dict = Depends(so_gestor), empresa: str = Depends(empresa_atual)):
+def editar_produto(produto_id: int, dados: EdicaoProduto, perfil: dict = Depends(exige_permissao("editar_produtos")), empresa: str = Depends(empresa_atual)):
     return service.editar_produto(perfil, empresa, produto_id, dados.model_dump(exclude_unset=True))
 
 
 @router.post("/produtos/{produto_id}/foto", response_model=Produto)
-def enviar_foto(produto_id: int, arquivo: UploadFile = File(...), perfil: dict = Depends(so_gestor), empresa: str = Depends(empresa_atual)):
+def enviar_foto(produto_id: int, arquivo: UploadFile = File(...), perfil: dict = Depends(exige_permissao("editar_produtos")), empresa: str = Depends(empresa_atual)):
     # lê um byte a mais que o limite só para saber se passou
     return service.enviar_foto(perfil, empresa, produto_id, arquivo.file.read(imagem.MAX_BYTES + 1))
 
 
 @router.delete("/produtos/{produto_id}/foto", response_model=Produto)
-def remover_foto(produto_id: int, perfil: dict = Depends(so_gestor), empresa: str = Depends(empresa_atual)):
+def remover_foto(produto_id: int, perfil: dict = Depends(exige_permissao("editar_produtos")), empresa: str = Depends(empresa_atual)):
     return service.remover_foto(perfil, empresa, produto_id)
 
 
