@@ -10,6 +10,7 @@ from app.core import banco_sistema
 from app.core.config import settings
 from app.core.erros import Recusado
 from app.modules.produtos.router import router as produtos_router
+from app.modules.relatorios.router import router as relatorios_router
 from app.modules.sincronizacao.router import router as sincronizacao_router
 from app.modules.usuarios.router import router as usuarios_router
 
@@ -72,3 +73,4 @@ def saude():
 app.include_router(usuarios_router)
 app.include_router(produtos_router)
 app.include_router(sincronizacao_router)
+app.include_router(relatorios_router)

@@ -31,7 +31,7 @@ def _foto(p: dict) -> str | None:
 
 def _pode_ver_compra(perfil: dict | None) -> bool:
     """Custo/compra é só da gestão. Sem perfil = esconde (o padrão é o seguro)."""
-    return bool(perfil) and perfil["papel"] in ("admin", "comprador")
+    return bool(perfil) and perfil["papel"] in ("admin", "comprador", "geral")
 
 
 def _ultima_compra(p: dict) -> dict | None:
@@ -100,9 +100,13 @@ def listar_marcas(empresa, categoria_id=None) -> list[dict]:
 
 def atualizacao(empresa) -> dict:
     s = consultas.ultima_sincronizacao(empresa)
-    if not s:
-        return {"atualizado_em": None, "total": None}
-    return {"atualizado_em": s["terminada_em"].isoformat(), "total": s["total"]}
+    total, com_estoque = consultas.contagem_estoque(empresa)
+    return {
+        "atualizado_em": s["terminada_em"].isoformat() if s else None,
+        "total": total,
+        "com_estoque": com_estoque,
+        "sem_estoque": total - com_estoque,
+    }
 
 
 # ---------- edição (só comprador/admin; o router garante) ----------

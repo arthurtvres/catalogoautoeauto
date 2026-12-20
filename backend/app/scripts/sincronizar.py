@@ -4,11 +4,12 @@ Rodar: python -m app.scripts.sincronizar
 Quem chama: a tarefa diária do Windows (sincronizar_diario.ps1) e o botão do site
 (atender_pedidos.py). Os dois nunca rodam juntos: o segundo desiste (trava no banco).
 """
-from datetime import datetime
+from datetime import date, datetime
 
 from app.core import empresas
 from app.core.banco_sistema import conectar_sistema, fechar
 from app.modules.produtos import age, repository
+from app.modules.relatorios import age as vendas_age, repository as vendas
 from app.modules.sincronizacao import repository as pedidos
 from app.modules.usuarios import repository as usuarios
 
@@ -16,6 +17,28 @@ from app.modules.usuarios import repository as usuarios
 # conexão), não apaga o catálogo.
 MINIMO_ESPERADO = 1000
 _TRAVA = 727001  # número qualquer; somado ao índice da empresa (uma trava por empresa)
+
+
+MESES_DE_VENDAS = 13  # mês atual + 12 anteriores: dá para comparar com o mesmo mês do ano passado
+
+
+def _primeiro_mes(hoje: date) -> date:
+    total = hoje.year * 12 + hoje.month - 1 - (MESES_DE_VENDAS - 1)
+    return date(total // 12, total % 12 + 1, 1)
+
+
+def _sincronizar_vendas(empresa: str) -> None:
+    """Ranking mensal de vendas. Se falhar, o catálogo já atualizado não é desfeito."""
+    hoje = date.today()
+    inicio = _primeiro_mes(hoje)
+    try:
+        linhas = vendas_age.buscar_ranking(empresa, inicio, hoje)
+    except Exception as erro:
+        print(f"{empresas.NOMES[empresa]}: ranking de vendas não atualizado ({type(erro).__name__}: {erro})")
+        return
+    # troca todos os meses da janela (mês sem venda alguma também fica limpo)
+    meses = [date((inicio.year * 12 + inicio.month - 1 + i) // 12, (inicio.month - 1 + i) % 12 + 1, 1) for i in range(MESES_DE_VENDAS)]
+    vendas.gravar(empresa, linhas, meses)
 
 
 def executar(empresa: str = empresas.PADRAO) -> tuple[int, int]:
@@ -27,6 +50,7 @@ def executar(empresa: str = empresas.PADRAO) -> tuple[int, int]:
     repository.criar_tabelas()
     usuarios.criar_tabelas()
     pedidos.criar_tabelas()
+    vendas.criar_tabelas()
 
     # Trava que vale enquanto esta transação estiver aberta (funciona com o pooler do Supabase).
     with conectar_sistema() as trava:
@@ -40,6 +64,7 @@ def executar(empresa: str = empresas.PADRAO) -> tuple[int, int]:
                 "Nada foi alterado."
             )
         removidos = repository.gravar_produtos(empresa, produtos)
+        _sincronizar_vendas(empresa)
         fim = datetime.now().replace(microsecond=0)
         repository.registrar_sincronizacao(empresa, inicio, fim, len(produtos), removidos)
     return len(produtos), removidos

@@ -66,6 +66,8 @@ class Veiculo(BaseModel):
 class Atualizacao(BaseModel):
     atualizado_em: str | None
     total: int | None
+    com_estoque: int | None = None
+    sem_estoque: int | None = None
 
 
 class EdicaoProduto(BaseModel):

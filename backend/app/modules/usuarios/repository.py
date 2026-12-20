@@ -7,13 +7,15 @@ CREATE TABLE IF NOT EXISTS perfil (
     user_id    UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
     nome       TEXT NOT NULL,
     email      TEXT NOT NULL,
-    papel      TEXT NOT NULL CHECK (papel IN ('admin', 'comprador', 'vendedor')),
+    papel      TEXT NOT NULL,
     ativo      BOOLEAN NOT NULL DEFAULT TRUE,
     criado_por UUID REFERENCES auth.users(id) ON DELETE SET NULL,
     criado_em  TIMESTAMP NOT NULL DEFAULT timezone('America/Sao_Paulo', now())
 );
 CREATE UNIQUE INDEX IF NOT EXISTS perfil_email_idx ON perfil (lower(email));
 ALTER TABLE perfil ADD COLUMN IF NOT EXISTS empresas TEXT[] NOT NULL DEFAULT '{autoeauto}';
+ALTER TABLE perfil DROP CONSTRAINT IF EXISTS perfil_papel_check;
+ALTER TABLE perfil ADD CONSTRAINT perfil_papel_check CHECK (papel IN ('admin', 'comprador', 'vendedor', 'geral'));
 ALTER TABLE perfil ENABLE ROW LEVEL SECURITY;
 """
 

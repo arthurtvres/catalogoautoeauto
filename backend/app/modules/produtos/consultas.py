@@ -175,6 +175,16 @@ def contar_veiculos(empresa, categoria_id=None):
         ).fetchall()
 
 
+def contagem_estoque(empresa):
+    """(total, com estoque) do catálogo da empresa; mesma regra do filtro "Só com estoque"."""
+    tem = f"({DISP_IMP} > 0 OR {DISP_MAR} > 0)" if empresas.tem_maraba(empresa) else f"{DISP_IMP} > 0"
+    with conectar_sistema() as con:
+        r = con.execute(
+            f"SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE {tem}) AS com_estoque FROM produto WHERE empresa = %s", [empresa]
+        ).fetchone()
+    return r["total"], r["com_estoque"]
+
+
 def ultima_sincronizacao(empresa):
     with conectar_sistema() as con:
         return con.execute(

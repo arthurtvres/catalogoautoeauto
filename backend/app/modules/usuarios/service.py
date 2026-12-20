@@ -7,7 +7,7 @@ from app.core.erros import Recusado
 from app.modules.usuarios import acesso, repository
 
 # Quem cria quem. Admin só existe por cadastro direto no banco.
-CRIA = {"admin": {"comprador", "vendedor"}, "comprador": {"vendedor"}}
+CRIA = {"admin": {"geral", "comprador", "vendedor"}, "geral": {"comprador", "vendedor"}, "comprador": {"vendedor"}}
 _EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 SENHA_MIN, SENHA_MAX = 8, 72  # 72 = limite do bcrypt usado pelo Supabase
 
@@ -30,6 +30,8 @@ def _pode_gerir(autor: dict, alvo: dict) -> bool:
         return True
     if autor["papel"] == "admin":
         return alvo["papel"] != "admin"
+    if autor["papel"] == "geral":
+        return alvo["papel"] in ("comprador", "vendedor")
     return autor["papel"] == "comprador" and alvo["papel"] == "vendedor"
 
 
@@ -47,11 +49,11 @@ def _alvo(autor: dict, user_id: str) -> dict:
 
 
 def _empresas(autor: dict, lista) -> list[str] | None:
-    """Quem pode ver quais empresas: só o admin define. None = não mexe / usa o padrão."""
+    """Quem pode ver quais empresas: só admin e acesso geral definem. None = não mexe / usa o padrão."""
     if lista is None:
         return None
-    if autor["papel"] != "admin":
-        raise Recusado("Só o admin libera acesso às empresas.", 403)
+    if autor["papel"] not in ("admin", "geral"):
+        raise Recusado("Só o admin e o acesso geral liberam acesso às empresas.", 403)
     lista = [e for e in cadastro_empresas.TODAS if e in set(lista)]  # tira repetidas, mantém a ordem
     if not lista:
         raise Recusado("Escolha pelo menos uma empresa.")
@@ -59,7 +61,7 @@ def _empresas(autor: dict, lista) -> list[str] | None:
 
 
 def listar(autor: dict) -> list[dict]:
-    papeis = ["admin", "comprador", "vendedor"] if autor["papel"] == "admin" else ["vendedor"]
+    papeis = {"admin": ["admin", "geral", "comprador", "vendedor"], "geral": ["comprador", "vendedor"]}.get(autor["papel"], ["vendedor"])
     return repository.listar(papeis)
 
 
@@ -90,7 +92,7 @@ def atualizar(autor: dict, user_id: str, nome=None, ativo=None, papel=None, empr
         nome = _nome(nome)
     if papel is not None:
         papel = papel.strip().lower()
-        if autor["papel"] != "admin" or proprio or papel not in ("comprador", "vendedor"):
+        if autor["papel"] not in ("admin", "geral") or proprio or papel not in CRIA[autor["papel"]]:
             raise Recusado("Você não pode mudar o tipo desse usuário.", 403)
     empresas = _empresas(autor, empresas)
     if ativo is not None and proprio:

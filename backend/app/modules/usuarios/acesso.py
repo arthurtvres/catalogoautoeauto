@@ -2,6 +2,7 @@
 
 Papéis:
   admin    tudo (o Arthur)
+  geral    acesso geral (o dono): vê tudo, todas as empresas e os totais de faturamento/lucro; não edita nem cadastra
   comprador  cadastra vendedores, edita produtos e fotos
   vendedor só consulta
 """
@@ -35,8 +36,8 @@ def perfil_logado(token: dict = Depends(usuario_logado)) -> dict:
         perfil = guardado[1]
     else:
         perfil = repository.buscar(uid)
-        if perfil and perfil["papel"] == "admin":
-            perfil = {**perfil, "empresas": empresas.TODAS}  # admin vê todas
+        if perfil and perfil["papel"] in ("admin", "geral"):
+            perfil = {**perfil, "empresas": empresas.TODAS}  # admin e acesso geral veem todas
         _cache[uid] = (agora + _VALIDADE, perfil)
     if not perfil or not perfil["ativo"]:
         raise HTTPException(status_code=403, detail="Seu acesso não está liberado. Fale com o responsável pelo catálogo.")
@@ -54,6 +55,8 @@ def exige(*papeis: str):
 
 so_gestor = exige("admin", "comprador")  # editar produto/foto, cadastrar vendedor
 so_admin = exige("admin")
+gere_usuarios = exige("admin", "geral", "comprador")  # tela Usuários (o service limita quem cria quem)
+ve_gestao = exige("admin", "comprador", "geral")  # relatórios e custo (só leitura para o acesso geral)
 
 
 def empresa_atual(x_empresa: str | None = Header(None), perfil: dict = Depends(perfil_logado)) -> str:
