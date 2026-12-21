@@ -5,7 +5,7 @@ from datetime import date
 from app.core import exportar
 from app.core.empresas import NOMES
 from app.core.exportar import Coluna
-from app.modules.relatorios import estoque_service, service, vendedores_service
+from app.modules.relatorios import clientes_service, estoque_service, service, vendedores_service
 from app.modules.usuarios.acesso import tem
 
 TUDO = 1_000_000  # sem paginação: o arquivo leva o ranking inteiro
@@ -45,6 +45,8 @@ def produtos(empresa: str, mes: date | None, busca: str, ordem: str, crescente: 
         cols.append(Coluna("Vendido", "valor", "dinheiro", 16))
     if tem(perfil, "ver_lucro"):
         cols.append(Coluna("Lucro", "lucro", "dinheiro", 16))
+    if tem(perfil, "ver_faturamento") and tem(perfil, "ver_lucro"):
+        cols.append(Coluna("Margem", "margem_pct", "pct", 10))
     return _arquivo(formato, "ranking-produtos", empresa, r["mes"], "Ranking de produtos",
                     _cabecalho(empresa, r, perfil, filtros), cols, r["itens"])
 
@@ -126,3 +128,22 @@ def ruptura(empresa: str, dias: int, situacao: str, busca: str, ordem: str, cres
         cols.append(Coluna("Última compra", "compra_txt", "texto", 14))
     dados, media = exportar.gerar(formato, "Ruptura de estoque", cab, cols, linhas)
     return dados, media, f"ruptura-{empresa}-{exportar.agora():%Y-%m-%d}.{formato}"
+
+
+def clientes(empresa: str, dias: int, pedidos_min: int, busca: str, ordem: str, crescente: bool, perfil: dict, formato: str):
+    r = clientes_service.parados(empresa, dias, pedidos_min, busca, 1, TUDO, perfil, ordem, crescente)
+    t = r["totais"]
+    cab = [f"{NOMES[empresa]} · Clientes sem comprar há {dias} dias ou mais (com pelo menos {pedidos_min} pedido(s) no período)"]
+    if busca.strip():
+        cab.append(f"Filtro: {busca.strip()}")
+    resumo = [f"{t['clientes']} clientes"]
+    if t["valor"] is not None:
+        resumo.append("Compraram no período: R$ " + exportar._br(t["valor"], 2))
+    cab.append("  ·  ".join(resumo))
+    cab.append(f"Gerado em {exportar.agora():%d/%m/%Y %H:%M} por {perfil.get('nome', '')}")
+    linhas = [{**i, "compra_txt": _data(i["ultima_compra"])} for i in r["itens"]]
+    cols = [Coluna("Cód.", "cliente_id", "inteiro", 8), Coluna("Cliente", "nome", "texto", 40), Coluna("E-mail", "email", "texto", 32), Coluna("Telefone", "telefone", "texto", 18),
+            Coluna("Última compra", "compra_txt", "texto", 14), Coluna("Dias sem comprar", "dias_sem_comprar", "inteiro", 12),
+            Coluna("Pedidos", "pedidos", "inteiro", 10)]
+    dados, media = exportar.gerar(formato, "Clientes que pararam de comprar", cab, cols, linhas)
+    return dados, media, f"clientes-parados-{empresa}-{exportar.agora():%Y-%m-%d}.{formato}"

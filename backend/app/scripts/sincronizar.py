@@ -9,7 +9,7 @@ from datetime import date, datetime
 from app.core import empresas
 from app.core.banco_sistema import conectar_sistema, fechar
 from app.modules.produtos import age, repository
-from app.modules.relatorios import age as vendas_age, repository as vendas, vendedores_repository as vendas_vendedor
+from app.modules.relatorios import age as vendas_age, repository as vendas, vendedores_repository as vendas_vendedor, clientes_repository as vendas_clientes
 from app.modules.sincronizacao import repository as pedidos
 from app.modules.usuarios import repository as usuarios
 
@@ -45,6 +45,12 @@ def _sincronizar_vendas(empresa: str) -> None:
         vendas_vendedor.gravar(empresa, por_vendedor, meses)
     except Exception as erro:
         print(f"{empresas.NOMES[empresa]}: ranking de vendedores não atualizado ({type(erro).__name__}: {erro})")
+    # por cliente (relatório de quem parou de comprar): também separado
+    try:
+        por_cliente = vendas_age.buscar_clientes(empresa, inicio, hoje)
+        vendas_clientes.gravar(empresa, por_cliente)
+    except Exception as erro:
+        print(f"{empresas.NOMES[empresa]}: clientes não atualizados ({type(erro).__name__}: {erro})")
 
 
 def executar(empresa: str = empresas.PADRAO) -> tuple[int, int]:
@@ -58,6 +64,7 @@ def executar(empresa: str = empresas.PADRAO) -> tuple[int, int]:
     pedidos.criar_tabelas()
     vendas.criar_tabelas()
     vendas_vendedor.criar_tabelas()
+    vendas_clientes.criar_tabelas()
 
     # Trava que vale enquanto esta transação estiver aberta (funciona com o pooler do Supabase).
     with conectar_sistema() as trava:

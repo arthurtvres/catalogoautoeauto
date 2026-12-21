@@ -4,8 +4,8 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends, Query, Response
 
-from app.modules.relatorios import estoque_service, exportacao, service, vendedores_service
-from app.modules.relatorios.schemas import EstoqueParado, Meses, Ranking, RankingVendedores, Ruptura
+from app.modules.relatorios import clientes_service, estoque_service, exportacao, service, vendedores_service
+from app.modules.relatorios.schemas import ClientesParados, EstoqueParado, Meses, Ranking, RankingVendedores, Ruptura
 from app.modules.usuarios.acesso import empresa_atual, exige_permissao
 
 router = APIRouter(prefix="/relatorios")
@@ -22,7 +22,7 @@ def ranking(
     busca: str = "",
     pagina: int = Query(1, ge=1),
     por_pagina: int = Query(50, ge=1, le=200),
-    ordem: Literal["quantidade", "valor", "lucro", "variacao"] = "quantidade",
+    ordem: Literal["quantidade", "valor", "lucro", "margem", "variacao"] = "quantidade",
     crescente: bool = False,
     empresa: str = Depends(empresa_atual),
     perfil: dict = Depends(exige_permissao("relatorio_produtos")),
@@ -56,7 +56,7 @@ def ranking_exportar(
     formato: Literal["xlsx", "pdf"] = "xlsx",
     mes: date | None = None,
     busca: str = "",
-    ordem: Literal["quantidade", "valor", "lucro", "variacao"] = "quantidade",
+    ordem: Literal["quantidade", "valor", "lucro", "margem", "variacao"] = "quantidade",
     crescente: bool = False,
     empresa: str = Depends(empresa_atual),
     perfil: dict = Depends(exige_permissao("relatorio_produtos")),
@@ -132,3 +132,33 @@ def ruptura_exportar(
     perfil: dict = Depends(exige_permissao("relatorio_ruptura")),
 ):
     return _baixar(exportacao.ruptura(empresa, dias, situacao, busca, ordem, crescente, perfil, formato))
+
+
+# ─── Clientes que pararam de comprar ───
+@router.get("/clientes", response_model=ClientesParados)
+def clientes(
+    dias: int = Query(60, description="Dias sem comprar: 30, 60 ou 90"),
+    pedidos_min: int = Query(2, description="Mínimo de pedidos no período: 1, 2, 3 ou 5"),
+    busca: str = "",
+    pagina: int = Query(1, ge=1),
+    por_pagina: int = Query(50, ge=1, le=200),
+    ordem: Literal["valor", "pedidos", "dias", "nome"] = "dias",
+    crescente: bool = False,
+    empresa: str = Depends(empresa_atual),
+    perfil: dict = Depends(exige_permissao("relatorio_clientes")),
+):
+    return clientes_service.parados(empresa, dias, pedidos_min, busca, pagina, por_pagina, perfil, ordem, crescente)
+
+
+@router.get("/clientes/exportar")
+def clientes_exportar(
+    formato: Literal["xlsx", "pdf"] = "xlsx",
+    dias: int = 60,
+    pedidos_min: int = 2,
+    busca: str = "",
+    ordem: Literal["valor", "pedidos", "dias", "nome"] = "dias",
+    crescente: bool = False,
+    empresa: str = Depends(empresa_atual),
+    perfil: dict = Depends(exige_permissao("relatorio_clientes")),
+):
+    return _baixar(exportacao.clientes(empresa, dias, pedidos_min, busca, ordem, crescente, perfil, formato))

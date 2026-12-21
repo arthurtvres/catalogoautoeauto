@@ -14,6 +14,7 @@ class ItemRanking(BaseModel):
     quantidade: float
     valor: float | None = None  # None = sem permissão ver_faturamento
     lucro: float | None = None  # None = sem permissão ver_lucro
+    margem_pct: float | None = None  # lucro ÷ vendido × 100; None = sem permissão de ver faturamento e lucro
     quantidade_anterior: float | None = None  # None = não vendeu no mês anterior
     posicao_anterior: int | None = None
     variacao_pct: float | None = None  # None = sem base de comparação
@@ -121,3 +122,29 @@ class Ruptura(BaseModel):
     total: int
     itens: list[ItemRuptura]
     totais: TotaisRuptura
+
+
+class ItemCliente(BaseModel):
+    cliente_id: int
+    nome: str
+    email: str | None = None
+    telefone: str | None = None
+    ultima_compra: date
+    dias_sem_comprar: int
+    pedidos: int
+    valor: float | None = None  # None = sem permissão ver_faturamento
+    ticket_medio: float | None = None
+
+
+class TotaisClientes(BaseModel):
+    clientes: int
+    valor: float | None = None
+
+
+class ClientesParados(BaseModel):
+    dias: int
+    pedidos_min: int
+    dados_desde: date | None = None
+    total: int
+    itens: list[ItemCliente]
+    totais: TotaisClientes

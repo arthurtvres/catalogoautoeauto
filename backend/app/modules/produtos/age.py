@@ -5,7 +5,8 @@ Regras (conferidas no banco):
 - código do produto (e da foto) = produto.c_codigo ; código interno = produto.c_codigoreduzido
 - preço por loja: lista 1 (LISTA IMPERATRIZ) e lista 2 (LISTA MARABA) -> preco.n_precovenda
 - estoque por local: 1 = Imperatriz, 2 = Marabá (os dois com f_estoquevenda='S')
-- última compra: nota de entrada mais recente (itemnfentrada + nfentrada), preço unitário
+- custo (ultima_compra_valor): produto.n_precocusto (o "Prc.Custo Últ.Compra" da tela do Age); se vazio, cai no valor abaixo.
+- data e fallback da última compra: nota de entrada mais recente (itemnfentrada + nfentrada), preço unitário
   (confere com produto.n_ultimoprecocompra em 99% e produto.d_ultcompra vem vazio em ~40%)
 - categoria = grupo raiz (178 raízes); subgrupo = filho da raiz (564). A árvore tem 2 níveis.
 """
@@ -24,7 +25,7 @@ COLUNAS = [
     "codigo_barras", "marca_id", "marca", "categoria_id", "categoria",
     "grupo_id", "grupo", "unidade", "qtd_embalagem", "preco_imperatriz",
     "preco_maraba", "estoque_imperatriz", "reservado_imperatriz",
-    "estoque_maraba", "reservado_maraba", "ultima_compra_data", "ultima_compra_valor",
+    "estoque_maraba", "reservado_maraba", "ultima_compra_data", "ultima_compra_valor", "brinde",
 ]
 
 SQL_PRODUTOS = """
@@ -50,7 +51,9 @@ SELECT p.i_cdproduto                AS id,
        COALESCE(e2.qtd, 0)          AS estoque_maraba,
        COALESCE(e2.reservado, 0)    AS reservado_maraba,
        COALESCE(uc.data, p.d_ultcompra)                              AS ultima_compra_data,
-       COALESCE(uc.valor, NULLIF(p.n_ultimoprecocompra, 0))          AS ultima_compra_valor
+       -- custo = "Prc.Custo Últ.Compra" do Age (produto.n_precocusto); sem ele, preço da última nota de entrada
+       COALESCE(NULLIF(p.n_precocusto, 0), uc.valor, NULLIF(p.n_ultimoprecocompra, 0)) AS ultima_compra_valor,
+       (p.f_brinde = 'S')                                            AS brinde
 FROM produto p
 LEFT JOIN (
     -- última entrada (compra) de cada produto: nota mais recente, em qualquer empresa.

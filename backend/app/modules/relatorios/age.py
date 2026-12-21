@@ -62,3 +62,33 @@ def buscar_vendedores(empresa: str, data_inicial, data_final) -> list[dict]:
     """Uma linha por vendedor e mês dentro do período (DI e DF)."""
     with conectar(empresa) as con:
         return con.execute(SQL_VENDEDORES, {"di": data_inicial, "df": data_final}).fetchall()
+
+
+# Resumo por cliente no período (DI e DF): primeira e última compra, pedidos e valor. Pedido sem cliente (balcão
+# sem cadastro) fica de fora. Nome e telefone vêm de dados.cliente (c_nome, c_nomefantas, c_telefone).
+SQL_CLIENTES = """
+SELECT pv.i_cdcliente                                               AS cliente_id,
+       MAX(c.c_nome)                                                AS nome,
+       MAX(c.c_nomefantas)                                          AS fantasia,
+       MAX(c.c_email)                                               AS email,
+       MAX(c.c_telefone)                                            AS telefone,
+       MIN(date(pv.d_faturamento))                                  AS primeira_compra,
+       MAX(date(pv.d_faturamento))                                  AS ultima_compra,
+       COUNT(DISTINCT pv.i_nrpedido)                                AS pedidos,
+       SUM(ipv.n_prcvenda * ipv.n_qtdeseparada)                     AS valor,
+       SUM(ipv.n_vlrcusto * ipv.n_qtdeseparada)                     AS custo
+FROM itempedvenda ipv
+JOIN pedidovenda pv ON pv.i_nrpedido = ipv.i_nrpedido
+LEFT JOIN dados.cliente c ON c.i_cdcliente = pv.i_cdcliente
+WHERE pv.f_faturou = 'S'
+  AND pv.i_cdcliente IS NOT NULL
+  AND date(pv.d_faturamento) BETWEEN %(di)s AND %(df)s
+  AND ipv.n_qtdeseparada > 0
+GROUP BY pv.i_cdcliente
+"""
+
+
+def buscar_clientes(empresa: str, data_inicial, data_final) -> list[dict]:
+    """Uma linha por cliente que comprou dentro do período (DI e DF)."""
+    with conectar(empresa) as con:
+        return con.execute(SQL_CLIENTES, {"di": data_inicial, "df": data_final}).fetchall()

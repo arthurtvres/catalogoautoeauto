@@ -19,7 +19,7 @@ WITH vend AS (
     FROM produto p
     LEFT JOIN vend v ON v.produto_id = p.id
     LEFT JOIN ult u ON u.produto_id = p.id
-    WHERE p.empresa = %(empresa)s
+    WHERE p.empresa = %(empresa)s AND NOT p.brinde
       AND (p.estoque_imperatriz + p.estoque_maraba) > 0
       AND COALESCE(v.q, 0) <= 0
       AND (p.ultima_compra_data IS NULL OR p.ultima_compra_data < %(corte)s)  -- compra recente ainda não é "parado"
@@ -77,7 +77,7 @@ giro AS (
            GREATEST((p.estoque_imperatriz - p.reservado_imperatriz) + (p.estoque_maraba - p.reservado_maraba), 0) AS disp_total,
            p.ultima_compra_data AS ultima_compra
     FROM produto p JOIN giro g ON g.produto_id = p.id
-    WHERE p.empresa = %(empresa)s AND g.meses_venda >= 2 AND g.media >= 1   -- vende com regularidade
+    WHERE p.empresa = %(empresa)s AND NOT p.brinde AND g.meses_venda >= 2 AND g.media >= 1   -- vende com regularidade
 ), situ AS (
     SELECT *, CASE WHEN disp_total > 0 THEN disp_total / (giro_mensal / 30.0) ELSE 0 END AS cobertura_dias,
            CASE WHEN disp_total <= 0 THEN 'zerado' ELSE 'baixo' END AS situacao

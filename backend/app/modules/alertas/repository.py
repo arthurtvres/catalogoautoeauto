@@ -6,7 +6,7 @@ SEM_PRECO = """
 SELECT id AS produto_id, cod_produto, nome, marca, estoque_imperatriz, estoque_maraba,
        COUNT(*) OVER () AS total
 FROM produto
-WHERE empresa = %s
+WHERE empresa = %s AND NOT brinde
   AND ((estoque_imperatriz > 0 AND COALESCE(preco_imperatriz, 0) <= 0)
        OR (%s AND estoque_maraba > 0 AND COALESCE(preco_maraba, 0) <= 0))
 ORDER BY (estoque_imperatriz + estoque_maraba) DESC, nome
@@ -18,7 +18,7 @@ SEM_CUSTO = """
 SELECT id AS produto_id, cod_produto, nome, marca, estoque_imperatriz, estoque_maraba,
        COUNT(*) OVER () AS total
 FROM produto
-WHERE empresa = %s
+WHERE empresa = %s AND NOT brinde
   AND (estoque_imperatriz + estoque_maraba) > 0
   AND COALESCE(ultima_compra_valor, 0) <= 0
 ORDER BY (estoque_imperatriz + estoque_maraba) DESC, nome

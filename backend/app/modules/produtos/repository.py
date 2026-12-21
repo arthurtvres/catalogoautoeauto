@@ -66,6 +66,9 @@ ALTER TABLE produto ADD COLUMN IF NOT EXISTS editado_em  TIMESTAMP;
 ALTER TABLE produto ADD COLUMN IF NOT EXISTS ultima_compra_data  DATE;
 ALTER TABLE produto ADD COLUMN IF NOT EXISTS ultima_compra_valor NUMERIC(14,4);
 
+-- Brinde (flag do Age): fica fora dos relatórios e alertas de produto
+ALTER TABLE produto ADD COLUMN IF NOT EXISTS brinde BOOLEAN NOT NULL DEFAULT FALSE;
+
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES ('produtos', 'produtos', TRUE, 5242880, ARRAY['image/jpeg'])
 ON CONFLICT (id) DO NOTHING;

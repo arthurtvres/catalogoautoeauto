@@ -11,6 +11,7 @@ CATALOGO = [
     ("relatorio_vendedores", "Relatório: ranking de vendedores", "Relatórios"),
     ("relatorio_estoque_parado", "Relatório: estoque parado", "Relatórios"),
     ("relatorio_ruptura", "Relatório: ruptura de estoque", "Relatórios"),
+    ("relatorio_clientes", "Relatório: clientes que pararam de comprar", "Relatórios"),
     ("ver_faturamento", "Ver faturamento (valor vendido)", "Relatórios"),
     ("ver_lucro", "Ver lucro", "Relatórios"),
     ("ver_totais", "Ver totais do mês (cards de faturamento e lucro)", "Relatórios"),
@@ -21,7 +22,7 @@ CHAVES = [c[0] for c in CATALOGO]
 
 PADRAO = {
     "admin": set(CHAVES),
-    "geral": {"relatorio_produtos", "relatorio_vendedores", "relatorio_estoque_parado", "relatorio_ruptura", "ver_faturamento", "ver_lucro", "ver_totais", "ver_custo"},
+    "geral": {"relatorio_produtos", "relatorio_vendedores", "relatorio_estoque_parado", "relatorio_ruptura", "relatorio_clientes", "ver_faturamento", "ver_lucro", "ver_totais", "ver_custo"},
     "comprador": {"relatorio_produtos", "relatorio_vendedores", "relatorio_estoque_parado", "relatorio_ruptura", "ver_faturamento", "ver_lucro", "ver_custo", "editar_produtos"},
     "vendedor": set(),
 }

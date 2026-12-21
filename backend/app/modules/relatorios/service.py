@@ -13,7 +13,7 @@ def _permitir(perfil: dict | None, ordem: str) -> tuple[bool, bool]:
     """(ver faturamento, ver lucro). Ordenar por uma coluna escondida também é recusado (revelaria a ordem)."""
     fat = tem(perfil, "ver_faturamento")
     luc = tem(perfil, "ver_lucro")
-    if (ordem == "valor" and not fat) or (ordem == "lucro" and not luc):
+    if (ordem == "valor" and not fat) or (ordem == "lucro" and not luc) or (ordem == "margem" and not (fat and luc)):
         raise Recusado("Você não tem permissão para ordenar por essa coluna.", 403)
     return fat, luc
 
@@ -26,6 +26,7 @@ def _item(l: dict, fat: bool = True, luc: bool = True) -> dict:
         "cod_interno": l["cod_interno"], "nome": l["nome"], "marca": l["marca"], "categoria": l["categoria"],
         "quantidade": qtd, "valor": float(l["valor"]) if fat else None,
         "lucro": float(l["valor"]) - float(l["custo"]) if luc else None,
+        "margem_pct": round((float(l["valor"]) - float(l["custo"])) / float(l["valor"]) * 100, 1) if fat and luc and float(l["valor"]) > 0 else None,
         "quantidade_anterior": ant, "posicao_anterior": l["posicao_anterior"],
         "variacao_pct": round((qtd - ant) / ant * 100, 1) if ant else None,
     }

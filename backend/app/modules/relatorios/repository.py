@@ -31,10 +31,12 @@ WITH atual AS (
     SELECT r.produto_id, r.quantidade, r.valor, r.custo, r.clientes, r.pedidos,
            RANK() OVER (ORDER BY __METRICA__ DESC, r.quantidade DESC, r.produto_id) AS posicao
     FROM ranking_mensal r WHERE r.empresa = %(empresa)s AND r.mes = %(mes)s
+      AND NOT EXISTS (SELECT 1 FROM produto pb WHERE pb.empresa = r.empresa AND pb.id = r.produto_id AND pb.brinde)
 ), anterior AS (
     SELECT r.produto_id, r.quantidade,
            RANK() OVER (ORDER BY __METRICA__ DESC, r.quantidade DESC, r.produto_id) AS posicao
     FROM ranking_mensal r WHERE r.empresa = %(empresa)s AND r.mes = %(mes_anterior)s
+      AND NOT EXISTS (SELECT 1 FROM produto pb WHERE pb.empresa = r.empresa AND pb.id = r.produto_id AND pb.brinde)
 )
 SELECT a.posicao, a.produto_id, p.cod_produto, p.cod_interno, p.nome, p.marca, p.categoria,
        a.quantidade, a.valor, a.custo, a.clientes, a.pedidos,
@@ -72,8 +74,9 @@ def meses(empresa: str) -> list:
 
 
 # Colunas que o usuário pode ordenar (lista fechada: nunca vai texto do usuário para o SQL).
-METRICAS = {"quantidade": "r.quantidade", "valor": "r.valor", "lucro": "(r.valor - r.custo)"}
-ORDENS = ("quantidade", "valor", "lucro", "variacao")
+METRICAS = {"quantidade": "r.quantidade", "valor": "r.valor", "lucro": "(r.valor - r.custo)",
+            "margem": "COALESCE((r.valor - r.custo) / NULLIF(r.valor, 0), -1)"}  # sem venda em R$: vai para o fim
+ORDENS = ("quantidade", "valor", "lucro", "margem", "variacao")
 _VARIACAO = "CASE WHEN b.quantidade > 0 THEN (a.quantidade - b.quantidade) / b.quantidade END"
 
 
