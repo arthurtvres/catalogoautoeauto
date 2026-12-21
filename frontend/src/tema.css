@@ -292,6 +292,7 @@ a { color: var(--marca); }
 
 .rel-tabela thead th.rel-ordenavel { padding: 0; }
 .rel-tabela thead th.rel-ordenavel button { width: 100%; border: 0; background: transparent; color: #fff; font: inherit; font-weight: 600; padding: 12px 8px; text-align: right; white-space: nowrap; cursor: pointer; }
+.rel-tabela thead th.rel-ordenavel:not(.num) button { text-align: left; }
 .rel-tabela thead th.rel-ordenavel button:hover { background: rgba(255,255,255,.10); }
 .rel-tabela thead th.rel-ordenavel button:focus-visible { box-shadow: inset 0 0 0 2px #fff; }
 .rel-seta { display: inline-block; width: 14px; margin-left: 4px; font-size: 11px; opacity: .55; }
@@ -368,7 +369,7 @@ a { color: var(--marca); }
 /* Tabelas do painel e dos alertas: colunas numéricas com largura fixa, para alinhar entre as listas */
 .painel-quadro .rel-tabela, .alerta-secao .rel-tabela { table-layout: fixed; width: 100%; }
 .painel-quadro .rel-tabela .num, .alerta-secao .rel-tabela .num { width: 150px; text-align: right; }
-.painel-quadro .rel-tabela .c-pos { width: 64px; }
+.painel-quadro .rel-tabela .c-pos, .alerta-secao .rel-tabela .c-pos { width: 64px; }
 .painel-quadro .rel-tabela .c-sit, .alerta-secao .rel-tabela .c-sit { width: 110px; }
 
 /* Alertas: seções que abrem e fecham */
@@ -380,3 +381,22 @@ a { color: var(--marca); }
 .alerta-seta { transition: transform .15s; flex: none; }
 .alerta-secao.aberta .alerta-seta { transform: rotate(90deg); }
 .alerta-corpo { margin-top: 10px; }
+
+/* Ficha do produto (modal do catálogo) */
+.pm-titulo { flex: 1; min-width: 0; }
+.pm-titulo .modal-title { line-height: 1.25; }
+.pm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pm-chip { padding: 2px 10px; border-radius: 999px; background: var(--fundo); border: 1px solid var(--borda); color: var(--texto-2, #4A5A75); font-size: 12.5px; font-weight: 600; }
+.pm-chip-cod { background: var(--marca); border-color: var(--marca); color: #fff; }
+.pm-compra { display: flex; gap: 24px; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 12px; border: 1px solid var(--borda); border-radius: var(--r-lg); background: var(--fundo); }
+.pm-compra > div { display: flex; flex-direction: column; gap: 2px; }
+.pm-compra-rotulo { font-size: 12px; color: var(--texto-2, #4A5A75); }
+.pm-compra-valor { font-size: 20px; color: var(--marca-tinta); }
+.pm-compra-valor small { font-size: 13px; font-weight: 500; color: var(--texto-2, #4A5A75); }
+.pm-compra-data { font-size: 16px; padding-top: 3px; }
+.pm-dados { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px 16px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--borda); }
+.pm-dado dt { font-size: 12px; font-weight: 500; color: var(--texto-2, #4A5A75); }
+.pm-dado dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.pm-aplicacao { margin-top: 14px; padding: 10px 14px; border-radius: var(--r-lg); background: var(--fundo); border: 1px solid var(--borda); }
+.pm-aplicacao span { font-size: 12px; color: var(--texto-2, #4A5A75); }
+.pm-aplicacao p { margin: 2px 0 0; font-weight: 500; white-space: pre-line; }

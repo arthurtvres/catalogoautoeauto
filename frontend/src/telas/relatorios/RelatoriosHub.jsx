@@ -5,6 +5,7 @@ import Relatorios from "./RelatorioProdutos";
 import RelatorioVendedores from "./RelatorioVendedores";
 import RelatorioEstoqueParado from "./RelatorioEstoqueParado";
 import RelatorioRuptura from "./RelatorioRuptura";
+import RelatorioClientes from "./RelatorioClientes";
 import { pode } from "../../lib/formatar";
 
 // Lista de relatórios. Relatório novo = uma linha aqui + a tela dele.
@@ -13,6 +14,7 @@ const RELATORIOS = [
   { id: "vendedores", permissao: "relatorio_vendedores", titulo: "Ranking de vendedores", texto: "Quem mais vendeu e lucrou no mês, com ticket médio e comparação com o mês anterior.", Tela: RelatorioVendedores },
   { id: "estoque-parado", permissao: "relatorio_estoque_parado", titulo: "Estoque parado", texto: "Produtos com estoque que não vendem há meses e quanto dinheiro está preso neles.", Tela: RelatorioEstoqueParado },
   { id: "ruptura", permissao: "relatorio_ruptura", titulo: "Ruptura de estoque", texto: "Produtos que vendem bem e estão zerados ou com estoque para poucos dias.", Tela: RelatorioRuptura },
+  { id: "clientes", permissao: "relatorio_clientes", titulo: "Clientes que pararam de comprar", texto: "Quem comprava e sumiu há 30, 60 ou 90 dias, dos que mais compravam para os que menos.", Tela: RelatorioClientes },
 ];
 
 export default function RelatoriosHub({ subtela, onIr, ...resto }) {

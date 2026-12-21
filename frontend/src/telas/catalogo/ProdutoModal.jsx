@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import { Alert, Button, Form, Modal, Spinner, Table } from "react-bootstrap";
+import { Alert, Button, Form, Modal, Spinner } from "react-bootstrap";
 import Foto from "./Foto";
 import Loja from "./Loja";
 import { api } from "../../lib/api";
 import { dataBR, dinheiroPreciso, pode, quantidade } from "../../lib/formatar";
 import { prepararFoto } from "../../lib/imagem";
 
-function Linha({ rotulo, valor }) {
+function Dado({ rotulo, valor }) {
   if (valor === null || valor === undefined || valor === "") return null;
   return (
-    <tr>
-      <th className="text-secondary fw-normal" style={{ width: 150 }}>{rotulo}</th>
-      <td className="fw-semibold">{valor}</td>
-    </tr>
+    <div className="pm-dado">
+      <dt>{rotulo}</dt>
+      <dd>{valor}</dd>
+    </div>
   );
 }
 
@@ -106,7 +106,14 @@ export default function ProdutoModal({ produto, eu, onFechar, onAtualizado }) {
   return (
     <Modal show onHide={ocupado ? undefined : onFechar} size="lg" centered>
       <Modal.Header closeButton={!ocupado}>
-        <Modal.Title as="h2" className="h5 fw-bold">{produto.nome}</Modal.Title>
+        <div className="pm-titulo">
+          <Modal.Title as="h2">{produto.nome}</Modal.Title>
+          <div className="pm-chips">
+            {produto.cod_produto && <span className="pm-chip pm-chip-cod">Cód. {produto.cod_produto}</span>}
+            {produto.marca && !editando && <span className="pm-chip">{produto.marca}</span>}
+            {categoria && <span className="pm-chip">{categoria}</span>}
+          </div>
+        </div>
       </Modal.Header>
       <Modal.Body>
         {erro && <Alert variant="danger" className="py-2">{erro}</Alert>}
@@ -139,17 +146,23 @@ export default function ProdutoModal({ produto, eu, onFechar, onAtualizado }) {
             </div>
 
             {podeEditar && (
-              <div className="small border rounded px-3 py-2 mb-3 bg-body-tertiary" data-testid="ultima-compra">
-                <span className="text-secondary">Última compra </span>
+              <div className="pm-compra" data-testid="ultima-compra">
                 {produto.ultima_compra ? (
                   <>
-                    <strong>{dataBR(produto.ultima_compra.data)}</strong>
-                    <span className="text-secondary"> · </span>
-                    <strong>{dinheiroPreciso(produto.ultima_compra.valor)}</strong>
-                    {produto.unidade && <span className="text-secondary"> / {produto.unidade}</span>}
+                    <div>
+                      <span className="pm-compra-rotulo">Custo da última compra</span>
+                      <strong className="pm-compra-valor">{dinheiroPreciso(produto.ultima_compra.valor)}{produto.unidade && <small> / {produto.unidade}</small>}</strong>
+                    </div>
+                    <div>
+                      <span className="pm-compra-rotulo">Comprado em</span>
+                      <strong className="pm-compra-data">{dataBR(produto.ultima_compra.data)}</strong>
+                    </div>
                   </>
                 ) : (
-                  <span className="text-secondary">sem compra registrada</span>
+                  <div>
+                    <span className="pm-compra-rotulo">Custo da última compra</span>
+                    <span className="text-secondary">sem compra registrada</span>
+                  </div>
                 )}
               </div>
             )}
@@ -181,21 +194,22 @@ export default function ProdutoModal({ produto, eu, onFechar, onAtualizado }) {
               </Form>
             )}
 
-            <Table size="sm" borderless className="mb-0">
-              <tbody>
-                <Linha rotulo="Cód. produto" valor={produto.cod_produto} />
-                <Linha rotulo="Cód. interno" valor={produto.cod_interno} />
-                <Linha rotulo="Cód. barras" valor={produto.codigo_barras} />
-                {!editando && <Linha rotulo="Marca" valor={produto.marca} />}
-                <Linha rotulo="Categoria" valor={categoria} />
-                {!editando && <Linha rotulo="Aplicação" valor={produto.aplicacao} />}
-                {!editando && <Linha rotulo="Ref. montadora" valor={produto.ref_montadora} />}
-                <Linha rotulo="Unidade" valor={produto.unidade} />
-                <Linha rotulo="Qtd. embalagem" valor={produto.qtd_embalagem ? quantidade(produto.qtd_embalagem) : null} />
-              </tbody>
-            </Table>
           </div>
         </div>
+
+        <dl className="pm-dados">
+          <Dado rotulo="Cód. interno" valor={produto.cod_interno} />
+          <Dado rotulo="Cód. barras" valor={produto.codigo_barras} />
+          <Dado rotulo="Unidade" valor={produto.unidade} />
+          <Dado rotulo="Qtd. embalagem" valor={produto.qtd_embalagem ? quantidade(produto.qtd_embalagem) : null} />
+          {!editando && <Dado rotulo="Ref. montadora" valor={produto.ref_montadora} />}
+        </dl>
+        {!editando && produto.aplicacao && (
+          <div className="pm-aplicacao">
+            <span>Aplicação</span>
+            <p>{produto.aplicacao}</p>
+          </div>
+        )}
       </Modal.Body>
 
       {podeEditar && (

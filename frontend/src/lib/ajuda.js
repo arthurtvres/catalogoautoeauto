@@ -64,6 +64,15 @@ export const AJUDA = {
       "Filtre por nome ou código, ordene pelas colunas e exporte em Excel ou PDF.",
     ],
   },
+  clientes: {
+    titulo: "Clientes que pararam de comprar",
+    itens: [
+      "Clientes que compravam e estão há 30, 60 ou 90 dias sem comprar.",
+      "Os de maior valor aparecem primeiro: são os que mais vale ligar.",
+      "“Pelo menos X pedidos” tira quem comprou só uma vez, por acaso.",
+      "Olha os últimos 12 meses. Exporte a lista em Excel ou PDF.",
+    ],
+  },
   ruptura: {
     titulo: "Ruptura de estoque",
     itens: [

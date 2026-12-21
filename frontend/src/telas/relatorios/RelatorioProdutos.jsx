@@ -184,6 +184,7 @@ export default function Relatorios({ eu, empresa, versao, fixa, onMenu, onIr }) 
                     <Titulo coluna="variacao" dica="Crescimento vs. mês anterior, em %.">Variação</Titulo>
                     {verFat && <Titulo coluna="valor" dica="Preço × quantidade vendida no mês.">Vendido</Titulo>}
                     {verLucro && <Titulo coluna="lucro" dica="Vendido − custo.">Lucro</Titulo>}
+                    {verFat && verLucro && <Titulo coluna="margem" dica="Lucro ÷ vendido, em %. De cada R$ 100 vendidos, quanto vira lucro.">Margem</Titulo>}
                   </tr>
                 </thead>
                 <tbody>
@@ -196,6 +197,7 @@ export default function Relatorios({ eu, empresa, versao, fixa, onMenu, onIr }) 
                       <td className="num"><Variacao item={i} /></td>
                       {verFat && <td className="num">{dinheiro(i.valor)}</td>}
                       {verLucro && <td className="num rel-col-lucro">{dinheiro(i.lucro)}</td>}
+                      {verFat && verLucro && <td className="num">{i.margem_pct == null ? "—" : `${i.margem_pct.toLocaleString("pt-BR")}%`}</td>}
                     </tr>
                   ))}
                 </tbody>
